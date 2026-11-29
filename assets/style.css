@@ -112,3 +112,10 @@ table{border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(31,41,51,.05)
 .tier:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(31,41,51,.09)}
 .sitefoot a:hover{color:var(--accent)}
 @media (prefers-reduced-motion: reduce){.mainnav a,.backpill,.biz,.tier,button{transition:none}}
+.gsec{grid-column:1/-1;margin:1.2rem 0 .2rem;font-size:1.25rem;color:#0d7a6f}
+.crumb{font-size:.85rem;color:#666;margin:.4rem auto 0;max-width:900px}
+.crumb a{color:#0d7a6f}
+.relcard{background:#f4faf9;border:1px solid #d5eae7;border-radius:12px;padding:.8rem 1rem;margin:1rem auto;max-width:900px;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.relcard b{color:#0d7a6f}
+.relcard a{color:#333;font-size:.9rem;text-decoration:none;background:#fff;border:1px solid #d5eae7;border-radius:8px;padding:.2rem .6rem}
+.footline{width:100%;color:#888;font-size:.85rem;margin-bottom:.4rem}
