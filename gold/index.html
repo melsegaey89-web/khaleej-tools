@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسعار الذهب اليوم لكل الدول | Gold Prices Today by Karat</title>
+<meta name="description" content="سعر الذهب اليوم بالجرام لكل العيارات (24، 22، 21، 18، 14) بعملات الخليج والدول العربية والعالم. Live gold price per gram by karat in GCC and world currencies.">
+<style>
+  :root { --ink:#251f21; --sub:#585254; --line:#eae9ea; --gold:#b08d3e; --bg:#f4efec; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif; background:var(--bg); color:var(--ink); padding:16px; }
+  .card { max-width:520px; margin:0 auto; background:#fff; border-radius:20px; padding:24px; box-shadow:0 4px 24px rgba(0,0,0,.06); }
+  h1 { font-size:19px; margin:6px 0 4px; }
+  .sub { color:var(--sub); font-size:12.5px; margin-bottom:16px; }
+  label { display:block; font-size:13px; font-weight:600; margin:12px 0 6px; }
+  select, input { width:100%; padding:11px; border:1px solid var(--line); border-radius:10px; font-size:16px; background:#fff; }
+  table { width:100%; border-collapse:collapse; margin-top:16px; }
+  td { padding:10px 6px; border-bottom:1px solid var(--line); font-size:15px; }
+  td:last-child { text-align:left; font-weight:700; color:var(--gold); }
+  .updated { font-size:12px; color:var(--sub); margin-top:10px; }
+  .note { font-size:11px; color:var(--sub); margin-top:14px; line-height:1.7; }
+  .lang { text-align:left; font-size:12px; } .lang a { color:var(--gold); cursor:pointer; }
+  .err { color:#b00; font-size:13px; margin-top:10px; display:none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="lang"><a id="langToggle">English</a></div>
+  <h1 id="tTitle">أسعار الذهب اليوم</h1>
+  <p class="sub" id="tSub">سعر الجرام لكل العيارات — بيانات لحظية، للمعلومة فقط وليست نصيحة استثمارية</p>
+  <label id="tCur">العملة</label>
+  <select id="currency"></select>
+  <div id="err" class="err"></div>
+  <table id="times"></table>
+  <div class="updated" id="updated"></div>
+  <p class="note" id="tNote">المصدر: gold-api.com (سعر الأونصة العالمي) و exchangerate-api.com (أسعار الصرف). أسعار الجرام محسوبة (أونصة = 31.1035 جرام). لا تشمل مصنعية أو ضرائب محلية — الأسعار إرشادية وليست نصيحة بيع أو شراء. آخر تحقق من المصدر: 30 نوفمبر 2026.</p>
+</div>
+<script>
+let lang='ar';
+const $=id=>document.getElementById(id);
+const CURS=[['AED','درهم إماراتي','UAE Dirham'],['SAR','ريال سعودي','Saudi Riyal'],['QAR','ريال قطري','Qatari Riyal'],['KWD','دينار كويتي','Kuwaiti Dinar'],['BHD','دينار بحريني','Bahraini Dinar'],['OMR','ريال عماني','Omani Rial'],['EGP','جنيه مصري','Egyptian Pound'],['JOD','دينار أردني','Jordanian Dinar'],['USD','دولار أمريكي','US Dollar'],['EUR','يورو','Euro'],['INR','روبية هندية','Indian Rupee'],['PKR','روبية باكستانية','Pakistani Rupee'],['TRY','ليرة تركية','Turkish Lira'],['GBP','جنيه إسترليني','British Pound']];
+const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
+let DATA={usdPerOz:null,rates:null};
+CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
+function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
+  $('langToggle').textContent=t?'English':'عربي';
+  $('tTitle').textContent=t?'أسعار الذهب اليوم':'Gold Prices Today';
+  $('tSub').textContent=t?'سعر الجرام لكل العيارات — بيانات لحظية، للمعلومة فقط وليست نصيحة استثمارية':'Price per gram by karat — live data, for information only, not investment advice';
+  $('tCur').textContent=t?'العملة':'Currency';
+  CURS.forEach((c,i)=>{const o=$('currency').children[i];o.textContent=t?c[1]+' ('+c[0]+')':c[2]+' ('+c[0]+')';});
+  $('tNote').textContent=t?'المصدر: gold-api.com (سعر الأونصة العالمي) و exchangerate-api.com (أسعار الصرف). أسعار الجرام محسوبة (أونصة = 31.1035 جرام). لا تشمل مصنعية أو ضرائب محلية — الأسعار إرشادية وليست نصيحة بيع أو شراء. آخر تحقق من المصدر: 30 نوفمبر 2026.':'Source: gold-api.com (spot ounce) and exchangerate-api.com (FX). Gram prices computed (oz = 31.1035 g). Excludes making charges and local taxes — indicative, not buy/sell advice. Source last verified: Nov 30, 2026.';
+}
+function fmt(n,c){return n.toLocaleString(lang==='ar'?'ar-EG':'en-US',{maximumFractionDigits:2,minimumFractionDigits:2})+' '+c;}
+function render(){
+  if(!DATA.usdPerOz||!DATA.rates)return;
+  const c=$('currency').value;
+  const g=DATA.usdPerOz/31.1035*(DATA.rates[c]||1);
+  let rows='';
+  KARATS.forEach(([k,f])=>{rows+='<tr><td>'+(lang==='ar'?'عيار ':'Karat ')+k+'</td><td>'+fmt(g*f,c)+'</td></tr>';});
+  $('times').innerHTML=rows;
+  $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString(lang==='ar'?'ar-EG':'en-US');
+}
+async function load(){
+  try{
+    const [g,fx]=await Promise.all([
+      fetch('https://api.gold-api.com/price/XAU').then(r=>r.json()),
+      fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())]);
+    DATA.usdPerOz=g.price;DATA.rates=fx.rates;render();
+  }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'Could not load prices';}
+}
+$('currency').onchange=render;
+$('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';renderLabels();render();};
+renderLabels();load();
+</script>
+</body>
+</html>
