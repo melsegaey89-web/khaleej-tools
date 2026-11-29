@@ -185,7 +185,7 @@ function renderLabels(){
 function cur(){return COUNTRIES.find(c=>c.id===sel.value)||COUNTRIES[0];}
 function updateWage(){const c=cur();$('tWageType').textContent=lang==='ar'?c.wageAr:c.wageEn;$('tCur').textContent='('+(lang==='ar'?c.cur:c.curEn)+')';
   $('tNote').textContent=(lang==='ar'?c.noteAr:c.noteEn)+'\n'+(lang==='ar'?'المصدر: ':'Source: ')+(lang==='ar'?c.srcAr:c.srcEn)+(lang==='ar'?' — آخر تحقق: 30 نوفمبر 2026.':' — last verified: Nov 30, 2026.')+'\n'+(lang==='ar'?'الدول المشمولة: كل دول الخليج + مصر والأردن ولبنان والمغرب والجزائر وتونس والعراق + الهند وتركيا وإندونيسيا وباكستان وبنغلاديش وسريلانكا ونيبال والفلبين.':'Covered: all GCC + Egypt, Jordan, Lebanon, Morocco, Algeria, Tunisia, Iraq + India, Turkey, Indonesia, Pakistan, Bangladesh, Sri Lanka, Nepal, Philippines.');}
-function fmt(n){return n.toLocaleString(lang==='ar'?'ar-EG':'en-US',{maximumFractionDigits:2});}
+function fmt(n){return n.toLocaleString('en',{maximumFractionDigits:2});}
 $('calc').onclick=()=>{
   const c=cur(),t=lang==='ar';
   const sal=parseFloat($('salary').value)||0;
