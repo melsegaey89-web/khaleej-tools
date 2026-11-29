@@ -18,7 +18,7 @@
 <div class="card">
   
   <h1 id="tTitle">مواقيت الصلاة</h1>
-  <p class="sub" id="tSub">لأي مدينة في العالم، عبر واجهة Aladhan المجانية</p>
+  <p class="sub" id="tSub">لأي مدينة في العالم، عبر واجهة Aladhan</p>
   <label id="tCity">المدينة</label>
   <input type="text" id="city" placeholder="Dubai / دبي">
   <label id="tCountry">الدولة</label>
@@ -45,7 +45,7 @@ fetch('https://api.aladhan.com/v1/methods').then(r=>r.json()).then(d=>{
 $('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   $('langToggle').textContent=lang==='ar'?'English':'عربي';
   $('tTitle').textContent=lang==='ar'?'مواقيت الصلاة':'Prayer Times';
-  $('tSub').textContent=lang==='ar'?'لأي مدينة في العالم، عبر واجهة Aladhan المجانية':'For any city worldwide، via the free Aladhan API';
+  $('tSub').textContent=lang==='ar'?'لأي مدينة في العالم، عبر واجهة Aladhan':'For any city worldwide, via the Aladhan API';
   $('tCity').textContent=lang==='ar'?'المدينة':'City';$('tCountry').textContent=lang==='ar'?'الدولة':'Country';
   $('tMethod').textContent=lang==='ar'?'طريقة الحساب':'Calculation method';$('go').textContent=lang==='ar'?'اعرض المواقيت':'Show times';
   $('tNote').textContent=lang==='ar'?'المصدر: Aladhan API. المواقيت تقديرية حسب طريقة الحساب المختارة؛ اعتمد دائماً على الجهة الرسمية في بلدك للأذان. آخر تحقق من المصدر: 30 نوفمبر 2026.':'Source: Aladhan API. Times are estimates per the chosen method; always follow your country official authority. Source last verified: Nov 30, 2026.';};
