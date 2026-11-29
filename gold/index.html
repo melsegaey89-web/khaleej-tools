@@ -50,7 +50,7 @@ function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;d
   CURS.forEach((c,i)=>{const o=$('currency').children[i];o.textContent=t?c[1]+' ('+c[0]+')':c[2]+' ('+c[0]+')';});
   $('tNote').textContent=t?'المصدر: gold-api.com (سعر الأونصة العالمي) و exchangerate-api.com (أسعار الصرف). أسعار الجرام محسوبة (أونصة = 31.1035 جرام). لا تشمل مصنعية أو ضرائب محلية — الأسعار إرشادية وليست نصيحة بيع أو شراء. آخر تحقق من المصدر: 30 نوفمبر 2026.':'Source: gold-api.com (spot ounce) and exchangerate-api.com (FX). Gram prices computed (oz = 31.1035 g). Excludes making charges and local taxes — indicative, not buy/sell advice. Source last verified: Nov 30, 2026.';
 }
-function fmt(n,c){return n.toLocaleString(lang==='ar'?'ar-EG':'en-US',{maximumFractionDigits:2,minimumFractionDigits:2})+' '+c;}
+function fmt(n,c){return n.toLocaleString('en',{maximumFractionDigits:2,minimumFractionDigits:2})+' '+c;}
 function render(){
   if(!DATA.usdPerOz||!DATA.rates)return;
   const c=$('currency').value;
@@ -58,7 +58,7 @@ function render(){
   let rows='';
   KARATS.forEach(([k,f])=>{rows+='<tr><td>'+(lang==='ar'?'عيار ':'Karat ')+k+'</td><td>'+fmt(g*f,c)+'</td></tr>';});
   $('times').innerHTML=rows;
-  $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString(lang==='ar'?'ar-EG':'en-US');
+  $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString('en');
 }
 async function load(){
   try{
