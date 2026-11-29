@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسعار العملات الرقمية اليوم | Crypto Prices Live</title>
+<meta name="description" content="أسعار أشهر العملات الرقمية بالدولار وعملات الخليج — للمعلومة فقط وليست نصيحة استثمارية. Live crypto prices in USD and GCC currencies.">
+<style>
+  :root { --ink:#251f21; --sub:#585254; --line:#eae9ea; --teal:#73a89a; --bg:#f4efec; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif; background:var(--bg); color:var(--ink); padding:16px; }
+  .card { max-width:520px; margin:0 auto; background:#fff; border-radius:20px; padding:24px; box-shadow:0 4px 24px rgba(0,0,0,.06); }
+  h1 { font-size:19px; margin:6px 0 4px; }
+  .sub { color:var(--sub); font-size:12.5px; margin-bottom:16px; }
+  label { display:block; font-size:13px; font-weight:600; margin:12px 0 6px; }
+  select { width:100%; padding:11px; border:1px solid var(--line); border-radius:10px; font-size:16px; background:#fff; }
+  table { width:100%; border-collapse:collapse; margin-top:16px; }
+  td { padding:9px 4px; border-bottom:1px solid var(--line); font-size:14.5px; }
+  td:last-child { text-align:left; font-weight:700; }
+  .up { color:#2e7d32; } .down { color:#b00; }
+  .updated, .note { font-size:11.5px; color:var(--sub); margin-top:12px; line-height:1.7; }
+  .lang { text-align:left; font-size:12px; } .lang a { color:var(--teal); cursor:pointer; }
+  .err { color:#b00; font-size:13px; margin-top:10px; display:none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="lang"><a id="langToggle">English</a></div>
+  <h1 id="tTitle">أسعار العملات الرقمية</h1>
+  <p class="sub" id="tSub">أسعار لحظية للمعلومة فقط — ليست نصيحة استثمارية أو توصية تداول</p>
+  <label id="tCur">العملة</label>
+  <select id="currency"></select>
+  <div id="err" class="err"></div>
+  <table id="times"></table>
+  <div class="updated" id="updated"></div>
+  <p class="note" id="tNote">المصدر: CoinGecko API. الأسعار استرشادية وقد تختلف عن المنصات المحلية. تداول الأصول الرقمية عالي المخاطر وقد يخضع لتنظيمات خاصة في بلدك — هذه الصفحة للمعلومة فقط ولا تقدم أي نصيحة مالية. آخر تحقق من المصدر: 30 نوفمبر 2026.</p>
+</div>
+<script>
+let lang='ar';
+const $=id=>document.getElementById(id);
+const CURS=[['usd','$'],['aed','د.إ'],['sar','ر.س'],['qar','ر.ق'],['kwd','د.ك'],['bhd','د.ب'],['omr','ر.ع'],['egp','ج.م'],['eur','€']];
+CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];o.textContent=c[0].toUpperCase();$('currency').appendChild(o);});
+async function load(){
+  try{
+    const cur=$('currency').value;
+    const d=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency='+cur+'&order=market_cap_desc&per_page=15&page=1&price_change_percentage=24h').then(r=>r.json());
+    let rows='<tr><td>'+(lang==='ar'?'العملة':'Coin')+'</td><td>'+(lang==='ar'?'السعر':'Price')+'</td><td>24h</td></tr>';
+    d.forEach(c=>{const ch=c.price_change_percentage_24h;const cls=ch>=0?'up':'down';
+      rows+='<tr><td>'+c.name+' ('+c.symbol.toUpperCase()+')</td><td>'+c.current_price.toLocaleString(lang==='ar'?'ar-EG':'en-US',{maximumFractionDigits:2})+'</td><td class="'+cls+'">'+ch.toFixed(2)+'%</td></tr>';});
+    $('times').innerHTML=rows;
+    $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString(lang==='ar'?'ar-EG':'en-US');
+  }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'Could not load prices';}
+}
+function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
+  $('langToggle').textContent=t?'English':'عربي';
+  $('tTitle').textContent=t?'أسعار العملات الرقمية':'Crypto Prices';
+  $('tSub').textContent=t?'أسعار لحظية للمعلومة فقط — ليست نصيحة استثمارية أو توصية تداول':'Live prices for information only — not investment advice';
+  $('tCur').textContent=t?'العملة':'Currency';
+  $('tNote').textContent=t?'المصدر: CoinGecko API. الأسعار استرشادية وقد تختلف عن المنصات المحلية. تداول الأصول الرقمية عالي المخاطر وقد يخضع لتنظيمات خاصة في بلدك — هذه الصفحة للمعلومة فقط ولا تقدم أي نصيحة مالية. آخر تحقق من المصدر: 30 نوفمبر 2026.':'Source: CoinGecko API. Prices are indicative and may differ from local platforms. Crypto trading is high-risk and may be regulated in your country — this page is informational only and gives no financial advice. Source last verified: Nov 30, 2026.';
+}
+$('currency').onchange=load;
+$('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';renderLabels();load();};
+renderLabels();load();
+</script>
+</body>
+</html>
