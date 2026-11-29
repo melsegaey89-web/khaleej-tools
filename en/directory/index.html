@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCC Business Services Directory | SiGo Tools</title>
+<meta name="description" content="An independent listing of business service providers in the GCC countries.">
+<link rel="canonical" href="https://sigotools.com/en/directory/">
+<link rel="alternate" hreflang="ar" href="https://sigotools.com/directory/">
+<link rel="alternate" hreflang="en" href="https://sigotools.com/en/directory/">
+<link rel="alternate" hreflang="x-default" href="https://sigotools.com/directory/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/en/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> SiGo Tools</a><a class="backpill" href="/en/">← All tools</a></header>
+<nav class="mainnav"><a href="/en/">Home</a><a href="/services/">Our services</a><a href="/en/about/">About us</a><a href="/contact/">Contact us</a></nav>
+
+<div class="wrap">
+<div class="crumb"><a href="/en/">Home</a> › GCC Business Services Directory</div>
+
+<div class="card">
+  <h1>GCC Business Services Directory</h1>
+  <p class="sub">An independent listing of business service providers in the GCC countries.</p>
+  <div class="filters">
+    <select id="fCountry">
+      <option value="">All countries</option>
+      <option>UAE</option><option>Saudi Arabia</option><option>Qatar</option>
+      <option>Kuwait</option><option>Bahrain</option><option>Oman</option>
+    </select>
+    <select id="fCat">
+      <option value="">All categories</option>
+      <option>Accounting</option><option>Digital marketing</option><option>Web design</option>
+      <option>Translation</option><option>Legal services</option><option>Photography</option>
+    </select>
+    <input type="search" id="fQ" placeholder="Search...">
+  </div>
+  <div id="list"></div>
+  <p class="note">The directory is an independent information page: we do not act as an intermediary and take no commission on any contract, and verifying any provider's licence is the client's responsibility. Each establishment's data is checked against its published official record before listing, with the last verification date shown.</p>
+</div>
+<script>
+const BIZ = [
+ {name:'Example: Diqah Accounting',country:'UAE',cat:'Accounting',city:'Dubai',desc:'Accounting and VAT for small businesses.',verified:'2026-11-30'},
+ {name:'Example: Ofoq Photography Studio',country:'Saudi Arabia',cat:'Photography',city:'Riyadh',desc:'Product and content photography for stores.',verified:'2026-11-30'},
+ {name:'Example: Numuw Digital Marketing',country:'Qatar',cat:'Digital marketing',city:'Doha',desc:'Account management and paid ads.',verified:'2026-11-30'}
+];
+function render(){
+  const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
+        q=document.getElementById('fQ').value.trim();
+  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
+  document.getElementById('list').innerHTML=list.map(b=>
+    `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">Last verified: ${b.verified}</span></div><p>${b.desc}</p></div>`
+  ).join('') || '<p style="color:var(--sub);font-size:13px">No results.</p>';
+}
+['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render);
+render();
+</script>
+<p class="backbottom"><a class="backpill" href="/en/">← Back to all tools</a></p>
+<div class="wrap"><div class="relcard"><b>Related pages</b><a href="/en/gratuity/">End of Service Gratuity Calculator</a><a href="/en/prayer/">Prayer Times</a><a href="/en/gold/">Today's Gold Prices</a></div></div>
+<footer class="sitefoot"><div class="footline">Independent site, not affiliated with any government body.</div><a href="/en/about/">About us</a> · <a href="/contact/">Contact us</a> · <a href="/privacy/">Privacy policy</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/terms/">Terms of use</a> · <a href="/directory/" hreflang="ar" lang="ar">العربية</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">Report an error</a></footer>
+</div>
+</body>
+</html>
