@@ -46,9 +46,9 @@ async function load(){
     const d=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency='+cur+'&order=market_cap_desc&per_page=15&page=1&price_change_percentage=24h').then(r=>r.json());
     let rows='<tr><td>'+(lang==='ar'?'العملة':'Coin')+'</td><td>'+(lang==='ar'?'السعر':'Price')+'</td><td>24h</td></tr>';
     d.forEach(c=>{const ch=c.price_change_percentage_24h;const cls=ch>=0?'up':'down';
-      rows+='<tr><td>'+c.name+' ('+c.symbol.toUpperCase()+')</td><td>'+c.current_price.toLocaleString(lang==='ar'?'ar-EG':'en-US',{maximumFractionDigits:2})+'</td><td class="'+cls+'">'+ch.toFixed(2)+'%</td></tr>';});
+      rows+='<tr><td>'+c.name+' ('+c.symbol.toUpperCase()+')</td><td>'+c.current_price.toLocaleString('en',{maximumFractionDigits:2})+'</td><td class="'+cls+'">'+ch.toFixed(2)+'%</td></tr>';});
     $('times').innerHTML=rows;
-    $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString(lang==='ar'?'ar-EG':'en-US');
+    $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString('en');
   }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'Could not load prices';}
 }
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
