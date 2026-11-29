@@ -119,3 +119,5 @@ table{border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(31,41,51,.05)
 .relcard b{color:#0d7a6f}
 .relcard a{color:#333;font-size:.9rem;text-decoration:none;background:#fff;border:1px solid #d5eae7;border-radius:8px;padding:.2rem .6rem}
 .footline{width:100%;color:#888;font-size:.85rem;margin-bottom:.4rem}
+
+h1,h2,h3,.gsec,.tagline{font-family:Cairo,Tajawal,sans-serif}
