@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مواقيت الصلاة لكل دول العالم | Prayer Times Worldwide</title>
+<meta name="description" content="مواقيت الصلاة والأذان لأي مدينة في العالم مع التاريخ الهجري وطريقة الحساب المناسبة. Prayer times for any city worldwide.">
+<style>
+  :root { --ink:#251f21; --sub:#585254; --line:#eae9ea; --teal:#73a89a; --bg:#f4efec; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif; background:var(--bg); color:var(--ink); padding:16px; }
+  .card { max-width:520px; margin:0 auto; background:#fff; border-radius:20px; padding:24px; box-shadow:0 4px 24px rgba(0,0,0,.06); }
+  h1 { font-size:19px; margin:6px 0 4px; }
+  .sub { color:var(--sub); font-size:12.5px; margin-bottom:16px; }
+  label { display:block; font-size:13px; font-weight:600; margin:12px 0 6px; }
+  input, select { width:100%; padding:11px; border:1px solid var(--line); border-radius:10px; font-size:16px; background:#fff; }
+  .row { display:flex; gap:10px; } .row > div { flex:1; }
+  button { width:100%; margin-top:18px; padding:14px; border:0; border-radius:10px; background:var(--teal); color:#fff; font-size:16px; font-weight:700; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin-top:16px; }
+  td { padding:10px 6px; border-bottom:1px solid var(--line); font-size:15px; }
+  td:last-child { text-align:left; font-weight:700; color:var(--teal); }
+  .result { display:none; margin-top:18px; }
+  .hijri { font-size:13px; color:var(--sub); margin-top:6px; }
+  .note { font-size:11px; color:var(--sub); margin-top:14px; line-height:1.7; }
+  .next { margin-top:14px; padding:12px; border-radius:12px; background:var(--bg); font-size:14px; font-weight:700; color:var(--teal); text-align:center; }
+  .lang { text-align:left; font-size:12px; } .lang a { color:var(--teal); cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="lang"><a id="langToggle">English</a></div>
+  <h1 id="tTitle">مواقيت الصلاة</h1>
+  <p class="sub" id="tSub">لأي مدينة في العالم — عبر واجهة Aladhan المجانية</p>
+  <label id="tCity">المدينة</label>
+  <input type="text" id="city" placeholder="Dubai / دبي">
+  <label id="tCountry">الدولة</label>
+  <input type="text" id="country" placeholder="United Arab Emirates / الإمارات">
+  <label id="tMethod">طريقة الحساب</label>
+  <select id="method"></select>
+  <button id="go">اعرض المواقيت</button>
+  <div class="result" id="result">
+    <div class="next" id="next"></div>
+    <table id="times"></table>
+    <div class="hijri" id="hijri"></div>
+  </div>
+  <p class="note" id="tNote">المصدر: Aladhan API. المواقيت تقديرية حسب طريقة الحساب المختارة؛ اعتمد دائماً على الجهة الرسمية في بلدك للأذان. آخر تحقق من المصدر: 30 نوفمبر 2026.</p>
+</div>
+<script>
+let lang='ar';
+const $=id=>document.getElementById(id);
+const NAMES={Fajr:['الفجر','Fajr'],Sunrise:['الشروق','Sunrise'],Dhuhr:['الظهر','Dhuhr'],Asr:['العصر','Asr'],Maghrib:['المغرب','Maghrib'],Isha:['العشاء','Isha']};
+fetch('https://api.aladhan.com/v1/methods').then(r=>r.json()).then(d=>{
+  Object.values(d.data).forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;$('method').appendChild(o);});
+  $('method').value=3;
+});
+$('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $('langToggle').textContent=lang==='ar'?'English':'عربي';
+  $('tTitle').textContent=lang==='ar'?'مواقيت الصلاة':'Prayer Times';
+  $('tSub').textContent=lang==='ar'?'لأي مدينة في العالم — عبر واجهة Aladhan المجانية':'For any city worldwide — via the free Aladhan API';
+  $('tCity').textContent=lang==='ar'?'المدينة':'City';$('tCountry').textContent=lang==='ar'?'الدولة':'Country';
+  $('tMethod').textContent=lang==='ar'?'طريقة الحساب':'Calculation method';$('go').textContent=lang==='ar'?'اعرض المواقيت':'Show times';
+  $('tNote').textContent=lang==='ar'?'المصدر: Aladhan API. المواقيت تقديرية حسب طريقة الحساب المختارة؛ اعتمد دائماً على الجهة الرسمية في بلدك للأذان. آخر تحقق من المصدر: 30 نوفمبر 2026.':'Source: Aladhan API. Times are estimates per the chosen method; always follow your country official authority. Source last verified: Nov 30, 2026.';};
+$('go').onclick=()=>{
+  const c=$('city').value.trim(),co=$('country').value.trim();
+  if(!c||!co)return;
+  fetch('https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(c)+'&country='+encodeURIComponent(co)+'&method='+$('method').value)
+  .then(r=>r.json()).then(d=>{
+    if(d.code!==200){$('result').style.display='block';$('times').innerHTML='';$('next').textContent=lang==='ar'?'تعذر إيجاد المدينة':'City not found';$('hijri').textContent='';return;}
+    const t=d.data.timings;
+    let rows='';['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach(k=>{rows+='<tr><td>'+NAMES[k][lang==='ar'?0:1]+'</td><td>'+t[k]+'</td></tr>';});
+    $('times').innerHTML=rows;
+    const h=d.data.date.hijri;
+    $('hijri').textContent=h.day+' '+h.month[lang==='ar'?'ar':'en']+' '+h.year+(lang==='ar'?' هـ':' AH');
+    const now=new Date();let nxt=null;
+    ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(k=>{const [hh,mm]=t[k].split(':');const dt=new Date(now);dt.setHours(+hh,+mm,0,0);if(dt>now&&!nxt)nxt={k,dt};});
+    $('next').textContent=nxt?(lang==='ar'?'الصلاة القادمة: ':'Next prayer: ')+NAMES[nxt.k][lang==='ar'?0:1]+' '+t[nxt.k]:(lang==='ar'?'الصلاة القادمة: الفجر غداً':'Next prayer: Fajr tomorrow');
+    $('result').style.display='block';
+  }).catch(()=>{$('result').style.display='block';$('next').textContent='Error';});
+};
+</script>
+</body>
+</html>
