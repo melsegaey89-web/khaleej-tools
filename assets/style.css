@@ -60,3 +60,14 @@ td:last-child{text-align:left;font-weight:700;color:var(--accent)}
 .topside{display:flex;gap:8px;align-items:center}
 .backpill{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--accent);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
 .backbottom{text-align:center;margin:18px 0 0}
+/* info pages */
+h2{font-size:16px;margin:22px 0 8px;font-weight:800;border-inline-start:4px solid var(--accent);padding-inline-start:10px}
+ul{margin:0;padding-inline-start:20px}
+li{font-size:13.5px;line-height:1.9;color:var(--ink)}
+.srcs li a{color:var(--accent);text-decoration:none;font-weight:700;word-break:break-all}
+/* landing pages */
+.tiers{display:flex;gap:14px;flex-wrap:wrap}
+.tier{flex:1 1 200px;border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.tier h3{margin:0 0 4px;font-size:16px}
+.price{font-size:24px;font-weight:800;color:var(--accent);margin:6px 0 10px}
+.cta{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;font-weight:700;text-decoration:none;font-size:14px}
