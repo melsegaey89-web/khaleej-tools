@@ -5,27 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>حاسبة مكافأة نهاية الخدمة لكل الدول | End of Service Gratuity Calculator</title>
 <meta name="description" content="احسب مكافأة نهاية الخدمة وفق قوانين العمل في الخليج والدول العربية والعالم: الإمارات، السعودية، قطر، الكويت، البحرين، عمان وغيرها. Calculate end of service gratuity per country labour law.">
-<style>
-  :root { --ink:#251f21; --sub:#585254; --line:#eae9ea; --teal:#73a89a; --bg:#f4efec; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif; background:var(--bg); color:var(--ink); padding:16px; }
-  .card { max-width:520px; margin:0 auto; background:#fff; border-radius:20px; padding:24px; box-shadow:0 4px 24px rgba(0,0,0,.06); }
-  h1 { font-size:19px; margin:6px 0 4px; }
-  .sub { color:var(--sub); font-size:12.5px; margin-bottom:16px; line-height:1.6; }
-  label { display:block; font-size:13px; font-weight:600; margin:12px 0 6px; }
-  input, select { width:100%; padding:11px; border:1px solid var(--line); border-radius:10px; font-size:16px; background:#fff; }
-  .row { display:flex; gap:10px; } .row > div { flex:1; }
-  button { width:100%; margin-top:18px; padding:14px; border:0; border-radius:10px; background:var(--teal); color:#fff; font-size:16px; font-weight:700; cursor:pointer; }
-  .result { display:none; margin-top:18px; padding:16px; border:1px solid var(--teal); border-radius:12px; }
-  .result .amount { font-size:24px; font-weight:700; color:var(--teal); }
-  .result .detail { font-size:12.5px; color:var(--sub); margin-top:8px; line-height:1.8; white-space:pre-line; }
-  .note { font-size:11px; color:var(--sub); margin-top:14px; line-height:1.7; }
-  .lang { text-align:left; font-size:12px; } .lang a { color:var(--teal); cursor:pointer; }
-</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<header class="topbar"><a class="brand" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> أدوات الخليج</a><a class="langpill" id="langToggle">English</a></header>
+<div class="wrap">
+
 <div class="card">
-  <div class="lang"><a id="langToggle">English</a></div>
+  
   <h1 id="tTitle">حاسبة مكافأة نهاية الخدمة</h1>
   <p class="sub" id="tSub">تقدير استرشادي وفق قانون العمل في كل دولة — لا يغني عن المصدر الرسمي أو الاستشارة القانونية</p>
 
@@ -212,5 +200,6 @@ sel.onchange=updateWage;
 $('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';renderLabels();};
 renderLabels();
 </script>
+</div>
 </body>
 </html>
