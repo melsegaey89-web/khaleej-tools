@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل مقدمي خدمات الأعمال في الخليج | GCC Business Services Directory</title>
+<meta name="description" content="دليل مستقل لمقدمي خدمات الأعمال في دول الخليج الست: محاسبة، تسويق، مواقع، ترجمة، وخدمات الشركات.">
+<style>
+  :root { --ink:#251f21; --sub:#585254; --line:#eae9ea; --teal:#73a89a; --bg:#f4efec; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif; background:var(--bg); color:var(--ink); padding:16px; }
+  .card { max-width:760px; margin:0 auto; background:#fff; border-radius:20px; padding:26px; box-shadow:0 4px 24px rgba(0,0,0,.06); }
+  h1 { font-size:21px; } .sub { color:var(--sub); font-size:13px; margin:6px 0 18px; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .filters select, .filters input { padding:10px; border:1px solid var(--line); border-radius:10px; font-size:14px; background:#fff; }
+  .filters input { flex:1; min-width:160px; }
+  .biz { border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; }
+  .biz h3 { margin:0 0 2px; font-size:15px; }
+  .biz .meta { font-size:12px; color:var(--sub); }
+  .biz p { font-size:13px; margin:8px 0 0; }
+  .badge { display:inline-block; font-size:11px; background:var(--bg); border-radius:20px; padding:2px 10px; margin-inline-start:6px; color:var(--sub); }
+  .note { font-size:11px; color:var(--sub); margin-top:16px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>دليل مقدمي خدمات الأعمال في الخليج</h1>
+  <p class="sub">قائمة مستقلة ومجانية — الإدراج الأساسي مجاني، والتمييز المدفوع يظهر بعلامة "مميز".</p>
+  <div class="filters">
+    <select id="fCountry">
+      <option value="">كل الدول</option>
+      <option>الإمارات</option><option>السعودية</option><option>قطر</option>
+      <option>الكويت</option><option>البحرين</option><option>عُمان</option>
+    </select>
+    <select id="fCat">
+      <option value="">كل الفئات</option>
+      <option>محاسبة</option><option>تسويق رقمي</option><option>تصميم مواقع</option>
+      <option>ترجمة</option><option>خدمات قانونية</option><option>تصوير</option>
+    </select>
+    <input type="search" id="fQ" placeholder="ابحث...">
+  </div>
+  <div id="list"></div>
+  <p class="note">الدليل صفحة معلومات مستقلة: لا نتوسط ولا نأخذ عمولة على أي تعاقد، والتحقق من ترخيص أي مقدم خدمة مسؤولية المتعامل معه. تُراجع بيانات كل منشأة من سجلها الرسمي المعلن قبل النشر ويظهر تاريخ آخر تحقق.</p>
+</div>
+<script>
+const BIZ = [
+ {name:'مثال: مكتبة دقة للمحاسبة',country:'الإمارات',cat:'محاسبة',city:'دبي',desc:'محاسبة وضريبة قيمة مضافة للشركات الصغيرة.',verified:'2026-11-30'},
+ {name:'مثال: استوديو أفق للتصوير',country:'السعودية',cat:'تصوير',city:'الرياض',desc:'تصوير منتجات ومحتوى للمتاجر.',verified:'2026-11-30'},
+ {name:'مثال: نمو للتسويق الرقمي',country:'قطر',cat:'تسويق رقمي',city:'الدوحة',desc:'إدارة حسابات وإعلانات مدفوعة.',verified:'2026-11-30'}
+];
+function render(){
+  const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
+        q=document.getElementById('fQ').value.trim();
+  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
+  document.getElementById('list').innerHTML=list.map(b=>
+    `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}، ${b.country}<span class="badge">${b.cat}</span><span class="badge">آخر تحقق: ${b.verified}</span></div><p>${b.desc}</p></div>`
+  ).join('') || '<p style="color:var(--sub);font-size:13px">لا نتائج.</p>';
+}
+['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render);
+render();
+</script>
+</body>
+</html>
