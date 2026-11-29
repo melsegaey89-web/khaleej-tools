@@ -10,14 +10,15 @@
 </head>
 <body>
 <header class="topbar"><a class="brand" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> أدوات سيجو</a><span class="topside"><a class="backpill" href="../">→ كل الأدوات</a><a class="langpill" id="langToggle">English</a></span></header>
-<nav class="mainnav"><a href="../">الرئيسية</a><a href="../#services">خدماتنا</a><a href="../about/">نبذة عنا</a><a href="../contact/">اتصل بنا</a></nav>
+<nav class="mainnav"><a href="../">الرئيسية</a><a href="../services/">خدماتنا</a><a href="../about/">نبذة عنا</a><a href="../contact/">اتصل بنا</a></nav>
 
 <div class="wrap">
+<div class="crumb"><a href="../">الرئيسية</a> ‹ حاسبة مكافأة نهاية الخدمة</div>
 
 <div class="card">
   
   <h1 id="tTitle">حاسبة مكافأة نهاية الخدمة</h1>
-  <p class="sub" id="tSub">تقدير استرشادي وفق قانون العمل في كل دولة — لا يغني عن المصدر الرسمي أو الاستشارة القانونية</p>
+  <p class="sub" id="tSub">تقدير استرشادي وفق قانون العمل في كل دولة، لا يغني عن المصدر الرسمي أو الاستشارة القانونية</p>
 
   <label id="tCountry">الدولة</label>
   <select id="country"></select>
@@ -94,7 +95,7 @@ const COUNTRIES = [
   srcAr:'وزارة العمل الأردنية',srcEn:'Jordan Ministry of Labour'},
  {id:'LB',g:'arab',ar:'لبنان',en:'Lebanon',cur:'ليرة',curEn:'LBP',minYears:1,wageAr:'الأخير',wageEn:'last',
   tiers:[[Infinity,30]],resign:y=>y<1?0:y>=20?1:0.5,cap:Infinity,
-  noteAr:'تعويض نهاية الخدمة شهر عن كل سنة (نظام الضمان الاجتماعي 1963). عند ترك العمل قبل 20 سنة يخفض التعويض بين 50% و85% حسب المدة — حسبنا هنا 50% كتقدير متحفظ. راجع الصندوق الوطني للضمان.',noteEn:'End-of-service indemnity: one month of last wage per year (NSSF scheme, 1963). Leaving before 20 years reduces it to 50-85% by service length — we estimate 50%. Verify with the NSSF.',
+  noteAr:'تعويض نهاية الخدمة شهر عن كل سنة (نظام الضمان الاجتماعي 1963). عند ترك العمل قبل 20 سنة يخفض التعويض بين 50% و85% حسب المدة، حسبنا هنا 50% كتقدير متحفظ. راجع الصندوق الوطني للضمان.',noteEn:'End-of-service indemnity: one month of last wage per year (NSSF scheme, 1963). Leaving before 20 years reduces it to 50-85% by service length، we estimate 50%. Verify with the NSSF.',
   srcAr:'الصندوق الوطني للضمان الاجتماعي',srcEn:'Lebanon NSSF'},
  {id:'MA',g:'arab',ar:'المغرب',en:'Morocco',cur:'درهم',curEn:'MAD',minYears:0.5,wageAr:'الشهري',wageEn:'monthly',
   tiers:[[5,12],[10,18],[15,24],[Infinity,30]],resign:y=>0,cap:Infinity,employerOnly:true,
@@ -106,7 +107,7 @@ const COUNTRIES = [
   srcAr:'قانون علاقات العمل الجزائري 90-11',srcEn:'Algerian Law 90-11'},
  {id:'TN',g:'arab',ar:'تونس',en:'Tunisia',cur:'دينار',curEn:'TND',minYears:0,wageAr:'الشهري',wageEn:'monthly',
   tiers:[[Infinity,12]],resign:y=>0,cap:Infinity,employerOnly:true,
-  noteAr:'تعويض الفصل لأسباب اقتصادية/تقنية وفق مجلة الشغل: يوم عن كل شهر عمل بحد أقصى 12 شهراً في بعض الأحكام. تقدير مبسط — راجع مكتب التشغيل.',noteEn:'Economic-dismissal indemnity (Code du travail): one day per month of service, with caps in some provisions. Simplified estimate — verify with ANETI.',
+  noteAr:'تعويض الفصل لأسباب اقتصادية/تقنية وفق مجلة الشغل: يوم عن كل شهر عمل بحد أقصى 12 شهراً في بعض الأحكام. تقدير مبسط، راجع مكتب التشغيل.',noteEn:'Economic-dismissal indemnity (Code du travail): one day per month of service, with caps in some provisions. Simplified estimate، verify with ANETI.',
   srcAr:'مجلة الشغل التونسية',srcEn:'Tunisian Labour Code'},
  {id:'IQ',g:'arab',ar:'العراق',en:'Iraq',cur:'دينار',curEn:'IQD',minYears:1,wageAr:'الشهري',wageEn:'monthly',
   tiers:[[Infinity,14]],resign:y=>y>=1?1:0,cap:Infinity,
@@ -122,7 +123,7 @@ const COUNTRIES = [
   srcAr:'وزارة العمل والضمان الاجتماعي التركية',srcEn:'Turkey ÇSGB'},
  {id:'ID',g:'world',ar:'إندونيسيا',en:'Indonesia',cur:'روبية',curEn:'IDR',minYears:0,wageAr:'الشهري',wageEn:'monthly',
   months:[[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[Infinity,9]],resign:y=>0,cap:Infinity,employerOnly:true,
-  noteAr:'تعويض إنهاء الخدمة وفق PP 35/2021: من شهر إلى 9 أشهر حسب سنوات الخدمة، وتضرب النسبة حسب سبب الإنهاء (0.5 إلى 2). حسبنا النسبة الكاملة (1) — راجع الوزارة.',noteEn:'Severance per PP 35/2021: 1-9 months by years of service, multiplied by a 0.5-2 factor by termination cause; we show factor 1. Verify with the Ministry of Manpower.',
+  noteAr:'تعويض إنهاء الخدمة وفق PP 35/2021: من شهر إلى 9 أشهر حسب سنوات الخدمة، وتضرب النسبة حسب سبب الإنهاء (0.5 إلى 2). حسبنا النسبة الكاملة (1)، راجع الوزارة.',noteEn:'Severance per PP 35/2021: 1-9 months by years of service, multiplied by a 0.5-2 factor by termination cause; we show factor 1. Verify with the Ministry of Manpower.',
   srcAr:'وزارة القوى العاملة الإندونيسية',srcEn:'Indonesia Kemnaker'},
  {id:'PK',g:'world',ar:'باكستان',en:'Pakistan',cur:'روبية',curEn:'PKR',minYears:1,wageAr:'الأخير',wageEn:'last',
   tiers:[[Infinity,30]],resign:y=>y>=1?1:0,cap:Infinity,
@@ -159,7 +160,7 @@ function renderLabels(){
   document.documentElement.lang=t?'ar':'en';document.documentElement.dir=t?'rtl':'ltr';
   $('langToggle').textContent=t?'English':'عربي';
   $('tTitle').textContent=t?'حاسبة مكافأة نهاية الخدمة':'End of Service Gratuity Calculator';
-  $('tSub').textContent=t?'تقدير استرشادي وفق قانون العمل في كل دولة — لا يغني عن المصدر الرسمي أو الاستشارة القانونية':'Indicative estimate per each country labour law — not a substitute for the official source or legal advice';
+  $('tSub').textContent=t?'تقدير استرشادي وفق قانون العمل في كل دولة، لا يغني عن المصدر الرسمي أو الاستشارة القانونية':'Indicative estimate per each country labour law، not a substitute for the official source or legal advice';
   $('tCountry').textContent=t?'الدولة':'Country';
   $('tStart').textContent=t?'تاريخ بداية العمل':'Start date';
   $('tEnd').textContent=t?'تاريخ نهاية العمل':'End date';
@@ -175,7 +176,7 @@ function renderLabels(){
 }
 function cur(){return COUNTRIES.find(c=>c.id===sel.value)||COUNTRIES[0];}
 function updateWage(){const c=cur();$('tWageType').textContent=lang==='ar'?c.wageAr:c.wageEn;$('tCur').textContent='('+(lang==='ar'?c.cur:c.curEn)+')';
-  $('tNote').textContent=(lang==='ar'?c.noteAr:c.noteEn)+'\n'+(lang==='ar'?'المصدر: ':'Source: ')+(lang==='ar'?c.srcAr:c.srcEn)+(lang==='ar'?' — آخر تحقق: 30 نوفمبر 2026.':' — last verified: Nov 30, 2026.')+'\n'+(lang==='ar'?'الدول المشمولة: كل دول الخليج + مصر والأردن ولبنان والمغرب والجزائر وتونس والعراق + الهند وتركيا وإندونيسيا وباكستان وبنغلاديش وسريلانكا ونيبال والفلبين.':'Covered: all GCC + Egypt, Jordan, Lebanon, Morocco, Algeria, Tunisia, Iraq + India, Turkey, Indonesia, Pakistan, Bangladesh, Sri Lanka, Nepal, Philippines.');}
+  $('tNote').textContent=(lang==='ar'?c.noteAr:c.noteEn)+'\n'+(lang==='ar'?'المصدر: ':'Source: ')+(lang==='ar'?c.srcAr:c.srcEn)+(lang==='ar'?'، آخر تحقق: 30 نوفمبر 2026.':'، last verified: Nov 30, 2026.')+'\n'+(lang==='ar'?'الدول المشمولة: كل دول الخليج + مصر والأردن ولبنان والمغرب والجزائر وتونس والعراق + الهند وتركيا وإندونيسيا وباكستان وبنغلاديش وسريلانكا ونيبال والفلبين.':'Covered: all GCC + Egypt, Jordan, Lebanon, Morocco, Algeria, Tunisia, Iraq + India, Turkey, Indonesia, Pakistan, Bangladesh, Sri Lanka, Nepal, Philippines.');}
 function fmt(n){return n.toLocaleString('en',{maximumFractionDigits:2});}
 $('calc').onclick=()=>{
   const c=cur(),t=lang==='ar';
@@ -197,14 +198,15 @@ $('calc').onclick=()=>{
   amt*=factor;
   if(resign&&factor<1)lines.push((t?'معامل الاستقالة: ':'Resignation factor: ')+fmt(factor));
   $('amount').textContent=fmt(Math.round(amt*100)/100)+' '+(t?c.cur:c.curEn);
-  $('breakdown').textContent=lines.join('\n')+'\n\n'+(t?c.noteAr:c.noteEn)+'\n'+(t?'المصدر: ':'Source: ')+(t?c.srcAr:c.srcEn)+(t?' — آخر تحقق: 30 نوفمبر 2026.':' — last verified: Nov 30, 2026.');
+  $('breakdown').textContent=lines.join('\n')+'\n\n'+(t?c.noteAr:c.noteEn)+'\n'+(t?'المصدر: ':'Source: ')+(t?c.srcAr:c.srcEn)+(t?'، آخر تحقق: 30 نوفمبر 2026.':'، last verified: Nov 30, 2026.');
 };
 sel.onchange=updateWage;
 $('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';renderLabels();};
 renderLabels();
 </script>
 <p class="backbottom"><a class="backpill" href="../">→ العودة إلى كل الأدوات</a></p>
-<footer class="sitefoot"><a href="https://sigotools.com/about/">من نحن</a> · <a href="https://sigotools.com/contact/">اتصل بنا</a> · <a href="https://sigotools.com/privacy/">سياسة الخصوصية</a> · <a href="https://sigotools.com/disclaimer/">إخلاء المسؤولية</a> · <a href="mailto:info@sigotools.com?subject=الإبلاغ عن خطأ في الموقع">أبلغ عن خطأ</a></footer>
+<div class="wrap"><div class="relcard"><b>صفحات ذات صلة</b><a href="../prayer/">مواقيت الصلاة</a><a href="../gold/">أسعار الذهب اليوم</a><a href="../crypto/">أسعار العملات الرقمية</a></div></div>
+<footer class="sitefoot"><div class="footline">موقع مستقل غير تابع لأي جهة حكومية.</div><a href="https://sigotools.com/about/">من نحن</a> · <a href="https://sigotools.com/contact/">اتصل بنا</a> · <a href="https://sigotools.com/privacy/">سياسة الخصوصية</a> · <a href="https://sigotools.com/disclaimer/">إخلاء المسؤولية</a> · <a href="https://sigotools.com/terms/">شروط الاستخدام</a> · <a href="https://sigotools.com/en/">English</a> · <a href="mailto:info@sigotools.com?subject=الإبلاغ عن خطأ في الموقع">أبلغ عن خطأ</a></footer>
 </div>
 </body>
 </html>
