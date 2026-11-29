@@ -10,14 +10,15 @@
 </head>
 <body>
 <header class="topbar"><a class="brand" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> أدوات سيجو</a><span class="topside"><a class="backpill" href="../">→ كل الأدوات</a><a class="langpill" id="langToggle">English</a></span></header>
-<nav class="mainnav"><a href="../">الرئيسية</a><a href="../#services">خدماتنا</a><a href="../about/">نبذة عنا</a><a href="../contact/">اتصل بنا</a></nav>
+<nav class="mainnav"><a href="../">الرئيسية</a><a href="../services/">خدماتنا</a><a href="../about/">نبذة عنا</a><a href="../contact/">اتصل بنا</a></nav>
 
 <div class="wrap">
+<div class="crumb"><a href="../">الرئيسية</a> ‹ مواقيت الصلاة</div>
 
 <div class="card">
   
   <h1 id="tTitle">مواقيت الصلاة</h1>
-  <p class="sub" id="tSub">لأي مدينة في العالم — عبر واجهة Aladhan المجانية</p>
+  <p class="sub" id="tSub">لأي مدينة في العالم، عبر واجهة Aladhan المجانية</p>
   <label id="tCity">المدينة</label>
   <input type="text" id="city" placeholder="Dubai / دبي">
   <label id="tCountry">الدولة</label>
@@ -44,7 +45,7 @@ fetch('https://api.aladhan.com/v1/methods').then(r=>r.json()).then(d=>{
 $('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   $('langToggle').textContent=lang==='ar'?'English':'عربي';
   $('tTitle').textContent=lang==='ar'?'مواقيت الصلاة':'Prayer Times';
-  $('tSub').textContent=lang==='ar'?'لأي مدينة في العالم — عبر واجهة Aladhan المجانية':'For any city worldwide — via the free Aladhan API';
+  $('tSub').textContent=lang==='ar'?'لأي مدينة في العالم، عبر واجهة Aladhan المجانية':'For any city worldwide، via the free Aladhan API';
   $('tCity').textContent=lang==='ar'?'المدينة':'City';$('tCountry').textContent=lang==='ar'?'الدولة':'Country';
   $('tMethod').textContent=lang==='ar'?'طريقة الحساب':'Calculation method';$('go').textContent=lang==='ar'?'اعرض المواقيت':'Show times';
   $('tNote').textContent=lang==='ar'?'المصدر: Aladhan API. المواقيت تقديرية حسب طريقة الحساب المختارة؛ اعتمد دائماً على الجهة الرسمية في بلدك للأذان. آخر تحقق من المصدر: 30 نوفمبر 2026.':'Source: Aladhan API. Times are estimates per the chosen method; always follow your country official authority. Source last verified: Nov 30, 2026.';};
@@ -67,7 +68,8 @@ $('go').onclick=()=>{
 };
 </script>
 <p class="backbottom"><a class="backpill" href="../">→ العودة إلى كل الأدوات</a></p>
-<footer class="sitefoot"><a href="https://sigotools.com/about/">من نحن</a> · <a href="https://sigotools.com/contact/">اتصل بنا</a> · <a href="https://sigotools.com/privacy/">سياسة الخصوصية</a> · <a href="https://sigotools.com/disclaimer/">إخلاء المسؤولية</a> · <a href="mailto:info@sigotools.com?subject=الإبلاغ عن خطأ في الموقع">أبلغ عن خطأ</a></footer>
+<div class="wrap"><div class="relcard"><b>صفحات ذات صلة</b><a href="../gratuity/">حاسبة مكافأة نهاية الخدمة</a><a href="../gold/">أسعار الذهب اليوم</a><a href="../crypto/">أسعار العملات الرقمية</a></div></div>
+<footer class="sitefoot"><div class="footline">موقع مستقل غير تابع لأي جهة حكومية.</div><a href="https://sigotools.com/about/">من نحن</a> · <a href="https://sigotools.com/contact/">اتصل بنا</a> · <a href="https://sigotools.com/privacy/">سياسة الخصوصية</a> · <a href="https://sigotools.com/disclaimer/">إخلاء المسؤولية</a> · <a href="https://sigotools.com/terms/">شروط الاستخدام</a> · <a href="https://sigotools.com/en/">English</a> · <a href="mailto:info@sigotools.com?subject=الإبلاغ عن خطأ في الموقع">أبلغ عن خطأ</a></footer>
 </div>
 </body>
 </html>
