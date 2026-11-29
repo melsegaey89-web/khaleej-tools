@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Today's Gold Prices | Per Gram by Karat</title>
+<meta name="description" content="Gold price per gram for every karat in GCC and world currencies, live from data providers. For information only, not a trading recommendation.">
+
+<link rel="canonical" href="https://sigotools.com/en/gold/">
+<link rel="alternate" hreflang="ar" href="https://sigotools.com/gold/">
+<link rel="alternate" hreflang="en" href="https://sigotools.com/en/gold/">
+<link rel="alternate" hreflang="x-default" href="https://sigotools.com/gold/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><style>:root{--accent:var(--gold);--accent-dark:var(--gold-dark)}</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/en/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> SiGo Tools</a><span class="topside"><a class="backpill" href="/en/">← All tools</a><a class="langpill" id="langToggle">عربي</a></span></header>
+<nav class="mainnav"><a href="/en/">Home</a><a href="/services/">Our services</a><a href="/en/about/">About us</a><a href="/contact/">Contact us</a></nav>
+
+<div class="wrap">
+<div class="crumb"><a href="/en/">Home</a> › Today's Gold Prices</div>
+
+<div class="card">
+  
+  <h1 id="tTitle">Gold Prices Today</h1>
+  <p class="sub" id="tSub">Price per gram by karat, live data, for information only, not investment advice</p>
+  <label id="tCur">Currency</label>
+  <select id="currency"></select>
+  <div id="err" class="err">Could not load prices</div>
+  <table id="times"></table>
+  <div class="updated" id="updated"></div>
+  <noscript><p class="note">This tool needs JavaScript. Its rules come from official sources cited on the page, with the last verification date shown.</p></noscript>
+<p class="note" id="tNote">Source: gold-api.com (spot ounce) and exchangerate-api.com (FX). Gram prices computed (oz = 31.1035 g). Excludes making charges and local taxes, indicative, not buy/sell advice. Source last verified: Nov 30, 2026.</p>
+</div>
+<script>
+let lang='en';
+const $=id=>document.getElementById(id);
+const CURS=[['AED','درهم إماراتي','UAE Dirham'],['SAR','ريال سعودي','Saudi Riyal'],['QAR','ريال قطري','Qatari Riyal'],['KWD','دينار كويتي','Kuwaiti Dinar'],['BHD','دينار بحريني','Bahraini Dinar'],['OMR','ريال عماني','Omani Rial'],['EGP','جنيه مصري','Egyptian Pound'],['JOD','دينار أردني','Jordanian Dinar'],['USD','دولار أمريكي','US Dollar'],['EUR','يورو','Euro'],['INR','روبية هندية','Indian Rupee'],['PKR','روبية باكستانية','Pakistani Rupee'],['TRY','ليرة تركية','Turkish Lira'],['GBP','جنيه إسترليني','British Pound']];
+const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
+let DATA={usdPerOz:null,rates:null};
+CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
+function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
+  $('langToggle').textContent=t?'English':'عربي';
+  $('tTitle').textContent=t?'أسعار الذهب اليوم':'Gold Prices Today';
+  $('tSub').textContent=t?'سعر الجرام لكل العيارات، بيانات لحظية، للمعلومة فقط وليست نصيحة استثمارية': 'Price per gram by karat, live data, for information only, not investment advice';
+  $('tCur').textContent=t?'العملة':'Currency';
+  CURS.forEach((c,i)=>{const o=$('currency').children[i];o.textContent=t?c[1]+' ('+c[0]+')':c[2]+' ('+c[0]+')';});
+  $('tNote').textContent=t?'المصدر: gold-api.com (سعر الأونصة العالمي) و exchangerate-api.com (أسعار الصرف). أسعار الجرام محسوبة (أونصة = 31.1035 جرام). لا تشمل مصنعية أو ضرائب محلية، الأسعار إرشادية وليست نصيحة بيع أو شراء. آخر تحقق من المصدر: 30 نوفمبر 2026.': 'Source: gold-api.com (spot ounce) and exchangerate-api.com (FX). Gram prices computed (oz = 31.1035 g). Excludes making charges and local taxes, indicative, not buy/sell advice. Source last verified: Nov 30, 2026.';
+}
+function fmt(n,c){return n.toLocaleString('en',{maximumFractionDigits:2,minimumFractionDigits:2})+' '+c;}
+function render(){
+  if(!DATA.usdPerOz||!DATA.rates)return;
+  const c=$('currency').value;
+  const g=DATA.usdPerOz/31.1035*(DATA.rates[c]||1);
+  let rows='';
+  KARATS.forEach(([k,f])=>{rows+='<tr><td>'+(lang==='ar'?'عيار ':'Karat ')+k+'</td><td>'+fmt(g*f,c)+'</td></tr>';});
+  $('times').innerHTML=rows;
+  $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString('en');
+}
+async function load(){
+  try{
+    const [g,fx]=await Promise.all([
+      fetch('https://api.gold-api.com/price/XAU').then(r=>r.json()),
+      fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())]);
+    DATA.usdPerOz=g.price;DATA.rates=fx.rates;render();
+  }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'Could not load prices';}
+}
+$('currency').onchange=render;
+$('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';renderLabels();render();};
+renderLabels();load();
+</script>
+<p class="backbottom"><a class="backpill" href="/en/">← Back to all tools</a></p>
+<div class="wrap"><div class="relcard"><b>Related pages</b><a href="/en/gratuity/">Gratuity calculator</a><a href="/en/prayer/">Prayer times</a><a href="/en/crypto/">Cryptocurrency prices</a></div></div>
+<footer class="sitefoot"><div class="footline">Independent site, not affiliated with any government body.</div><a href="/en/about/">About us</a> · <a href="/contact/">Contact us</a> · <a href="/privacy/">Privacy policy</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/terms/">Terms of use</a> · <a href="/gold/" hreflang="ar" lang="ar">العربية</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">Report an error</a></footer>
+</div>
+</body>
+</html>
