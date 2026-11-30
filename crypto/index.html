@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أسعار العملات الرقمية اليوم | Crypto Prices Live</title>
+<title>أسعار العملات الرقمية اليوم | Worldly</title>
 <meta name="description" content="أسعار أشهر العملات الرقمية بالدولار وعملات الخليج، للمعلومة فقط وليست نصيحة استثمارية. Live crypto prices in USD and GCC currencies.">
 
 <link rel="canonical" href="https://sigotools.com/crypto/">
@@ -20,15 +20,15 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Worldly">
-<meta property="og:title" content="أسعار العملات الرقمية اليوم | Crypto Prices Live">
+<meta property="og:title" content="أسعار العملات الرقمية اليوم | Worldly">
 <meta property="og:description" content="أسعار أشهر العملات الرقمية بالدولار وعملات الخليج، للمعلومة فقط وليست نصيحة استثمارية. Live crypto prices in USD and GCC currencies.">
 <meta property="og:url" content="https://sigotools.com/crypto/">
 <meta property="og:locale" content="ar_AR">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle">English</a></span></header>
-<nav class="mainnav"><a href="../">الرئيسية</a><a href="../services/">خدماتنا</a><a href="../about/">نبذة عنا</a><a href="../contact/">اتصل بنا</a></nav>
+<header class="topbar"><a class="brand" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle" href="/en/crypto/">English</a><a class="langpill" href="/ur/crypto/">اردو</a></span></header>
+<nav class="mainnav"><a href="../">الرئيسية</a><a href="/#tools">الأدوات</a><a href="/#guides">الأدلة</a><a href="../services/">خدماتنا</a><a href="../about/">نبذة عنا</a><a href="../contact/">اتصل بنا</a></nav>
 
 <div class="wrap">
 <div class="crumb"><a href="../">الرئيسية</a> ‹ أسعار العملات الرقمية</div>
@@ -41,6 +41,7 @@
   <select id="currency"></select>
   <div id="err" class="err"></div>
   <table id="times"></table>
+<p class="note">تعرض هذه الأداة أسعار أبرز العملات الرقمية لحظياً من مصدر CoinGecko API، محولة لعملتك. الأسعار للمعلومة فقط وليست نصيحة استثمارية أو توصية تداول؛ العملات الرقمية عالية المخاطر وقد تخسر رأس مالك.</p>
   <div class="updated" id="updated"></div>
   <noscript><p class="note">أسعار العملات الرقمية لحظياً من CoinGecko للمعلومة فقط وليست نصيحة استثمارية. فعّل جافاسكربت لعرض الأسعار.</p></noscript>
 <p class="note" id="tNote">المصدر: CoinGecko API. الأسعار استرشادية وقد تختلف عن المنصات المحلية. تداول الأصول الرقمية عالي المخاطر وقد يخضع لتنظيمات خاصة في بلدك، هذه الصفحة للمعلومة فقط ولا تقدم أي نصيحة مالية. آخر تحقق من المصدر: 30 نوفمبر 2026.</p>
@@ -50,7 +51,7 @@ let lang='ar';
 const $=id=>document.getElementById(id);
 const CURS=[['usd','$'],['aed','د.إ'],['sar','ر.س'],['qar','ر.ق'],['kwd','د.ك'],['bhd','د.ب'],['omr','ر.ع'],['egp','ج.م'],['eur','€']];
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];o.textContent=c[0].toUpperCase();$('currency').appendChild(o);});
-async function load(){
+async function load(){$('err').style.display='block';$('err').textContent=lang==='ar'?'جاري تحميل الأسعار…':'Loading prices…';
   try{
     const cur=$('currency').value;
     const d=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency='+cur+'&order=market_cap_desc&per_page=15&page=1&price_change_percentage=24h').then(r=>r.json());
@@ -59,10 +60,10 @@ async function load(){
       rows+='<tr><td>'+c.name+' ('+c.symbol.toUpperCase()+')</td><td>'+c.current_price.toLocaleString('en',{maximumFractionDigits:2})+'</td><td class="'+cls+'">'+ch.toFixed(2)+'%</td></tr>';});
     $('times').innerHTML=rows;
     $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString('en');
-  }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'Could not load prices';}
+  }catch(e){$('err').innerHTML=(lang==='ar'?'تعذر تحميل الأسعار. ':'Could not load prices. ')+'<button type="button" onclick="load()" style="margin-inline-start:8px;padding:6px 14px;border:1px solid #c0392b;background:#fff;color:#c0392b;border-radius:10px;cursor:pointer">'+(lang==='ar'?'إعادة المحاولة':'Retry')+'</button>';}
 }
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
-  $('langToggle').textContent=t?'English':'عربي';
+  $('langToggle').textContent=t?'English':'العربية';
   $('tTitle').textContent=t?'أسعار العملات الرقمية':'Crypto Prices';
   $('tSub').textContent=t?'أسعار لحظية للمعلومة فقط، ليست نصيحة استثمارية أو توصية تداول':'Live prices for information only، not investment advice';
   $('tCur').textContent=t?'العملة':'Currency';
