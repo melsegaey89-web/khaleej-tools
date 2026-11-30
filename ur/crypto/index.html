@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کرپٹو کرنسی کی قیمتیں | براہِ راست، صرف معلومات</title>
+<meta name="description" content="CoinGecko سے براہِ راست کرپٹو کرنسی کی قیمتیں۔ صرف معلومات کے لیے، سرمایہ کاری کا مشورہ نہیں۔">
+
+<link rel="canonical" href="https://sigotools.com/ur/crypto/">
+<link rel="alternate" hreflang="ar" href="https://sigotools.com/crypto/">
+<link rel="alternate" hreflang="en" href="https://sigotools.com/en/crypto/">
+<link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/crypto/">
+<link rel="alternate" hreflang="x-default" href="https://sigotools.com/crypto/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/ur/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> سیگو ٹولز</a><span class="topside"><a class="backpill" href="/ur/">← تمام ٹولز</a><a class="langpill" id="langToggle">العربية</a></span></header>
+<nav class="mainnav"><a href="/ur/">ہوم</a><a href="/services/">ہماری خدمات</a><a href="/ur/about/">ہمارے بارے میں</a><a href="/contact/">رابطہ کریں</a></nav>
+
+<div class="wrap">
+<div class="crumb"><a href="/ur/">ہوم</a> › کرپٹو کرنسی کی قیمتیں</div>
+
+<div class="card">
+  <h1 id="tTitle">کرپٹو قیمتیں</h1>
+  <p class="sub" id="tSub">براہِ راست قیمتیں صرف معلومات کے لیے، سرمایہ کاری کا مشورہ نہیں</p>
+  <label id="tCur">کرنسی</label>
+  <select id="currency"></select>
+  <div id="err" class="err">قیمتیں لوڈ نہیں ہو سکیں</div>
+  <table id="times"></table>
+  <div class="updated" id="updated"></div>
+  <noscript><p class="note">اس ٹول کے لیے جاوا اسکرپٹ درکار ہے۔ اس کے قواعد صفحے پر دیے گئے سرکاری ذرائع سے لیے گئے ہیں، آخری تصدیق کی تاریخ کے ساتھ۔</p></noscript>
+<p class="note" id="tNote">ماخذ: CoinGecko API۔ قیمتیں اشارتی ہیں اور مقامی پلیٹ فارمز سے مختلف ہو سکتی ہیں۔ ڈیجیٹل اثاثوں کی تجارت میں خطرہ زیادہ ہے اور آپ کے ملک میں یہ ضابطوں کے تحت ہو سکتی ہے، یہ صفحہ صرف معلومات کے لیے ہے اور مالی مشورہ نہیں دیتا۔ ماخذ کی آخری تصدیق: 30 نومبر 2026۔</p>
+</div>
+<script>
+let lang='ur';
+const $=id=>document.getElementById(id);
+const CURS=[['usd','$'],['aed','د.إ'],['sar','ر.س'],['qar','ر.ق'],['kwd','د.ك'],['bhd','د.ب'],['omr','ر.ع'],['egp','ج.م'],['eur','€']];
+CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];o.textContent=c[0].toUpperCase();$('currency').appendChild(o);});
+async function load(){
+  try{
+    const cur=$('currency').value;
+    const d=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency='+cur+'&order=market_cap_desc&per_page=15&page=1&price_change_percentage=24h').then(r=>r.json());
+    let rows='<tr><td>'+(lang==='ar'?'العملة':'سکہ')+'</td><td>'+(lang==='ar'?'السعر':'قیمت')+'</td><td>24h</td></tr>';
+    d.forEach(c=>{const ch=c.price_change_percentage_24h;const cls=ch>=0?'up':'down';
+      rows+='<tr><td>'+c.name+' ('+c.symbol.toUpperCase()+')</td><td>'+c.current_price.toLocaleString('en',{maximumFractionDigits:2})+'</td><td class="'+cls+'">'+ch.toFixed(2)+'%</td></tr>';});
+    $('times').innerHTML=rows;
+    $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'آخری اپ ڈیٹ: ')+new Date().toLocaleString('en');
+  }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'قیمتیں لوڈ نہیں ہو سکیں';}
+}
+function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
+  $('langToggle').textContent=t?'اردو':'العربية';
+  $('tTitle').textContent=t?'أسعار العملات الرقمية':'کرپٹو قیمتیں';
+  $('tSub').textContent=t?'أسعار لحظية للمعلومة فقط، ليست نصيحة استثمارية أو توصية تداول': 'براہِ راست قیمتیں صرف معلومات کے لیے، سرمایہ کاری کا مشورہ نہیں';
+  $('tCur').textContent=t?'العملة':'کرنسی';
+  $('tNote').textContent=t?'المصدر: CoinGecko API. الأسعار استرشادية وقد تختلف عن المنصات المحلية. تداول الأصول الرقمية عالي المخاطر وقد يخضع لتنظيمات خاصة في بلدك، هذه الصفحة للمعلومة فقط ولا تقدم أي نصيحة مالية. آخر تحقق من المصدر: 30 نوفمبر 2026.': 'ماخذ: CoinGecko API۔ قیمتیں اشارتی ہیں اور مقامی پلیٹ فارمز سے مختلف ہو سکتی ہیں۔ ڈیجیٹل اثاثوں کی تجارت میں خطرہ زیادہ ہے اور آپ کے ملک میں یہ ضابطوں کے تحت ہو سکتی ہے، یہ صفحہ صرف معلومات کے لیے ہے اور مالی مشورہ نہیں دیتا۔ ماخذ کی آخری تصدیق: 30 نومبر 2026۔';
+}
+$('currency').onchange=load;
+$('langToggle').onclick=()=>{lang=lang==='ar'?'ur':'ar';renderLabels();load();};
+renderLabels();load();
+</script>
+</div>
+<p class="backbottom"><a class="backpill" href="/ur/">← تمام ٹولز</a></p>
+<div class="wrap"><div class="relcard"><b>متعلقہ صفحات</b><a href="/gratuity/">گریچوٹی کیلکولیٹر</a><a href="/ur/prayer/">اوقاتِ نماز</a><a href="/gold/">آج کا سونا</a></div></div>
+<footer class="sitefoot"><div class="footline">آزاد ویب سائٹ، کسی بھی سرکاری ادارے سے وابستہ نہیں۔</div><a href="/ur/about/">ہمارے بارے میں</a> · <a href="/contact/">رابطہ کریں</a> · <a href="/privacy/">پرائیویسی پالیسی</a> · <a href="/disclaimer/">دستبرداری</a> · <a href="/terms/">استعمال کی شرائط</a> · <a href="/crypto/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/crypto/" hreflang="en" lang="en">English</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">غلطی کی اطلاع دیں</a></footer>
+</div>
+</body>
+</html>
