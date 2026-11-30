@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cryptocurrency Prices | Live, Information Only</title>
+<title>Cryptocurrency Prices Today | Worldly</title>
 <meta name="description" content="Live cryptocurrency prices from CoinGecko. For information only; not investment advice.">
 
 <link rel="canonical" href="https://sigotools.com/en/crypto/">
@@ -20,15 +20,15 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Worldly">
-<meta property="og:title" content="Cryptocurrency Prices | Live, Information Only">
+<meta property="og:title" content="Cryptocurrency Prices Today | Worldly">
 <meta property="og:description" content="Live cryptocurrency prices from CoinGecko. For information only; not investment advice.">
 <meta property="og:url" content="https://sigotools.com/en/crypto/">
 <meta property="og:locale" content="en_US">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/en/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle">عربي</a></span></header>
-<nav class="mainnav"><a href="/en/">Home</a><a href="/services/">Our services</a><a href="/en/about/">About us</a><a href="/contact/">Contact us</a></nav>
+<header class="topbar"><a class="brand" href="/en/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle" href="/crypto/">العربية</a><a class="langpill" href="/ur/crypto/">اردو</a></span></header>
+<nav class="mainnav"><a href="/en/">Home</a><a href="/en/#tools">Tools</a><a href="/en/#guides">Guides</a><a href="/services/">Our services</a><a href="/en/about/">About us</a><a href="/contact/">Contact us</a></nav>
 
 <div class="wrap">
 <div class="crumb"><a href="/en/">Home</a> › Cryptocurrency Prices</div>
@@ -41,6 +41,7 @@
   <select id="currency"></select>
   <div id="err" class="err">Could not load prices</div>
   <table id="times"></table>
+<p class="note">This tool shows live prices of major cryptocurrencies from the CoinGecko API, converted to your currency. Prices are for information only and are not investment advice or a trading recommendation; crypto assets are high-risk and you can lose your capital.</p>
   <div class="updated" id="updated"></div>
   <noscript><p class="note">This tool needs JavaScript. Its rules come from official sources cited on the page, with the last verification date shown.</p></noscript>
 <p class="note" id="tNote">Source: CoinGecko API. Prices are indicative and may differ from local platforms. Crypto trading is high-risk and may be regulated in your country, this page is informational only and gives no financial advice. Source last verified: Nov 30, 2026.</p>
@@ -50,7 +51,7 @@ let lang='en';
 const $=id=>document.getElementById(id);
 const CURS=[['usd','$'],['aed','د.إ'],['sar','ر.س'],['qar','ر.ق'],['kwd','د.ك'],['bhd','د.ب'],['omr','ر.ع'],['egp','ج.م'],['eur','€']];
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];o.textContent=c[0].toUpperCase();$('currency').appendChild(o);});
-async function load(){
+async function load(){$('err').style.display='block';$('err').textContent=lang==='ar'?'جاري تحميل الأسعار…':'Loading prices…';
   try{
     const cur=$('currency').value;
     const d=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency='+cur+'&order=market_cap_desc&per_page=15&page=1&price_change_percentage=24h').then(r=>r.json());
@@ -59,10 +60,10 @@ async function load(){
       rows+='<tr><td>'+c.name+' ('+c.symbol.toUpperCase()+')</td><td>'+c.current_price.toLocaleString('en',{maximumFractionDigits:2})+'</td><td class="'+cls+'">'+ch.toFixed(2)+'%</td></tr>';});
     $('times').innerHTML=rows;
     $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString('en');
-  }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'Could not load prices';}
+  }catch(e){$('err').innerHTML=(lang==='ar'?'تعذر تحميل الأسعار. ':'Could not load prices. ')+'<button type="button" onclick="load()" style="margin-inline-start:8px;padding:6px 14px;border:1px solid #c0392b;background:#fff;color:#c0392b;border-radius:10px;cursor:pointer">'+(lang==='ar'?'إعادة المحاولة':'Retry')+'</button>';}
 }
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
-  $('langToggle').textContent=t?'English':'عربي';
+  $('langToggle').textContent=t?'English':'العربية';
   $('tTitle').textContent=t?'أسعار العملات الرقمية':'Crypto Prices';
   $('tSub').textContent=t?'أسعار لحظية للمعلومة فقط، ليست نصيحة استثمارية أو توصية تداول': 'Live prices for information only, not investment advice';
   $('tCur').textContent=t?'العملة':'Currency';
@@ -78,7 +79,7 @@ renderLabels();load();
 </div>
 
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
-<p style="margin:0 0 12px">We use cookies to improve your experience and to show ads. You can accept or decline; details in our <a href="/en/privacy/" style="color:#0d7a6f">privacy policy</a>.</p>
+<p style="margin:0 0 12px">We use cookies to improve your experience and to show ads. You can accept or decline; details in our <a href="/privacy/" style="color:#0d7a6f">privacy policy</a>.</p>
 <button id="cookie-accept" type="button" style="background:#0d7a6f;color:#fff;border:0;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer;margin-inline-end:8px">Accept</button>
 <button id="cookie-decline" type="button" style="background:#fff;color:#1f2933;border:1px solid #e6e2dc;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer">Decline</button>
 </div>
