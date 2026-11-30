@@ -25,8 +25,8 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/fil/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"></path><circle cx="12" cy="11.6" r="3" fill="#c9a227"></circle></svg> Worldly</a></header>
-<nav class="mainnav"><a href="/fil/">Home</a><a href="/services/">Aming mga Serbisyo</a><a href="/fil/about/">Tungkol sa Amin</a><a href="/contact/">Makipag-ugnayan</a></nav>
+<header class="topbar"><a class="brand" href="/fil/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"></path><circle cx="12" cy="11.6" r="3" fill="#c9a227"></circle></svg> Worldly</a><span class="topside"><a class="langpill" href="/en/crypto/">English</a></span></header>
+<nav class="mainnav"><a href="/fil/">Home</a><a href="/fil/#tools">Mga Tool</a><a href="/fil/#guides">Mga Gabay</a><a href="/services/">Aming mga Serbisyo</a><a href="/fil/about/">Tungkol sa Amin</a><a href="/contact/">Makipag-ugnayan</a></nav>
 
 <div class="wrap">
 <div class="crumb"><a href="/fil/">Home</a> › Presyo ng Cryptocurrency</div>
@@ -38,6 +38,7 @@
   <select id="currency"></select>
   <div id="err" class="err">Hindi ma-load ang mga presyo</div>
   <table id="times"></table>
+<p class="note">Ipinapakita ng tool na ito ang live na presyo ng mga pangunahing cryptocurrency mula sa CoinGecko API, na-convert sa iyong pera. Para sa impormasyon lamang at hindi payo sa pamumuhunan; mataas ang panganib ng mga cryptocurrency.</p>
   <div class="updated" id="updated"></div>
   <noscript><p class="note">Kailangan ng JavaScript ang tool na ito. Ang mga tuntunin nito ay galing sa mga opisyal na pinagmulang nakasaad sa pahina, kasama ang petsa ng huling pag-verify.</p></noscript>
 <p class="note" id="tNote">Pinagmulan: CoinGecko API. Indikatibo lamang ang mga presyo at maaaring iba sa mga lokal na platform. Mataas ang panganib ng crypto trading at maaaring may regulasyon sa inyong bansa; impormasyon lamang ang pahinang ito at hindi nagbibigay ng payong pinansyal. Huling na-verify ang pinagmulan: Nob 30, 2026.</p>
@@ -47,7 +48,7 @@ let lang='fil';
 const $=id=>document.getElementById(id);
 const CURS=[['usd','$'],['aed','د.إ'],['sar','ر.س'],['qar','ر.ق'],['kwd','د.ك'],['bhd','د.ب'],['omr','ر.ع'],['egp','ج.م'],['eur','€']];
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];o.textContent=c[0].toUpperCase();$('currency').appendChild(o);});
-async function load(){
+async function load(){$('err').style.display='block';$('err').textContent=lang==='ar'?'جاري تحميل الأسعار…':'Loading prices…';
   try{
     const cur=$('currency').value;
     const d=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency='+cur+'&order=market_cap_desc&per_page=15&page=1&price_change_percentage=24h').then(r=>r.json());
@@ -75,9 +76,9 @@ renderLabels();load();
 <footer class="sitefoot"><div class="footline">Independiyenteng site, hindi kaanib ng anumang ahensya ng gobyerno.</div><a href="/fil/about/">Tungkol sa Amin</a> · <a href="/contact/">Makipag-ugnayan</a> · <a href="/privacy/">Patakaran sa Privacy</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/terms/">Mga Tuntunin ng Paggamit</a> · <a href="/crypto/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/crypto/" hreflang="en" lang="en">English</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">Iulat ang Error</a></footer>
 
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
-<p style="margin:0 0 12px">We use cookies to improve your experience and to show ads. You can accept or decline; details in our <a href="/en/privacy/" style="color:#0d7a6f">privacy policy</a>.</p>
-<button id="cookie-accept" type="button" style="background:#0d7a6f;color:#fff;border:0;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer;margin-inline-end:8px">Accept</button>
-<button id="cookie-decline" type="button" style="background:#fff;color:#1f2933;border:1px solid #e6e2dc;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer">Decline</button>
+<p style="margin:0 0 12px">Gumagamit kami ng cookies para mapabuti ang iyong karanasan at magpakita ng ads. Maaari mong tanggapin o tanggihan; detalye sa aming <a href="/privacy/" style="color:#0d7a6f">privacy policy</a>.</p>
+<button id="cookie-accept" type="button" style="background:#0d7a6f;color:#fff;border:0;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer;margin-inline-end:8px">Tanggapin</button>
+<button id="cookie-decline" type="button" style="background:#fff;color:#1f2933;border:1px solid #e6e2dc;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer">Tanggihan</button>
 </div>
 <script>(function(){var K='sigotools-consent',b=document.getElementById('cookie-banner');if(!b)return;if(!localStorage.getItem(K))b.hidden=false;document.getElementById('cookie-accept').addEventListener('click',function(){localStorage.setItem(K,'accepted');b.hidden=true});document.getElementById('cookie-decline').addEventListener('click',function(){localStorage.setItem(K,'declined');b.hidden=true})})();</script>
 
