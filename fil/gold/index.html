@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fil" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presyo ng Ginto Ngayon | Kada Gramo, Ayon sa Karat</title>
+<meta name="description" content="Presyo ng ginto kada gramo sa bawat karat sa mga pera ng GCC at ng mundo, live mula sa mga data provider. Para sa impormasyon lamang, hindi payo sa pangangalakal.">
+
+<link rel="canonical" href="https://sigotools.com/fil/gold/">
+<link rel="alternate" hreflang="ar" href="https://sigotools.com/gold/">
+<link rel="alternate" hreflang="en" href="https://sigotools.com/en/gold/">
+<link rel="alternate" hreflang="fil" href="https://sigotools.com/fil/gold/">
+<link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/gold/">
+<link rel="alternate" hreflang="hi" href="https://sigotools.com/hi/gold/">
+<link rel="alternate" hreflang="x-default" href="https://sigotools.com/gold/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><style>:root{--accent:var(--gold);--accent-dark:var(--gold-dark)}</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/fil/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"></path><circle cx="12" cy="11.6" r="3" fill="#c9a227"></circle></svg> SiGo Tools</a><a class="backpill" href="/fil/">← Lahat ng tools</a></header>
+<nav class="mainnav"><a href="/fil/">Home</a><a href="/services/">Aming mga Serbisyo</a><a href="/fil/about/">Tungkol sa Amin</a><a href="/contact/">Makipag-ugnayan</a></nav>
+
+<div class="wrap">
+<div class="crumb"><a href="/fil/">Home</a> › Presyo ng Ginto Ngayon</div>
+
+<div class="card">
+  <h1 id="tTitle">Presyo ng Ginto Ngayon</h1>
+  <p class="sub" id="tSub">Presyo kada gramo ayon sa karat, live na datos, para sa impormasyon lamang, hindi payo sa pamumuhunan</p>
+  <label id="tCur">Pera</label>
+  <select id="currency"></select>
+  <div id="err" class="err">Hindi ma-load ang mga presyo</div>
+  <table id="times"></table>
+  <div class="updated" id="updated"></div>
+  <noscript><p class="note">Kailangan ng JavaScript ang tool na ito. Ang mga tuntunin nito ay galing sa mga opisyal na pinagmulang nakasaad sa pahina, kasama ang petsa ng huling pag-verify.</p></noscript>
+<p class="note" id="tNote">Pinagmulan: gold-api.com (spot na onsa) at exchangerate-api.com (palitan ng pera). Kinuwenta ang presyo kada gramo (1 onsa = 31.1035 g). Hindi kasama ang gastos sa paggawa at lokal na buwis, indikatibo lamang, hindi payo sa pagbili o pagbebenta. Huling na-verify ang pinagmulan: Nob 30, 2026.</p>
+</div>
+<script>
+let lang='fil';
+const $=id=>document.getElementById(id);
+const CURS=[['AED','درهم إماراتي','UAE Dirham'],['SAR','ريال سعودي','Saudi Riyal'],['QAR','ريال قطري','Qatari Riyal'],['KWD','دينار كويتي','Kuwaiti Dinar'],['BHD','دينار بحريني','Bahraini Dinar'],['OMR','ريال عماني','Omani Rial'],['EGP','جنيه مصري','Egyptian Pound'],['JOD','دينار أردني','Jordanian Dinar'],['USD','دولار أمريكي','US Dollar'],['EUR','يورو','Euro'],['INR','روبية هندية','Indian Rupee'],['PKR','روبية باكستانية','Pakistani Rupee'],['TRY','ليرة تركية','Turkish Lira'],['GBP','جنيه إسترليني','British Pound']];
+const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
+let DATA={usdPerOz:null,rates:null};
+CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
+function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
+  $('langToggle').textContent=t?'Filipino':'العربية';
+  $('tTitle').textContent=t?'أسعار الذهب اليوم':'Presyo ng Ginto Ngayon';
+  $('tSub').textContent=t?'سعر الجرام لكل العيارات، بيانات لحظية، للمعلومة فقط وليست نصيحة استثمارية': 'Presyo kada gramo ayon sa karat, live na datos, para sa impormasyon lamang, hindi payo sa pamumuhunan';
+  $('tCur').textContent=t?'العملة':'Pera';
+  CURS.forEach((c,i)=>{const o=$('currency').children[i];o.textContent=t?c[1]+' ('+c[0]+')':c[2]+' ('+c[0]+')';});
+  $('tNote').textContent=t?'المصدر: gold-api.com (سعر الأونصة العالمي) و exchangerate-api.com (أسعار الصرف). أسعار الجرام محسوبة (أونصة = 31.1035 جرام). لا تشمل مصنعية أو ضرائب محلية، الأسعار إرشادية وليست نصيحة بيع أو شراء. آخر تحقق من المصدر: 30 نوفمبر 2026.': 'Pinagmulan: gold-api.com (spot na onsa) at exchangerate-api.com (palitan ng pera). Kinuwenta ang presyo kada gramo (1 onsa = 31.1035 g). Hindi kasama ang gastos sa paggawa at lokal na buwis, indikatibo lamang, hindi payo sa pagbili o pagbebenta. Huling na-verify ang pinagmulan: Nob 30, 2026.';
+}
+function fmt(n,c){return n.toLocaleString('en',{maximumFractionDigits:2,minimumFractionDigits:2})+' '+c;}
+function render(){
+  if(!DATA.usdPerOz||!DATA.rates)return;
+  const c=$('currency').value;
+  const g=DATA.usdPerOz/31.1035*(DATA.rates[c]||1);
+  let rows='';
+  KARATS.forEach(([k,f])=>{rows+='<tr><td>'+(lang==='ar'?'عيار ':'Karat ')+k+'</td><td>'+fmt(g*f,c)+'</td></tr>';});
+  $('times').innerHTML=rows;
+  $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Huling update: ')+new Date().toLocaleString('en');
+}
+async function load(){
+  try{
+    const [g,fx]=await Promise.all([
+      fetch('https://api.gold-api.com/price/XAU').then(r=>r.json()),
+      fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())]);
+    DATA.usdPerOz=g.price;DATA.rates=fx.rates;render();
+  }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'Hindi ma-load ang mga presyo';}
+}
+$('currency').onchange=render;
+$('langToggle').onclick=()=>{lang=lang==='ar'?'fil':'ar';renderLabels();render();};
+renderLabels();load();
+</script>
+</div>
+<p class="backbottom"><a class="backpill" href="/fil/">← Bumalik sa lahat ng tools</a></p>
+<div class="wrap"><div class="relcard"><b>Mga kaugnay na pahina</b><a href="/fil/crypto/">Presyo ng Cryptocurrency</a></div></div>
+<footer class="sitefoot"><div class="footline">Independiyenteng site, hindi kaanib ng anumang ahensya ng gobyerno.</div><a href="/fil/about/">Tungkol sa Amin</a> · <a href="/contact/">Makipag-ugnayan</a> · <a href="/privacy/">Patakaran sa Privacy</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/terms/">Mga Tuntunin ng Paggamit</a> · <a href="/gold/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/gold/" hreflang="en" lang="en">English</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">Iulat ang Error</a></footer>
+</body>
+</html>
