@@ -23,8 +23,8 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/en/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle">عربي</a></span></header>
-<nav class="mainnav"><a href="/en/">Home</a><a href="/services/">Our services</a><a href="/en/about/">About us</a><a href="/contact/">Contact us</a></nav>
+<header class="topbar"><a class="brand" href="/en/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle" href="/prayer/">العربية</a><a class="langpill" href="/ur/prayer/">اردو</a></span></header>
+<nav class="mainnav"><a href="/en/">Home</a><a href="/en/#tools">Tools</a><a href="/en/#guides">Guides</a><a href="/services/">Our services</a><a href="/en/about/">About us</a><a href="/contact/">Contact us</a></nav>
 
 <div class="wrap">
 <div class="crumb"><a href="/en/">Home</a> › Prayer Times</div>
@@ -34,9 +34,9 @@
   <h1 id="tTitle">Prayer Times</h1>
   <p class="sub" id="tSub">For any city worldwide, via the Aladhan API</p>
   <label id="tCity">City</label>
-  <input type="text" id="city" placeholder="Dubai">
+  <input type="text" id="city" list="citylist" autocomplete="off"><datalist id="citylist"></datalist>
   <label id="tCountry">Country</label>
-  <input type="text" id="country" placeholder="United Arab Emirates">
+  <input type="text" id="country" list="countrylist" autocomplete="off"><datalist id="countrylist"></datalist>
   <label id="tMethod">Calculation method</label>
   <select id="method"></select>
   <button id="go">Show times</button>
@@ -48,46 +48,16 @@
   <noscript><p class="note">This tool needs JavaScript. Its rules come from official sources cited on the page, with the last verification date shown.</p></noscript>
 <p class="note" id="tNote">Source: Aladhan API. Times are estimates per the chosen method; always follow your country official authority. Source last verified: Nov 30, 2026.</p>
 </div>
-<script>
-let lang='en';
-const $=id=>document.getElementById(id);
-const NAMES={Fajr:['الفجر','Fajr'],Sunrise:['الشروق','Sunrise'],Dhuhr:['الظهر','Dhuhr'],Asr:['العصر','Asr'],Maghrib:['المغرب','Maghrib'],Isha:['العشاء','Isha']};
-fetch('https://api.aladhan.com/v1/methods').then(r=>r.json()).then(d=>{
-  Object.values(d.data).forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;$('method').appendChild(o);});
-  $('method').value=3;
-});
-$('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  $('langToggle').textContent=lang==='ar'?'English':'عربي';
-  $('tTitle').textContent=lang==='ar'?'مواقيت الصلاة':'Prayer Times';
-  $('tSub').textContent=lang==='ar'?'لأي مدينة في العالم، عبر واجهة Aladhan':'For any city worldwide, via the Aladhan API';
-  $('tCity').textContent=lang==='ar'?'المدينة':'City';$('tCountry').textContent=lang==='ar'?'الدولة':'Country';
-  $('tMethod').textContent=lang==='ar'?'طريقة الحساب':'Calculation method';$('go').textContent=lang==='ar'?'اعرض المواقيت':'Show times';
-  $('tNote').textContent=lang==='ar'?'المصدر: Aladhan API. المواقيت تقديرية حسب طريقة الحساب المختارة؛ اعتمد دائماً على الجهة الرسمية في بلدك للأذان. آخر تحقق من المصدر: 30 نوفمبر 2026.':'Source: Aladhan API. Times are estimates per the chosen method; always follow your country official authority. Source last verified: Nov 30, 2026.';};
-$('go').onclick=()=>{
-  const c=$('city').value.trim(),co=$('country').value.trim();
-  if(!c||!co)return;
-  fetch('https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(c)+'&country='+encodeURIComponent(co)+'&method='+$('method').value)
-  .then(r=>r.json()).then(d=>{
-    if(d.code!==200){$('result').style.display='block';$('times').innerHTML='';$('next').textContent=lang==='ar'?'تعذر إيجاد المدينة':'City not found';$('hijri').textContent='';return;}
-    const t=d.data.timings;
-    let rows='';['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach(k=>{rows+='<tr><td>'+NAMES[k][lang==='ar'?0:1]+'</td><td>'+t[k]+'</td></tr>';});
-    $('times').innerHTML=rows;
-    const h=d.data.date.hijri;
-    $('hijri').textContent=h.day+' '+h.month[lang==='ar'?'ar':'en']+' '+h.year+(lang==='ar'?' هـ':' AH');
-    const now=new Date();let nxt=null;
-    ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(k=>{const [hh,mm]=t[k].split(':');const dt=new Date(now);dt.setHours(+hh,+mm,0,0);if(dt>now&&!nxt)nxt={k,dt};});
-    $('next').textContent=nxt?(lang==='ar'?'الصلاة القادمة: ':'Next prayer: ')+NAMES[nxt.k][lang==='ar'?0:1]+' '+t[nxt.k]:(lang==='ar'?'الصلاة القادمة: الفجر غداً':'Next prayer: Fajr tomorrow');
-    $('result').style.display='block';
-  }).catch(()=>{$('result').style.display='block';$('next').textContent='Error';});
-};
-</script>
+<script src="/assets/prayer-data.js"></script>
+<script src="/assets/prayer-widget.js"></script>
+<script>PrayerWidget.init('en','ar');</script>
 <p class="backbottom"><a class="backpill" href="/en/">← Back to all tools</a></p>
 <div class="wrap"><div class="relcard"><b>Related pages</b><a href="/en/gratuity/">Gratuity calculator</a><a href="/en/gold/">Today's gold prices</a><a href="/en/crypto/">Cryptocurrency prices</a></div></div>
 <footer class="sitefoot"><div class="footline">Independent site, not affiliated with any government body.</div><a href="/en/about/">About us</a> · <a href="/contact/">Contact us</a> · <a href="/privacy/">Privacy policy</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/terms/">Terms of use</a> · <a href="/prayer/" hreflang="ar" lang="ar">العربية</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">Report an error</a></footer>
 </div>
 
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
-<p style="margin:0 0 12px">We use cookies to improve your experience and to show ads. You can accept or decline; details in our <a href="/en/privacy/" style="color:#0d7a6f">privacy policy</a>.</p>
+<p style="margin:0 0 12px">We use cookies to improve your experience and to show ads. You can accept or decline; details in our <a href="/privacy/" style="color:#0d7a6f">privacy policy</a>.</p>
 <button id="cookie-accept" type="button" style="background:#0d7a6f;color:#fff;border:0;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer;margin-inline-end:8px">Accept</button>
 <button id="cookie-decline" type="button" style="background:#fff;color:#1f2933;border:1px solid #e6e2dc;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer">Decline</button>
 </div>
