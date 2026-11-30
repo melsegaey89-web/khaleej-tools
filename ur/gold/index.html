@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آج کا سونا | فی گرام ہر کیرٹ کی قیمت</title>
+<meta name="description" content="خلیجی اور عالمی کرنسیوں میں ہر کیرٹ کے سونے کی فی گرام قیمت، ڈیٹا فراہم کنندگان سے براہِ راست۔ صرف معلومات کے لیے، تجارتی مشورہ نہیں۔">
+
+<link rel="canonical" href="https://sigotools.com/ur/gold/">
+<link rel="alternate" hreflang="ar" href="https://sigotools.com/gold/">
+<link rel="alternate" hreflang="en" href="https://sigotools.com/en/gold/">
+<link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/gold/">
+<link rel="alternate" hreflang="x-default" href="https://sigotools.com/gold/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><style>:root{--accent:var(--gold);--accent-dark:var(--gold-dark)}</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/ur/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> سیگو ٹولز</a><span class="topside"><a class="backpill" href="/ur/">← تمام ٹولز</a><a class="langpill" id="langToggle">العربية</a></span></header>
+<nav class="mainnav"><a href="/ur/">ہوم</a><a href="/services/">ہماری خدمات</a><a href="/ur/about/">ہمارے بارے میں</a><a href="/contact/">رابطہ کریں</a></nav>
+
+<div class="wrap">
+<div class="crumb"><a href="/ur/">ہوم</a> › آج کا سونا</div>
+
+<div class="card">
+  <h1 id="tTitle">آج کے سونے کی قیمتیں</h1>
+  <p class="sub" id="tSub">فی گرام قیمت ہر کیرٹ کے لحاظ سے، براہِ راست ڈیٹا، صرف معلومات کے لیے، سرمایہ کاری کا مشورہ نہیں</p>
+  <label id="tCur">کرنسی</label>
+  <select id="currency"></select>
+  <div id="err" class="err">قیمتیں لوڈ نہیں ہو سکیں</div>
+  <table id="times"></table>
+  <div class="updated" id="updated"></div>
+  <noscript><p class="note">اس ٹول کے لیے جاوا اسکرپٹ درکار ہے۔ اس کے قواعد صفحے پر دیے گئے سرکاری ذرائع سے لیے گئے ہیں، آخری تصدیق کی تاریخ کے ساتھ۔</p></noscript>
+<p class="note" id="tNote">ماخذ: gold-api.com (عالمی اونس کی قیمت) اور exchangerate-api.com (زرِ مبادلہ کی شرحیں)۔ فی گرام قیمت حساب شدہ ہے (1 اونس = 31.1035 گرام)۔ اس میں بنوائی اور مقامی ٹیکس شامل نہیں، قیمتیں صرف اشارتی ہیں، خرید و فروخت کا مشورہ نہیں۔ ماخذ کی آخری تصدیق: 30 نومبر 2026۔</p>
+</div>
+<script>
+let lang='ur';
+const $=id=>document.getElementById(id);
+const CURS=[['AED','درهم إماراتي','اماراتی درہم'],['SAR','ريال سعودي','سعودی ریال'],['QAR','ريال قطري','قطری ریال'],['KWD','دينار كويتي','کویتی دینار'],['BHD','دينار بحريني','بحرینی دینار'],['OMR','ريال عماني','عمانی ریال'],['EGP','جنيه مصري','مصری پاؤنڈ'],['JOD','دينار أردني','اردنی دینار'],['USD','دولار أمريكي','امریکی ڈالر'],['EUR','يورو','یورو'],['INR','روبية هندية','بھارتی روپیہ'],['PKR','روبية باكستانية','پاکستانی روپیہ'],['TRY','ليرة تركية','ترک لیرا'],['GBP','جنيه إسترليني','برطانوی پاؤنڈ']];
+const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
+let DATA={usdPerOz:null,rates:null};
+CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
+function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
+  $('langToggle').textContent=t?'اردو':'العربية';
+  $('tTitle').textContent=t?'أسعار الذهب اليوم':'آج کے سونے کی قیمتیں';
+  $('tSub').textContent=t?'سعر الجرام لكل العيارات، بيانات لحظية، للمعلومة فقط وليست نصيحة استثمارية': 'فی گرام قیمت ہر کیرٹ کے لحاظ سے، براہِ راست ڈیٹا، صرف معلومات کے لیے، سرمایہ کاری کا مشورہ نہیں';
+  $('tCur').textContent=t?'العملة':'کرنسی';
+  CURS.forEach((c,i)=>{const o=$('currency').children[i];o.textContent=t?c[1]+' ('+c[0]+')':c[2]+' ('+c[0]+')';});
+  $('tNote').textContent=t?'المصدر: gold-api.com (سعر الأونصة العالمي) و exchangerate-api.com (أسعار الصرف). أسعار الجرام محسوبة (أونصة = 31.1035 جرام). لا تشمل مصنعية أو ضرائب محلية، الأسعار إرشادية وليست نصيحة بيع أو شراء. آخر تحقق من المصدر: 30 نوفمبر 2026.': 'ماخذ: gold-api.com (عالمی اونس کی قیمت) اور exchangerate-api.com (زرِ مبادلہ کی شرحیں)۔ فی گرام قیمت حساب شدہ ہے (1 اونس = 31.1035 گرام)۔ اس میں بنوائی اور مقامی ٹیکس شامل نہیں، قیمتیں صرف اشارتی ہیں، خرید و فروخت کا مشورہ نہیں۔ ماخذ کی آخری تصدیق: 30 نومبر 2026۔';
+}
+function fmt(n,c){return n.toLocaleString('en',{maximumFractionDigits:2,minimumFractionDigits:2})+' '+c;}
+function render(){
+  if(!DATA.usdPerOz||!DATA.rates)return;
+  const c=$('currency').value;
+  const g=DATA.usdPerOz/31.1035*(DATA.rates[c]||1);
+  let rows='';
+  KARATS.forEach(([k,f])=>{rows+='<tr><td>'+(lang==='ar'?'عيار ':'کیرٹ ')+k+'</td><td>'+fmt(g*f,c)+'</td></tr>';});
+  $('times').innerHTML=rows;
+  $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'آخری اپ ڈیٹ: ')+new Date().toLocaleString('en');
+}
+async function load(){
+  try{
+    const [g,fx]=await Promise.all([
+      fetch('https://api.gold-api.com/price/XAU').then(r=>r.json()),
+      fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())]);
+    DATA.usdPerOz=g.price;DATA.rates=fx.rates;render();
+  }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'قیمتیں لوڈ نہیں ہو سکیں';}
+}
+$('currency').onchange=render;
+$('langToggle').onclick=()=>{lang=lang==='ar'?'ur':'ar';renderLabels();render();};
+renderLabels();load();
+</script>
+</div>
+<p class="backbottom"><a class="backpill" href="/ur/">← تمام ٹولز</a></p>
+<div class="wrap"><div class="relcard"><b>متعلقہ صفحات</b><a href="/gratuity/">گریچوٹی کیلکولیٹر</a><a href="/ur/prayer/">اوقاتِ نماز</a><a href="/crypto/">کرپٹو کرنسی کی قیمتیں</a></div></div>
+<footer class="sitefoot"><div class="footline">آزاد ویب سائٹ، کسی بھی سرکاری ادارے سے وابستہ نہیں۔</div><a href="/ur/about/">ہمارے بارے میں</a> · <a href="/contact/">رابطہ کریں</a> · <a href="/privacy/">پرائیویسی پالیسی</a> · <a href="/disclaimer/">دستبرداری</a> · <a href="/terms/">استعمال کی شرائط</a> · <a href="/gold/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/gold/" hreflang="en" lang="en">English</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">غلطی کی اطلاع دیں</a></footer>
+</div>
+</body>
+</html>
