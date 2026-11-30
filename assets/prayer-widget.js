@@ -29,7 +29,7 @@ function applyLabels(){
   var t=T[lang];
   document.documentElement.lang=lang;
   document.documentElement.dir=(lang==='en'?'ltr':'rtl');
-  $('langToggle').textContent=NAMES_L[lang===alt?homeLang:alt];
+  var lt=$('langToggle');if(lt)lt.textContent=NAMES_L[lang===alt?homeLang:alt];
   $('tTitle').textContent=t.title;$('tSub').textContent=t.sub;
   $('tCity').textContent=t.city;$('tCountry').textContent=t.country;
   $('tMethod').textContent=t.method;$('go').textContent=t.go;$('tNote').textContent=t.note;
@@ -49,7 +49,7 @@ function init(pageLang,altLang){
   $('country').value=cname('uae');
   var cs=PRAYER_CITIES['uae'];if(cs&&cs.length>1)$('city').value=cdisplay(cs[1]);else if(cs&&cs.length)$('city').value=cdisplay(cs[0]);
   $('country').addEventListener('input',function(){var s=countryMap[this.value];if(s){buildCitiesFor(s);var c=PRAYER_CITIES[s];if(c&&c.length)$('city').value=cdisplay(c[0]);}});
-  $('langToggle').addEventListener('click',function(){setLang(lang===alt?homeLang:alt);});
+  var ltg=$('langToggle');if(ltg)ltg.addEventListener('click',function(){setLang(lang===alt?homeLang:alt);});
   $('go').addEventListener('click',function(){
     var t=T[lang];
     var slug=countryMap[$('country').value];
