@@ -122,3 +122,10 @@ table{border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(31,41,51,.05)
 .footline{width:100%;color:#888;font-size:.85rem;margin-bottom:.4rem}
 
 h1,h2,h3,.gsec,.tagline{font-family:Cairo,Tajawal,sans-serif}
+
+/* wide-layout-v1: widen desktop containers */
+@media (min-width:1024px){
+  .topbar,.mainnav,.hero,.grid,.card,.foot,.sitefoot,.wrap>.note{max-width:1200px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .note{max-width:1200px}
+}
