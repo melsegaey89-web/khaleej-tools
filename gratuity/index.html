@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>حاسبة مكافأة نهاية الخدمة لكل الدول | End of Service Gratuity Calculator</title>
+<title>حاسبة مكافأة نهاية الخدمة | Worldly</title>
 <meta name="description" content="احسب مكافأة نهاية الخدمة وفق قوانين العمل في الخليج والدول العربية والعالم: الإمارات، السعودية، قطر، الكويت، البحرين، عمان وغيرها. Calculate end of service gratuity per country labour law.">
 
 <link rel="canonical" href="https://sigotools.com/gratuity/">
@@ -15,15 +15,15 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Worldly">
-<meta property="og:title" content="حاسبة مكافأة نهاية الخدمة لكل الدول | End of Service Gratuity Calculator">
+<meta property="og:title" content="حاسبة مكافأة نهاية الخدمة | Worldly">
 <meta property="og:description" content="احسب مكافأة نهاية الخدمة وفق قوانين العمل في الخليج والدول العربية والعالم: الإمارات، السعودية، قطر، الكويت، البحرين، عمان وغيرها. Calculate end of service gratuity per country labour law.">
 <meta property="og:url" content="https://sigotools.com/gratuity/">
 <meta property="og:locale" content="ar_AR">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle">English</a></span></header>
-<nav class="mainnav"><a href="../">الرئيسية</a><a href="../services/">خدماتنا</a><a href="../about/">نبذة عنا</a><a href="../contact/">اتصل بنا</a></nav>
+<header class="topbar"><a class="brand" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle" href="/en/gratuity/">English</a></span></header>
+<nav class="mainnav"><a href="../">الرئيسية</a><a href="/#tools">الأدوات</a><a href="/#guides">الأدلة</a><a href="../services/">خدماتنا</a><a href="../about/">نبذة عنا</a><a href="../contact/">اتصل بنا</a></nav>
 
 <div class="wrap">
 <div class="crumb"><a href="../">الرئيسية</a> ‹ حاسبة مكافأة نهاية الخدمة</div>
@@ -31,6 +31,7 @@
 <div class="card">
   
   <h1 id="tTitle">حاسبة مكافأة نهاية الخدمة</h1>
+<p class="note">تغطي الحاسبة 21 دولة حالياً: دول الخليج الست، ودول عربية أخرى، ودول حول العالم.</p>
   <p class="sub" id="tSub">تقدير استرشادي وفق قانون العمل في كل دولة، لا يغني عن المصدر الرسمي أو الاستشارة القانونية</p>
 
   <label id="tCountry">الدولة</label>
@@ -171,7 +172,7 @@ const sel=$('country');
 function renderLabels(){
   const t=lang==='ar';
   document.documentElement.lang=t?'ar':'en';document.documentElement.dir=t?'rtl':'ltr';
-  $('langToggle').textContent=t?'English':'عربي';
+  $('langToggle').textContent=t?'English':'العربية';
   $('tTitle').textContent=t?'حاسبة مكافأة نهاية الخدمة':'End of Service Gratuity Calculator';
   $('tSub').textContent=t?'تقدير استرشادي وفق قانون العمل في كل دولة، لا يغني عن المصدر الرسمي أو الاستشارة القانونية':'Indicative estimate per each country labour law، not a substitute for the official source or legal advice';
   $('tCountry').textContent=t?'الدولة':'Country';
@@ -230,5 +231,6 @@ renderLabels();
 <script>(function(){var K='sigotools-consent',b=document.getElementById('cookie-banner');if(!b)return;if(!localStorage.getItem(K))b.hidden=false;document.getElementById('cookie-accept').addEventListener('click',function(){localStorage.setItem(K,'accepted');b.hidden=true});document.getElementById('cookie-decline').addEventListener('click',function(){localStorage.setItem(K,'declined');b.hidden=true})})();</script>
 
 <script src="/assets/picker.js" defer></script>
+<script src="/assets/langmenu.js" defer></script>
 </body>
 </html>
