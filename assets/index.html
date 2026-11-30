@@ -1,0 +1,47 @@
+/* Worldly language/country picker. Non-blocking: content stays fully in the DOM for everyone, including crawlers. Choice is stored in localStorage and only reorders/highlight-links, never hides pages from search engines (all country pages remain real URLs). */
+(function(){
+if(window.__wpk)return;window.__wpk=1;
+var NAMES={"uae": {"ar": "الإمارات", "en": "United Arab Emirates", "ur": "متحدہ عرب امارات"}, "saudi-arabia": {"ar": "السعودية", "en": "Saudi Arabia", "ur": "سعودی عرب"}, "qatar": {"ar": "قطر", "en": "Qatar", "ur": "قطر"}, "kuwait": {"ar": "الكويت", "en": "Kuwait", "ur": "کویت"}, "bahrain": {"ar": "البحرين", "en": "Bahrain", "ur": "بحرین"}, "oman": {"ar": "عُمان", "en": "Oman", "ur": "عمان"}, "egypt": {"ar": "مصر", "en": "Egypt", "ur": "مصر"}, "united-states": {"ar": "الولايات المتحدة", "en": "United States", "ur": "ریاستہائے متحدہ امریکہ"}, "united-kingdom": {"ar": "المملكة المتحدة", "en": "United Kingdom", "ur": "برطانیہ"}, "canada": {"ar": "كندا", "en": "Canada", "ur": "کینیڈا"}, "india": {"ar": "الهند", "en": "India", "ur": "بھارت"}, "brazil": {"ar": "البرازيل", "en": "Brazil", "ur": "برازیل"}, "china": {"ar": "الصين", "en": "China", "ur": "چین"}, "germany": {"ar": "ألمانيا", "en": "Germany", "ur": "جرمنی"}, "france": {"ar": "فرنسا", "en": "France", "ur": "فرانس"}, "spain": {"ar": "إسبانيا", "en": "Spain", "ur": "اسپین"}, "italy": {"ar": "إيطاليا", "en": "Italy", "ur": "اٹلی"}, "netherlands": {"ar": "هولندا", "en": "Netherlands", "ur": "نیدرلینڈز"}, "turkey": {"ar": "تركيا", "en": "Turkey", "ur": "ترکی"}, "pakistan": {"ar": "باكستان", "en": "Pakistan", "ur": "پاکستان"}, "japan": {"ar": "اليابان", "en": "Japan", "ur": "جاپان"}, "australia": {"ar": "أستراليا", "en": "Australia", "ur": "آسٹریلیا"}, "south-africa": {"ar": "جنوب أفريقيا", "en": "South Africa", "ur": "جنوبی افریقہ"}, "indonesia": {"ar": "إندونيسيا", "en": "Indonesia", "ur": "انڈونیشیا"}, "mexico": {"ar": "المكسيك", "en": "Mexico", "ur": "میکسیکو"}, "argentina": {"ar": "الأرجنتين", "en": "Argentina", "ur": "ارجنٹائن"}, "nigeria": {"ar": "نيجيريا", "en": "Nigeria", "ur": "نائجیریا"}, "malaysia": {"ar": "ماليزيا", "en": "Malaysia", "ur": "ملائیشیا"}, "thailand": {"ar": "تايلاند", "en": "Thailand", "ur": "تھائی لینڈ"}, "vietnam": {"ar": "فيتنام", "en": "Vietnam", "ur": "ویتنام"}, "philippines": {"ar": "الفلبين", "en": "Philippines", "ur": "فلپائن"}, "jordan": {"ar": "الأردن", "en": "Jordan", "ur": "اردن"}, "kenya": {"ar": "كينيا", "en": "Kenya", "ur": "کینیا"}, "chile": {"ar": "تشيلي", "en": "Chile", "ur": "چلی"}, "peru": {"ar": "بيرو", "en": "Peru", "ur": "پیرو"}, "algeria": {"ar": "الجزائر", "en": "Algeria", "ur": "الجیریا"}, "poland": {"ar": "بولندا", "en": "Poland", "ur": "پولینڈ"}, "sweden": {"ar": "السويد", "en": "Sweden", "ur": "سویڈن"}, "austria": {"ar": "النمسا", "en": "Austria", "ur": "آسٹریا"}, "belgium": {"ar": "بلجيكا", "en": "Belgium", "ur": "بیلجیم"}, "bulgaria": {"ar": "بلغاريا", "en": "Bulgaria", "ur": "بلغاریہ"}, "croatia": {"ar": "كرواتيا", "en": "Croatia", "ur": "کروشیا"}, "cyprus": {"ar": "قبرص", "en": "Cyprus", "ur": "قبرص"}, "czechia": {"ar": "التشيك", "en": "Czechia", "ur": "چیکیا"}, "denmark": {"ar": "الدنمارك", "en": "Denmark", "ur": "ڈنمارک"}, "estonia": {"ar": "إستونيا", "en": "Estonia", "ur": "اسٹونیا"}, "finland": {"ar": "فنلندا", "en": "Finland", "ur": "فن لینڈ"}, "greece": {"ar": "اليونان", "en": "Greece", "ur": "یونان"}, "hungary": {"ar": "المجر", "en": "Hungary", "ur": "ہنگری"}, "ireland": {"ar": "أيرلندا", "en": "Ireland", "ur": "آئرلینڈ"}, "latvia": {"ar": "لاتفيا", "en": "Latvia", "ur": "لیٹویا"}, "lithuania": {"ar": "ليتوانيا", "en": "Lithuania", "ur": "لتھوانیا"}, "luxembourg": {"ar": "لوكسمبورغ", "en": "Luxembourg", "ur": "لکسمبرگ"}, "malta": {"ar": "مالطا", "en": "Malta", "ur": "مالٹا"}, "portugal": {"ar": "البرتغال", "en": "Portugal", "ur": "پرتگال"}, "romania": {"ar": "رومانيا", "en": "Romania", "ur": "رومانیہ"}, "slovakia": {"ar": "سلوفاكيا", "en": "Slovakia", "ur": "سلوواکیہ"}, "slovenia": {"ar": "سلوفينيا", "en": "Slovenia", "ur": "سلووینیا"}, "norway": {"ar": "النرويج", "en": "Norway", "ur": "ناروے"}, "russia": {"ar": "روسيا", "en": "Russia", "ur": "روس"}, "kazakhstan": {"ar": "كازاخستان", "en": "Kazakhstan", "ur": "قازقستان"}};
+var T={
+ar:{ask:'اختر لغتك وبلدك',lang:'اللغة',country:'البلد',all:'كل البلدان',go:'حفظ',later:'لاحقاً',your:'بلدك:',change:'تغيير اللغة/البلد',dir:'rtl',langs:{ar:'العربية',en:'English',ur:'اردو'}},
+en:{ask:'Choose your language and country',lang:'Language',country:'Country',all:'All countries',go:'Save',later:'Later',your:'Your country:',change:'Change language/country',dir:'ltr',langs:{ar:'العربية',en:'English',ur:'اردو'}},
+ur:{ask:'اپنی زبان اور ملک منتخب کریں',lang:'زبان',country:'ملک',all:'تمام ممالک',go:'محفوظ کریں',later:'بعد میں',your:'آپ کا ملک:',change:'زبان/ملک تبدیل کریں',dir:'rtl',langs:{ar:'العربية',en:'English',ur:'اردو'}}};
+function cur(){var p=location.pathname;return p.indexOf('/en/')===0?'en':(p.indexOf('/ur/')===0?'ur':'ar');}
+function prefix(l){return l==='ar'?'/':'/'+l+'/';}
+function build(){
+var lang=cur(),t=T[lang];
+var bar=document.createElement('div');
+bar.id='wpk-bar';
+bar.setAttribute('style','position:fixed;bottom:0;left:0;right:0;z-index:9998;background:#0d7a6f;color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:inherit;font-size:14px;direction:'+t.dir);
+bar.innerHTML='<strong style="margin-inline-end:6px">'+t.ask+'</strong>'
++'<label>'+t.lang+' <select id="wpk-lang">'+['ar','en','ur'].map(function(l){return '<option value="'+l+'"'+(l===lang?' selected':'')+'>'+t.langs[l]+'</option>';}).join('')+'</select></label>'
++'<label>'+t.country+' <select id="wpk-c"><option value="">'+t.all+'</option>'+Object.keys(NAMES).map(function(c){return '<option value="'+c+'">'+(NAMES[c][lang]||NAMES[c].en)+'</option>';}).join('')+'</select></label>'
++'<button id="wpk-save" style="background:#c9a227;color:#1f2933;border:0;border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer">'+t.go+'</button>'
++'<button id="wpk-later" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:10px;padding:8px 14px;cursor:pointer">'+t.later+'</button>';
+document.body.appendChild(bar);
+document.getElementById('wpk-later').onclick=function(){bar.remove();};
+document.getElementById('wpk-save').onclick=function(){
+var l=document.getElementById('wpk-lang').value,c=document.getElementById('wpk-c').value;
+try{localStorage.setItem('worldly-pref',JSON.stringify({lang:l,country:c}));}catch(e){}
+var path=location.pathname;
+path=path.replace(/^\/(en|ur)\//,'/');
+if(path==='/'||path==='/index.html'){location.href=prefix(l)+(c?('fuel-prices/'+c+'/'):'');}
+else{location.href=prefix(l)+path.slice(1);}};
+}
+function chip(){
+var lang=cur(),t=T[lang],pref=null;
+try{pref=JSON.parse(localStorage.getItem('worldly-pref')||'null');}catch(e){}
+var b=document.createElement('button');
+b.setAttribute('style','position:fixed;bottom:12px;inset-inline-end:12px;z-index:9997;background:#0d7a6f;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)');
+b.textContent='🌐 '+(pref&&pref.country?(NAMES[pref.country][lang]||NAMES[pref.country].en)+' · ':'')+t.langs[lang];
+b.onclick=function(){b.remove();build();};
+document.body.appendChild(b);
+if(pref&&pref.country&&(location.pathname==='/'||location.pathname==='/en/'||location.pathname==='/ur/')){
+var link=document.querySelector('a[href$="fuel-prices/'+pref.country+'/"],a[href$="fuel-prices/"]');
+if(link){var d=document.createElement('div');d.setAttribute('style','margin:10px auto;max-width:720px;padding:10px 14px;background:#eef7f5;border:1px solid #0d7a6f33;border-radius:12px;font-size:14px');
+d.innerHTML=t.your+' <a href="'+prefix(lang)+'fuel-prices/'+pref.country+'/"><strong>'+(NAMES[pref.country][lang]||NAMES[pref.country].en)+'</strong></a>';
+var w=document.querySelector('.wrap')||document.body.firstElementChild;w.parentNode.insertBefore(d,w.nextSibling);}}
+}
+try{var p=JSON.parse(localStorage.getItem('worldly-pref')||'null');}catch(e){var p=null;}
+if(!p){build();}else{chip();}
+})();
