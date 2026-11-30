@@ -10,6 +10,13 @@ function cur(){var p=location.pathname;return p.indexOf('/en/')===0?'en':(p.inde
 function prefix(l){return l==='ar'?'/':'/'+l+'/';}
 function isHome(){var p=location.pathname;return /^\/(en\/)?(ur\/)?(index\.html)?$/.test(p)||p==='/en'||p==='/ur';}
 function save(l,c){try{localStorage.setItem('worldly-pref',JSON.stringify({lang:l,country:c}));}catch(e){}}
+function pageType(){var p=location.pathname.replace(/^\/(en|ur)\//,'/').split('/').filter(Boolean)[0]||'';return p.replace(/-gcc$/,'');}
+function goTo(l,c){
+var ty=pageType(),base=prefix(l);
+if(!c){location.href=ty&&ty!=='index.html'?base+ty+'/':base;return;}
+if(!ty||ty==='index.html'){location.href=base+'fuel-prices/'+c+'/';return;}
+var target=base+ty+'/'+c+'/';
+try{fetch(target,{method:'HEAD'}).then(function(r){location.href=r.ok?target:(base+ty+'/');}).catch(function(){location.href=base+ty+'/';});}catch(e){location.href=base+ty+'/';}}
 function overlay(){
 var lang=cur(),t=T[lang];
 var ov=document.createElement('div');
@@ -31,7 +38,7 @@ document.getElementById('wpk-later').onclick=function(e){e.preventDefault();ov.r
 document.getElementById('wpk-go').onclick=function(){
 var l=document.getElementById('wpk-lang').value,c=document.getElementById('wpk-c').value;
 save(l,c);
-location.href=c?(prefix(l)+'fuel-prices/'+c+'/'):prefix(l);};
+goTo(l,c);};
 }
 function chip(){
 var lang=cur(),t=T[lang],pref=null;
@@ -41,8 +48,7 @@ b.setAttribute('style','position:fixed;bottom:12px;inset-inline-end:12px;z-index
 b.textContent='🌐 '+(pref&&pref.country?(NAMES[pref.country]?(NAMES[pref.country][lang]||NAMES[pref.country].en):pref.country)+' · ':'')+t.change;
 b.onclick=function(){
 if(isHome()){overlay();}
-else{var l=pref&&pref.lang?pref.lang:lang;var c=pref&&pref.country?pref.country:'';
-if(c&&NAMES[c]){location.href=prefix(l)+'fuel-prices/'+c+'/';}else{location.href=prefix(l);}}};
+else{overlay();}};
 document.body.appendChild(b);
 }
 try{var p=JSON.parse(localStorage.getItem('worldly-pref')||'null');}catch(e){var p=null;}
