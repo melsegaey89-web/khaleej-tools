@@ -136,3 +136,4 @@ h1,h2,h3,.gsec,.tagline{font-family:Cairo,Tajawal,sans-serif}
 
 /* mobile-table-scroll */
 @media (max-width:560px){.card{overflow-x:auto}table{font-size:13px}td,th{padding:9px 5px;font-size:13px}}
+.langsel{appearance:auto;font:inherit;font-weight:700;color:#0d7a6f;background:#fff;border:1px solid #d9e4e1;border-radius:999px;padding:6px 12px;cursor:pointer}
