@@ -251,7 +251,7 @@ var rest=secs.filter(function(s){return s.getAttribute('data-c')!==c;});
 var box=document.createElement('div');box.style.cssText='margin:12px 0';
 var link=document.createElement('p');link.innerHTML='<a href="'+T.uaeh+'">'+T.uae+'</a>';box.appendChild(link);
 var anchor=first.nextSibling;first.parentNode.insertBefore(box,anchor);
-if(first_.length&&rest.length){var d=document.createElement('details');d.innerHTML='<summary style="cursor:pointer;font-weight:800;margin:12px 0">'+T.other+'</summary>';rest.forEach(function(s){d.appendChild(s);});secs[0].parentNode.insertBefore(d,src);first_.forEach(function(s){s.parentNode.insertBefore(s,d);});}
+if(first_.length&&rest.length){var d=document.createElement('details');d.innerHTML='<summary style="cursor:pointer;font-weight:800;margin:12px 0">'+T.other+'</summary>';rest.forEach(function(s){d.appendChild(s);});src.parentNode.insertBefore(d,src);first_.forEach(function(s){d.parentNode.insertBefore(s,d);});}
 if(c!=='uae'&&!first_.length){var u=T.pre+'/public-transport/'+c+'/';fetch(u,{method:'HEAD'}).then(function(r){if(r.ok){var p=document.createElement('p');p.innerHTML='<b>'+T.yours+':</b> <a href="'+u+'">'+T.pg+'</a>';box.insertBefore(p,box.firstChild);}}).catch(function(){});}
 }catch(e){}})();</script>
 </body>
