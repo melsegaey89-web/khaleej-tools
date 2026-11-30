@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مواقيت الصلاة لكل دول العالم | Prayer Times Worldwide</title>
+<title>مواقيت الصلاة لكل دول العالم | Worldly</title>
 <meta name="description" content="مواقيت الصلاة والأذان لأي مدينة في العالم مع التاريخ الهجري وطريقة الحساب المناسبة. Prayer times for any city worldwide.">
 
 <link rel="canonical" href="https://sigotools.com/prayer/">
@@ -16,15 +16,15 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Worldly">
-<meta property="og:title" content="مواقيت الصلاة لكل دول العالم | Prayer Times Worldwide">
+<meta property="og:title" content="مواقيت الصلاة لكل دول العالم | Worldly">
 <meta property="og:description" content="مواقيت الصلاة والأذان لأي مدينة في العالم مع التاريخ الهجري وطريقة الحساب المناسبة. Prayer times for any city worldwide.">
 <meta property="og:url" content="https://sigotools.com/prayer/">
 <meta property="og:locale" content="ar_AR">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle">English</a></span></header>
-<nav class="mainnav"><a href="../">الرئيسية</a><a href="../services/">خدماتنا</a><a href="../about/">نبذة عنا</a><a href="../contact/">اتصل بنا</a></nav>
+<header class="topbar"><a class="brand" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle" href="/en/prayer/">English</a><a class="langpill" href="/ur/prayer/">اردو</a></span></header>
+<nav class="mainnav"><a href="../">الرئيسية</a><a href="/#tools">الأدوات</a><a href="/#guides">الأدلة</a><a href="../services/">خدماتنا</a><a href="../about/">نبذة عنا</a><a href="../contact/">اتصل بنا</a></nav>
 
 <div class="wrap">
 <div class="crumb"><a href="../">الرئيسية</a> ‹ مواقيت الصلاة</div>
@@ -34,9 +34,9 @@
   <h1 id="tTitle">مواقيت الصلاة</h1>
   <p class="sub" id="tSub">لأي مدينة في العالم، عبر واجهة Aladhan</p>
   <label id="tCity">المدينة</label>
-  <input type="text" id="city" placeholder="Dubai / دبي">
+  <input type="text" id="city" list="citylist" autocomplete="off"><datalist id="citylist"></datalist>
   <label id="tCountry">الدولة</label>
-  <input type="text" id="country" placeholder="United Arab Emirates / الإمارات">
+  <input type="text" id="country" list="countrylist" autocomplete="off"><datalist id="countrylist"></datalist>
   <label id="tMethod">طريقة الحساب</label>
   <select id="method"></select>
   <button id="go">اعرض المواقيت</button>
@@ -48,39 +48,9 @@
   <noscript><p class="note">مواقيت الصلاة تُجلب لحظياً من واجهة Aladhan لأي مدينة في العالم مع التاريخ الهجري وطرق الحساب المعتمدة. فعّل جافاسكربت لعرض المواقيت.</p></noscript>
 <p class="note" id="tNote">المصدر: Aladhan API. المواقيت تقديرية حسب طريقة الحساب المختارة؛ اعتمد دائماً على الجهة الرسمية في بلدك للأذان. آخر تحقق من المصدر: 30 نوفمبر 2026.</p>
 </div>
-<script>
-let lang='ar';
-const $=id=>document.getElementById(id);
-const NAMES={Fajr:['الفجر','Fajr'],Sunrise:['الشروق','Sunrise'],Dhuhr:['الظهر','Dhuhr'],Asr:['العصر','Asr'],Maghrib:['المغرب','Maghrib'],Isha:['العشاء','Isha']};
-fetch('https://api.aladhan.com/v1/methods').then(r=>r.json()).then(d=>{
-  Object.values(d.data).forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;$('method').appendChild(o);});
-  $('method').value=3;
-});
-$('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  $('langToggle').textContent=lang==='ar'?'English':'عربي';
-  $('tTitle').textContent=lang==='ar'?'مواقيت الصلاة':'Prayer Times';
-  $('tSub').textContent=lang==='ar'?'لأي مدينة في العالم، عبر واجهة Aladhan':'For any city worldwide, via the Aladhan API';
-  $('tCity').textContent=lang==='ar'?'المدينة':'City';$('tCountry').textContent=lang==='ar'?'الدولة':'Country';
-  $('tMethod').textContent=lang==='ar'?'طريقة الحساب':'Calculation method';$('go').textContent=lang==='ar'?'اعرض المواقيت':'Show times';
-  $('tNote').textContent=lang==='ar'?'المصدر: Aladhan API. المواقيت تقديرية حسب طريقة الحساب المختارة؛ اعتمد دائماً على الجهة الرسمية في بلدك للأذان. آخر تحقق من المصدر: 30 نوفمبر 2026.':'Source: Aladhan API. Times are estimates per the chosen method; always follow your country official authority. Source last verified: Nov 30, 2026.';};
-$('go').onclick=()=>{
-  const c=$('city').value.trim(),co=$('country').value.trim();
-  if(!c||!co)return;
-  fetch('https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(c)+'&country='+encodeURIComponent(co)+'&method='+$('method').value)
-  .then(r=>r.json()).then(d=>{
-    if(d.code!==200){$('result').style.display='block';$('times').innerHTML='';$('next').textContent=lang==='ar'?'تعذر إيجاد المدينة':'City not found';$('hijri').textContent='';return;}
-    const t=d.data.timings;
-    let rows='';['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach(k=>{rows+='<tr><td>'+NAMES[k][lang==='ar'?0:1]+'</td><td>'+t[k]+'</td></tr>';});
-    $('times').innerHTML=rows;
-    const h=d.data.date.hijri;
-    $('hijri').textContent=h.day+' '+h.month[lang==='ar'?'ar':'en']+' '+h.year+(lang==='ar'?' هـ':' AH');
-    const now=new Date();let nxt=null;
-    ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(k=>{const [hh,mm]=t[k].split(':');const dt=new Date(now);dt.setHours(+hh,+mm,0,0);if(dt>now&&!nxt)nxt={k,dt};});
-    $('next').textContent=nxt?(lang==='ar'?'الصلاة القادمة: ':'Next prayer: ')+NAMES[nxt.k][lang==='ar'?0:1]+' '+t[nxt.k]:(lang==='ar'?'الصلاة القادمة: الفجر غداً':'Next prayer: Fajr tomorrow');
-    $('result').style.display='block';
-  }).catch(()=>{$('result').style.display='block';$('next').textContent='Error';});
-};
-</script>
+<script src="/assets/prayer-data.js"></script>
+<script src="/assets/prayer-widget.js"></script>
+<script>PrayerWidget.init('ar','en');</script>
 <p class="backbottom"><a class="backpill" href="../">→ العودة إلى كل الأدوات</a></p>
 <div class="wrap"><div class="relcard"><b>صفحات ذات صلة</b><a href="../gratuity/">حاسبة مكافأة نهاية الخدمة</a><a href="../gold/">أسعار الذهب اليوم</a><a href="../crypto/">أسعار العملات الرقمية</a></div></div>
 <footer class="sitefoot"><div class="footline">موقع مستقل غير تابع لأي جهة حكومية.</div><a href="https://sigotools.com/about/">من نحن</a> · <a href="https://sigotools.com/contact/">اتصل بنا</a> · <a href="https://sigotools.com/privacy/">سياسة الخصوصية</a> · <a href="https://sigotools.com/disclaimer/">إخلاء المسؤولية</a> · <a href="https://sigotools.com/terms/">شروط الاستخدام</a> · <a href="https://sigotools.com/en/">English</a> · <a href="mailto:info@sigotools.com?subject=الإبلاغ عن خطأ في الموقع">أبلغ عن خطأ</a></footer>
