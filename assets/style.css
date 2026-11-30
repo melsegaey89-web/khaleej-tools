@@ -133,3 +133,6 @@ h1,h2,h3,.gsec,.tagline{font-family:Cairo,Tajawal,sans-serif}
   .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
   .note{max-width:1200px}
 }
+
+/* mobile-table-scroll */
+@media (max-width:560px){.card{overflow-x:auto}table{font-size:13px}td,th{padding:9px 5px;font-size:13px}}
