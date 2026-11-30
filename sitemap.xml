@@ -167,13 +167,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/food-truck-license-gcc/"/>
   </url>
   <url>
-    <loc>https://sigotools.com/fuel-prices-gcc/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices-gcc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices-gcc/"/>
-    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices-gcc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices-gcc/"/>
-  </url>
-  <url>
     <loc>https://sigotools.com/gold/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/gold/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/gold/"/>
@@ -540,13 +533,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/food-truck-license-gcc/"/>
   </url>
   <url>
-    <loc>https://sigotools.com/en/fuel-prices-gcc/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices-gcc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices-gcc/"/>
-    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices-gcc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices-gcc/"/>
-  </url>
-  <url>
     <loc>https://sigotools.com/en/gold/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/gold/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/gold/"/>
@@ -875,13 +861,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/food-truck-license-gcc/"/>
     <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/food-truck-license-gcc/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/food-truck-license-gcc/"/>
-  </url>
-  <url>
-    <loc>https://sigotools.com/ur/fuel-prices-gcc/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices-gcc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices-gcc/"/>
-    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices-gcc/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices-gcc/"/>
   </url>
   <url>
     <loc>https://sigotools.com/ur/gold/</loc>
@@ -1237,5 +1216,257 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://sigotools.com/fr/gold/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sigotools.com/zh/gold/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/gold/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/uae/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/uae/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/uae/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/uae/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/uae/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/uae/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/uae/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/uae/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/uae/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/uae/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/uae/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/uae/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/uae/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/uae/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/uae/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/saudi-arabia/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/saudi-arabia/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/saudi-arabia/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/saudi-arabia/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/saudi-arabia/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/saudi-arabia/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/qatar/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/qatar/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/qatar/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/qatar/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/qatar/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/qatar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/qatar/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/kuwait/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/kuwait/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/kuwait/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/kuwait/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/kuwait/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/kuwait/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/kuwait/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/bahrain/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/bahrain/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/bahrain/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/bahrain/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/bahrain/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/bahrain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/bahrain/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/oman/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/oman/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/oman/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/oman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/oman/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/oman/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/oman/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/oman/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/oman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/oman/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/oman/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/oman/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/oman/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/oman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/oman/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/egypt/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/egypt/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/egypt/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/egypt/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/egypt/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/egypt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/egypt/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/united-states/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/united-states/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/united-states/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/united-states/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/united-states/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/united-states/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/united-states/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/united-states/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/united-states/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/united-states/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/united-states/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/united-states/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/united-states/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/united-states/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/united-states/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/united-kingdom/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/united-kingdom/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/united-kingdom/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/united-kingdom/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/united-kingdom/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/united-kingdom/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/united-kingdom/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/united-kingdom/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/united-kingdom/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/united-kingdom/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/united-kingdom/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/united-kingdom/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/united-kingdom/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/united-kingdom/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/united-kingdom/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/canada/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/canada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/canada/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/canada/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/canada/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/canada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/canada/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/canada/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/canada/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/canada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/canada/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/canada/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/fuel-prices/india/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/india/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/india/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/india/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/india/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/en/fuel-prices/india/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/india/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/india/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/india/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/india/"/>
+  </url>
+  <url>
+    <loc>https://sigotools.com/ur/fuel-prices/india/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sigotools.com/fuel-prices/india/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sigotools.com/en/fuel-prices/india/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/fuel-prices/india/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/india/"/>
   </url>
 </urlset>
