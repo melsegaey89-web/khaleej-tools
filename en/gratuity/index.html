@@ -60,6 +60,17 @@
     <option value="resign" id="oResign">Resignation</option>
   </select>
 
+
+  <div id="phWrap" style="display:none">
+  <label id="tPhReason">Reason for ending (Philippines, Art. 298)</label>
+  <select id="phReason">
+    <option value="redund">Redundancy or labor-saving devices: 1 month per year</option>
+    <option value="retr">Retrenchment or closure not due to serious losses: 1/2 month per year</option>
+    <option value="other">Other termination (e.g. just cause): no separation pay under this article</option>
+    <option value="resign">Resignation: no general statutory pay</option>
+  </select>
+  </div>
+
   <button id="calc">Calculate</button>
 
   <div class="result" id="result">
@@ -156,8 +167,8 @@ const COUNTRIES = [
   noteAr: 'قانون العمل 2074 (المادة 53): 8.33% من الأجر الأساسي شهرياً (ما يعادل شهراً عن كل سنة) منذ اليوم الأول, يودع في صندوق المكافآت.',noteEn:'Labour Act 2074 (s. 53): 8.33% of basic remuneration monthly (equivalent to one month per year) from day one, deposited to the gratuity fund.',
   srcAr:'وزارة العمل النيبالية',srcEn:'Nepal MoLESS'},
  {id:'PH',g:'world',ar:'الفلبين',en:'Philippines',cur:'بيزو',curEn:'PHP',minYears:0,wageAr:'الشهري',wageEn:'monthly',
-  tiers:[[Infinity,30]],resign:y=>0,cap:Infinity,employerOnly:true,minOneMonth:true,round6:true,
-  noteAr: 'تعويض الفصل وفق قانون العمل (المادة 298): شهر عن كل سنة عند التسريح للوفورات أو الإغلاق, ونصف شهر عند تقليص العمالة. لا تعويض قانوني عام عند الاستقالة. الحد الأدنى شهر، وكسر السنة 6 أشهر فأكثر يُحسب سنة كاملة.',noteEn:'Separation pay (Art. 298): one month per year for redundancy, half a month per year for retrenchment/closure; no general statutory pay on resignation. Minimum one month; a fraction of 6 months or more counts as a full year.',
+  tiers:[[Infinity,30]],resign:y=>0,cap:Infinity,employerOnly:true,minOneMonth:true,round6:true,phBranches:true,
+  noteAr: 'تعويض الفصل وفق قانون العمل (المادة 298): شهر عن كل سنة عند التسريح للوفورات أو الآلات الموفرة للعمالة (redundancy)، ونصف شهر عن كل سنة عند تقليص العمالة أو الإغلاق دون خسائر جسيمة، وبحد أدنى شهر لكل حالة. لا تعويض قانوني عام عند الاستقالة. الحد الأدنى شهر، وكسر السنة 6 أشهر فأكثر يُحسب سنة كاملة.',noteEn:'Separation pay (Art. 298): one month per year for redundancy or labor-saving devices, half a month per year for retrenchment or closure not due to serious losses, each with a one-month minimum; no general statutory pay on resignation. Minimum one month; a fraction of 6 months or more counts as a full year.',
   srcAr:'وزارة العمل والتوظيف الفلبينية',srcEn:'Philippines DOLE'}
 ];
 const GROUPS={gcc:{ar:'دول الخليج',en:'GCC'},arab:{ar:'دول عربية أخرى',en:'Other Arab countries'},world:{ar:'دول أخرى حول العالم',en:'Other countries'}};
@@ -182,6 +193,7 @@ function renderLabels(){
   $('tTermType').textContent=t?'سبب انتهاء العلاقة':'Reason for ending';
   $('oEmployer').textContent=t?'إنهاء من صاحب العمل / انتهاء العقد':'Employer termination / contract end';
   $('oResign').textContent=t?'استقالة':'Resignation';
+  $('tPhReason').textContent=t?'سبب إنهاء العلاقة (الفلبين، المادة 298)':'Reason for ending (Philippines, Art. 298)';
   $('calc').textContent=t?'احسب المكافأة':'Calculate';
   $('tResultLabel').textContent=t?'المكافأة التقديرية':'Estimated gratuity';
   sel.querySelectorAll('optgroup').forEach((og,i)=>{og.label=t?Object.values(GROUPS)[i].ar:Object.values(GROUPS)[i].en;});
@@ -189,7 +201,7 @@ function renderLabels(){
   updateWage();
 }
 function cur(){return COUNTRIES.find(c=>c.id===sel.value)||COUNTRIES[0];}
-function updateWage(){const c=cur();$('tWageType').textContent=lang==='ar'?c.wageAr:c.wageEn;$('tCur').textContent='('+(lang==='ar'?c.cur:c.curEn)+')';
+function updateWage(){const c=cur();const ph=c.id==='PH';$('phWrap').style.display=ph?'block':'none';$('tTermType').style.display=ph?'none':'';$('termType').style.display=ph?'none':'';$('tWageType').textContent=lang==='ar'?c.wageAr:c.wageEn;$('tCur').textContent='('+(lang==='ar'?c.cur:c.curEn)+')';
   $('tNote').textContent=(lang==='ar'?c.noteAr:c.noteEn)+'\n'+(lang==='ar'?'المصدر: ':'Source: ')+(lang==='ar'?c.srcAr:c.srcEn)+(lang==='ar'?'، آخر تحقق: 30 نوفمبر 2026.': ', last verified: Nov 30, 2026.')+'\n'+(lang==='ar'?'الدول المشمولة: كل دول الخليج + مصر والأردن ولبنان والمغرب والجزائر وتونس والعراق + الهند وتركيا وإندونيسيا وباكستان وبنغلاديش وسريلانكا ونيبال والفلبين.':'Covered: all GCC + Egypt, Jordan, Lebanon, Morocco, Algeria, Tunisia, Iraq + India, Turkey, Indonesia, Pakistan, Bangladesh, Sri Lanka, Nepal, Philippines.');}
 function fmt(n){return n.toLocaleString('en',{maximumFractionDigits:2});}
 $('calc').onclick=()=>{
@@ -197,19 +209,28 @@ $('calc').onclick=()=>{
   const sal=parseFloat($('salary').value)||0;
   const s=new Date($('startDate').value),e=new Date($('endDate').value);
   const unpaid=parseInt($('unpaid').value)||0;
-  const resign=$('termType').value==='resign';
+  const resign=c.phBranches?false:$('termType').value==='resign';
   const box=$('result');box.style.display='block';
   if(!sal||!$('startDate').value||!$('endDate').value||e<=s){$('amount').textContent='—';$('breakdown').textContent=t?'أدخل راتباً وتواريخ صحيحة.':'Enter a salary and valid dates.';return;}
   const cy=(a,b)=>{let y=b.getUTCFullYear()-a.getUTCFullYear();const an=k=>{const d=new Date(a.getTime());d.setUTCFullYear(a.getUTCFullYear()+k);return d;};if(an(y)>b)y--;const p=an(y),q=an(y+1);return y+(b-p)/(q-p);};
-  let years=cy(s,e)-unpaid/365;
-  if(c.round6)years=Math.floor(years)+((years%1)>=0.5?1:0);
+  let lines0;let years=cy(s,e)-unpaid/365;
+  let phRate=null;
+  if(c.phBranches){
+    const rsn=$('phReason').value;phRate={redund:30,retr:15}[rsn]||0;
+    const eEff=new Date(e.getTime()+86400000-unpaid*86400000);
+    let m=(eEff.getUTCFullYear()-s.getUTCFullYear())*12+(eEff.getUTCMonth()-s.getUTCMonth());if(eEff.getUTCDate()<s.getUTCDate())m--;if(m<0)m=0;
+    years=Math.floor(m/12)+((m%12)>=6?1:0);
+    if(!phRate){$('amount').textContent='0 '+(t?c.cur:c.curEn);$('breakdown').textContent=(t?'هذا السبب لا يمنح تعويض فصل قانوني بموجب المادة 298.':'This reason carries no statutory separation pay under Art. 298.')+'\n\n'+(t?c.noteAr:c.noteEn)+'\n'+(t?'المصدر: ':'Source: ')+(t?c.srcAr:c.srcEn)+(t?'، آخر تحقق: 1 ديسمبر 2026.':', last verified: Dec 1, 2026.');return;}
+    lines0=(t?'سنوات الخدمة المحتسبة (6 أشهر فأكثر = سنة): ':'Counted years (6+ months = 1 year): ')+years;
+  }
+  else if(c.round6)years=Math.floor(years)+((years%1)>=0.5?1:0);
   let factor=resign?c.resign(years):1;
   if(resign&&c.employerOnly)factor=0;
   if(years<c.minYears){$('amount').textContent='0';$('breakdown').textContent=(t?'المدة أقل من الحد الأدنى المطلوب ('+c.minYears+' سنة).':'Service below the minimum required ('+c.minYears+' year(s)).')+'\n'+(t?c.noteAr:c.noteEn);return;}
   const dayWage=sal/(c.divisor||30);
-  let amt=0,lines=[];
+  let amt=0,lines=[];if(typeof lines0!=='undefined'&&c.phBranches)lines.push(lines0);
   if(c.months){let m=0;c.months.forEach(([lim,mo])=>{if(years<lim&&m===0)m=mo;});if(years<1)m=c.months[0][1];amt=m*sal*factor;lines.push((t?'سنوات الخدمة: ':'Years: ')+fmt(years)+' → '+m+(t?' شهر':' month(s)'));}
-  else{let rem=years;let prev=0;c.tiers.forEach(([lim,d])=>{const span=Math.min(rem,lim-prev);if(span>0){const a=span*d*dayWage;amt+=a;lines.push(fmt(span)+(t?' سنة × ':' yr × ')+d+(t?' يوم = ':' days = ')+fmt(a)+' '+(t?c.cur:c.curEn));rem-=span;prev=lim;}});}
+  else{let rem=years;let prev=0;(phRate?[[Infinity,phRate]]:c.tiers).forEach(([lim,d])=>{const span=Math.min(rem,lim-prev);if(span>0){const a=span*d*dayWage;amt+=a;lines.push(fmt(span)+(t?' سنة × ':' yr × ')+d+(t?' يوم = ':' days = ')+fmt(a)+' '+(t?c.cur:c.curEn));rem-=span;prev=lim;}});}
   const capAmt=c.cap*dayWage;if(amt>capAmt){amt=capAmt;lines.push(t?'طبق الحد الأقصى.':'Cap applied.');}
   if(c.minOneMonth&&factor>0&&amt<sal){amt=sal;lines.push(t?'طُبّق الحد الأدنى: شهر.':'Minimum one month applied.');}
   amt*=factor;
