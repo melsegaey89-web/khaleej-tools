@@ -51,12 +51,12 @@ const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
 let DATA={usdPerOz:null,rates:null};
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
-  $('langToggle').textContent=t?'Français':'العربية';
-  $('tTitle').textContent=t?'أسعار الذهب اليوم':'Prix de l\'or aujourd\'hui'or aujourd'hui';
-  $('tSub').textContent=t?'سعر الجرام لكل العيارات، بيانات لحظية، للمعلومة فقط وليست نصيحة استثمارية': 'Prix au gramme par carat, données en direct, à titre informatif, pas un conseil d\'investissement'investissement';
+  {const lt=$('langToggle'); if(lt) lt.textContent=t?'Français':'العربية';}
+  $('tTitle').textContent=t?'أسعار الذهب اليوم':'Prix de l\'or aujourd\'hui';
+  $('tSub').textContent=t?'سعر الجرام لكل العيارات، بيانات لحظية، للمعلومة فقط وليست نصيحة استثمارية': 'Prix au gramme par carat, données en direct, à titre informatif, pas un conseil d\'investissement';
   $('tCur').textContent=t?'العملة':'Devise';
   CURS.forEach((c,i)=>{const o=$('currency').children[i];o.textContent=t?c[1]+' ('+c[0]+')':c[2]+' ('+c[0]+')';});
-  $('tNote').textContent=t?'المصدر: gold-api.com (سعر الأونصة العالمي) و exchangerate-api.com (أسعار الصرف). أسعار الجرام محسوبة (أونصة = 31.1035 جرام). لا تشمل مصنعية أو ضرائب محلية، الأسعار إرشادية وليست نصيحة بيع أو شراء. آخر تحقق من المصدر: 30 نوفمبر 2026.': 'Source : gold-api.com (once au comptant) et exchangerate-api.com (taux de change). Prix au gramme calculés (1 once = 31,1035 g). Hors frais de façon et taxes locales, prix indicatifs, pas un conseil d\'achat ou de vente. Source vérifiée pour la dernière fois le 30 nov. 2026.'achat ou de vente. Source vérifiée pour la dernière fois le 30 nov. 2026.';
+  $('tNote').textContent=t?'المصدر: gold-api.com (سعر الأونصة العالمي) و exchangerate-api.com (أسعار الصرف). أسعار الجرام محسوبة (أونصة = 31.1035 جرام). لا تشمل مصنعية أو ضرائب محلية، الأسعار إرشادية وليست نصيحة بيع أو شراء. آخر تحقق من المصدر: 30 نوفمبر 2026.': 'Source : gold-api.com (once au comptant) et exchangerate-api.com (taux de change). Prix au gramme calculés (1 once = 31,1035 g). Hors frais de façon et taxes locales, prix indicatifs, pas un conseil d\'achat ou de vente. Source vérifiée pour la dernière fois le 30 nov. 2026.';
 }
 function fmt(n,c){return n.toLocaleString('en',{maximumFractionDigits:2,minimumFractionDigits:2})+' '+c;}
 function render(){
@@ -77,7 +77,7 @@ async function load(){
   }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'Impossible de charger les prix';}
 }
 $('currency').onchange=render;
-$('langToggle').onclick=()=>{lang=lang==='ar'?'fr':'ar';renderLabels();render();};
+{const lt=$('langToggle'); if(lt) lt.onclick=()=>{lang=lang==='ar'?'fr':'ar';renderLabels();render();};}
 renderLabels();load();
 </script>
 </div>
