@@ -47,7 +47,7 @@ const CURS=[['AED','درهم إماراتي','اماراتی درہم'],['SAR','
 const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
 let DATA={usdPerOz:null,rates:null};
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
-function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
+function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur')?'rtl':'ltr';
   $('langToggle').textContent=t?'اردو':'العربية';
   $('tTitle').textContent=t?'أسعار الذهب اليوم':'آج کے سونے کی قیمتیں';
   $('tSub').textContent=t?'سعر الجرام لكل العيارات، بيانات لحظية، للمعلومة فقط وليست نصيحة استثمارية': 'فی گرام قیمت ہر کیرٹ کے لحاظ سے، براہِ راست ڈیٹا، صرف معلومات کے لیے، سرمایہ کاری کا مشورہ نہیں';
