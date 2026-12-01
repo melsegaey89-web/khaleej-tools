@@ -49,7 +49,7 @@ const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
 let DATA={usdPerOz:null,rates:null};
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
-  $('langToggle').textContent=t?'हिन्दी':'العربية';
+  {const lt=$('langToggle'); if(lt) lt.textContent=t?'हिन्दी':'العربية';}
   $('tTitle').textContent=t?'أسعار الذهب اليوم':'आज के सोने के भाव';
   $('tSub').textContent=t?'سعر الجرام لكل العيارات، بيانات لحظية، للمعلومة فقط وليست نصيحة استثمارية': 'कैरेट के अनुसार प्रति ग्राम भाव, लाइव डेटा, केवल जानकारी के लिए, निवेश सलाह नहीं';
   $('tCur').textContent=t?'العملة':'मुद्रा';
@@ -75,7 +75,7 @@ async function load(){
   }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'भाव लोड नहीं हो सके';}
 }
 $('currency').onchange=render;
-$('langToggle').onclick=()=>{lang=lang==='ar'?'hi':'ar';renderLabels();render();};
+{const lt=$('langToggle'); if(lt) lt.onclick=()=>{lang=lang==='ar'?'hi':'ar';renderLabels();render();};}
 renderLabels();load();
 </script>
 </div>
