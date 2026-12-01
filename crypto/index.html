@@ -51,13 +51,13 @@ let lang='ar';
 const $=id=>document.getElementById(id);
 const CURS=[['usd','$'],['aed','د.إ'],['sar','ر.س'],['qar','ر.ق'],['kwd','د.ك'],['bhd','د.ب'],['omr','ر.ع'],['egp','ج.م'],['eur','€']];
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];o.textContent=c[0].toUpperCase();$('currency').appendChild(o);});
-async function load(){const E=$('err');E.style.display='block';E.textContent=lang==='ar'?'جاري تحميل الأسعار…':'Loading prices…';
+async function load(silent){const E=$('err');const hasData=$('times').innerHTML!==' '&&$('times').innerHTML!=='';if(!silent||!hasData){E.style.display='block';E.textContent=lang==='ar'?'جاري تحميل الأسعار…':'Loading prices…';}
   const cur=$('currency').value;
   const show=(d,src)=>{let rows='<tr><td>'+(lang==='ar'?'العملة':'Coin')+'</td><td>'+(lang==='ar'?'السعر':'Price')+'</td><td>24h</td></tr>';
     d.forEach(c=>{const ch=c.ch;const cls=ch>=0?'up':'down';
       rows+='<tr><td>'+c.name+' ('+c.symbol.toUpperCase()+')</td><td>'+c.price.toLocaleString('en',{maximumFractionDigits:2})+'</td><td class="'+cls+'">'+(ch==null?'-':ch.toFixed(2)+'%')+'</td></tr>';});
     $('times').innerHTML=rows;E.style.display='none';
-    $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString('en')+(src==='cp'?(lang==='ar'?' — مصدر بديل: CoinPaprika':' — '+(lang==='ar'?'مصدر بديل':'fallback source')+': CoinPaprika'):'');};
+    $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString('en')+(lang==='ar'?' (يتحدث تلقائياً كل دقيقة)':' (auto-refreshes every minute)')+(src==='cp'?(lang==='ar'?' — مصدر بديل: CoinPaprika':' — '+(lang==='ar'?'مصدر بديل':'fallback source')+': CoinPaprika'):'');};
   const fail=()=>{E.innerHTML=(lang==='ar'?'تعذر تحميل الأسعار. ':'Could not load prices. ')+'<button type="button" onclick="load()" style="margin-inline-start:8px;padding:6px 14px;border:1px solid #c0392b;background:#fff;color:#c0392b;border-radius:10px;cursor:pointer">'+(lang==='ar'?'إعادة المحاولة':'Retry')+'</button>';};
   try{
     const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency='+cur+'&order=market_cap_desc&per_page=15&page=1&price_change_percentage=24h');
@@ -74,7 +74,7 @@ async function load(){const E=$('err');E.style.display='block';E.textContent=lan
       let rate=1;
       if(cur!=='usd'){const fr=await fetch('https://open.er-api.com/v6/latest/USD');if(!fr.ok)throw new Error('fx '+fr.status);const fx=await fr.json();rate=fx&&fx.rates&&fx.rates[cur.toUpperCase()];if(!rate)throw new Error('fx cur');}
       show(p.map(c=>({name:c.name,symbol:c.symbol,price:c.quotes.USD.price*rate,ch:c.quotes.USD.percent_change_24h})),'cp');
-    }catch(e2){fail();}
+    }catch(e2){if(hasData)return;fail();}
   }
 }
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
@@ -82,11 +82,11 @@ function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;d
   $('tTitle').textContent=t?'أسعار العملات الرقمية':'Crypto Prices';
   $('tSub').textContent=t?'أسعار لحظية للمعلومة فقط، ليست نصيحة استثمارية أو توصية تداول':'Live prices for information only، not investment advice';
   $('tCur').textContent=t?'العملة':'Currency';
-  $('tNote').textContent=t?'المصدر: CoinGecko API. الأسعار استرشادية وقد تختلف عن المنصات المحلية. تداول الأصول الرقمية عالي المخاطر وقد يخضع لتنظيمات خاصة في بلدك، هذه الصفحة للمعلومة فقط ولا تقدم أي نصيحة مالية. آخر تحقق من المصدر: 30 نوفمبر 2026.':'Source: CoinGecko API. Prices are indicative and may differ from local platforms. Crypto trading is high-risk and may be regulated in your country، this page is informational only and gives no financial advice. Source last verified: Nov 30, 2026.';
+  $('tNote').textContent=t?'السعر المعروض سعر مرجعي مجمع من عدة منصات عالمية، وليس سعر شراء أو بيع محدد؛ سعر الشراء الفعلي في منصتك يكون أعلى قليلاً وسعر البيع أقل بسبب فرق السعر والعمولات. المصدر: CoinGecko API. تداول الأصول الرقمية عالي المخاطر وقد يخضع لتنظيمات خاصة في بلدك، هذه الصفحة للمعلومة فقط ولا تقدم أي نصيحة مالية. آخر تحقق من المصدر: 30 نوفمبر 2026.':'The price shown is a reference price aggregated from several global exchanges, not a specific buy or sell price; the actual buy price on your exchange is slightly higher and the sell price slightly lower due to spreads and fees. Source: CoinGecko API. Crypto trading is high-risk and may be regulated in your country، this page is informational only and gives no financial advice. Source last verified: Nov 30, 2026.';
 }
 $('currency').onchange=load;
 $('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';renderLabels();load();};
-renderLabels();load();
+renderLabels();load();setInterval(()=>load(true),60000);
 </script>
 <p class="backbottom"><a class="backpill" href="../">→ العودة إلى كل الأدوات</a></p>
 <div class="wrap"><div class="relcard"><b>صفحات ذات صلة</b><a href="../gratuity/">حاسبة مكافأة نهاية الخدمة</a><a href="../prayer/">مواقيت الصلاة</a><a href="../gold/">أسعار الذهب اليوم</a></div></div>
