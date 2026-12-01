@@ -46,11 +46,7 @@
   <p class="note">ڈائریکٹری ایک آزاد معلوماتی صفحہ ہے: ہم ثالثی نہیں کرتے اور کسی معاہدے پر کمیشن نہیں لیتے، اور کسی بھی فراہم کنندہ کے لائسنس کی تصدیق کلائنٹ کی ذمہ داری ہے۔ ہر ادارے کا ڈیٹا فہرست میں شامل کرنے سے پہلے اس کے شائع شدہ سرکاری ریکارڈ سے چیک کیا جاتا ہے، اور آخری تصدیق کی تاریخ دکھائی جاتی ہے۔</p>
 </div>
 <script>
-const BIZ = [
- {name:'مثال: دقہ اکاؤنٹنگ',country:'UAE',cat:'Accounting',city:'دبئی',desc:'چھوٹے کاروباروں کے لیے اکاؤنٹنگ اور VAT۔',verified:'2026-11-30'},
- {name:'مثال: افق فوٹوگرافی اسٹوڈیو',country:'Saudi Arabia',cat:'Photography',city:'ریاض',desc:'دکانوں کے لیے پروڈکٹ اور مواد کی فوٹوگرافی۔',verified:'2026-11-30'},
- {name:'مثال: نمو ڈیجیٹل مارکیٹنگ',country:'Qatar',cat:'Digital marketing',city:'دوحہ',desc:'اکاؤنٹ مینجمنٹ اور پیڈ اشتہارات۔',verified:'2026-11-30'}
-];
+const BIZ = [];
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
