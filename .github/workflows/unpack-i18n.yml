@@ -14,11 +14,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download i18n-payload-1 --pattern '*i18n-payload.zip' --output payload.zip --repo "$GITHUB_REPOSITORY"
+          gh release download i18n-payload-2 --pattern '*i18n-payload.zip' --output payload.zip --repo "$GITHUB_REPOSITORY"
           unzip -oq payload.zip
           rm payload.zip
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -m "Add fil, zh, hi, fr guide pages" || echo "nothing to commit"
+          git commit -m "Add fuel pages and AI note (fil, zh, hi, fr)" || echo "nothing to commit"
           git push
