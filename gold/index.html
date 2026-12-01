@@ -51,7 +51,7 @@ let lang='ar';
 const $=id=>document.getElementById(id);
 const CURS=[['AED','درهم إماراتي','UAE Dirham'],['SAR','ريال سعودي','Saudi Riyal'],['QAR','ريال قطري','Qatari Riyal'],['KWD','دينار كويتي','Kuwaiti Dinar'],['BHD','دينار بحريني','Bahraini Dinar'],['OMR','ريال عماني','Omani Rial'],['EGP','جنيه مصري','Egyptian Pound'],['JOD','دينار أردني','Jordanian Dinar'],['USD','دولار أمريكي','US Dollar'],['EUR','يورو','Euro'],['INR','روبية هندية','Indian Rupee'],['PKR','روبية باكستانية','Pakistani Rupee'],['TRY','ليرة تركية','Turkish Lira'],['GBP','جنيه إسترليني','British Pound']];
 const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
-let DATA={usdPerOz:null,rates:null};
+let DATA={usdPerOz:null,rates:null,updatedAt:null};
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
   $('langToggle').textContent=t?'English':'العربية';
@@ -59,7 +59,7 @@ function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;d
   $('tSub').textContent=t?'سعر الجرام لكل العيارات، بيانات لحظية، للمعلومة فقط وليست نصيحة استثمارية':'Price per gram by karat، live data, for information only, not investment advice';
   $('tCur').textContent=t?'العملة':'Currency';
   CURS.forEach((c,i)=>{const o=$('currency').children[i];o.textContent=t?c[1]+' ('+c[0]+')':c[2]+' ('+c[0]+')';});
-  $('tNote').textContent=t?'المصدر: gold-api.com (سعر الأونصة العالمي) و exchangerate-api.com (أسعار الصرف). أسعار الجرام محسوبة (أونصة = 31.1035 جرام). لا تشمل مصنعية أو ضرائب محلية، الأسعار إرشادية وليست نصيحة بيع أو شراء. آخر تحقق من المصدر: 30 نوفمبر 2026.':'Source: gold-api.com (spot ounce) and exchangerate-api.com (FX). Gram prices computed (oz = 31.1035 g). Excludes making charges and local taxes، indicative, not buy/sell advice. Source last verified: Nov 30, 2026.';
+  $('tNote').textContent=t?'السعر المعروض هو سعر السوق العالمي الفوري (Spot) كمرجع عام، وليس سعر شراء أو بيع لدى الصاغة؛ محلات الذهب تضيف مصنعية وهامش ربح عند البيع وتشتري منك بأقل من هذا السعر. المصدر: gold-api.com (سعر الأونصة العالمي) و exchangerate-api.com (أسعار الصرف). أسعار الجرام محسوبة (أونصة = 31.1035 جرام). آخر تحقق من المصدر: 30 نوفمبر 2026.':'The price shown is the global spot market price (reference only), not a buy or sell price at gold shops; jewellers add making charges and margin when selling and buy back below this price. Source: gold-api.com (spot ounce) and exchangerate-api.com (FX). Gram prices computed (oz = 31.1035 g). Source last verified: Nov 30, 2026.';
 }
 function fmt(n,c){return n.toLocaleString('en',{maximumFractionDigits:2,minimumFractionDigits:2})+' '+c;}
 function render(){
@@ -69,19 +69,20 @@ function render(){
   let rows='';
   KARATS.forEach(([k,f])=>{rows+='<tr><td>'+(lang==='ar'?'عيار ':'Karat ')+k+'</td><td>'+fmt(g*f,c)+'</td></tr>';});
   $('times').innerHTML=rows;
-  $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleString('en');
+  const ud=DATA.updatedAt?new Date(DATA.updatedAt):new Date();
+  $('updated').textContent=(lang==='ar'?'آخر تحديث للسعر: ':'Price updated: ')+ud.toLocaleString('en')+(lang==='ar'?' (يتحدث تلقائياً كل دقيقة)':' (auto-refreshes every minute)');
 }
-async function load(){$('err').style.display='block';$('err').textContent=lang==='ar'?'جاري تحميل الأسعار…':'Loading prices…';
+async function load(silent){if(!silent){$('err').style.display='block';$('err').textContent=lang==='ar'?'جاري تحميل الأسعار…':'Loading prices…';}
   try{
     const [g,fx]=await Promise.all([
       fetch('https://api.gold-api.com/price/XAU').then(r=>r.json()),
       fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())]);
-    DATA.usdPerOz=g.price;DATA.rates=fx.rates;$('err').style.display='none';render();
-  }catch(e){$('err').innerHTML=(lang==='ar'?'تعذر تحميل الأسعار. ':'Could not load prices. ')+'<button type="button" onclick="load()" style="margin-inline-start:8px;padding:6px 14px;border:1px solid #c0392b;background:#fff;color:#c0392b;border-radius:10px;cursor:pointer">'+(lang==='ar'?'إعادة المحاولة':'Retry')+'</button>';}
+    DATA.usdPerOz=g.price;DATA.rates=fx.rates;DATA.updatedAt=g.updatedAt||null;$('err').style.display='none';render();
+  }catch(e){if(DATA.usdPerOz&&silent)return;$('err').innerHTML=(lang==='ar'?'تعذر تحميل الأسعار. ':'Could not load prices. ')+'<button type="button" onclick="load()" style="margin-inline-start:8px;padding:6px 14px;border:1px solid #c0392b;background:#fff;color:#c0392b;border-radius:10px;cursor:pointer">'+(lang==='ar'?'إعادة المحاولة':'Retry')+'</button>';}
 }
 $('currency').onchange=render;
 $('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';renderLabels();render();};
-renderLabels();load();
+renderLabels();load();setInterval(()=>load(true),60000);
 </script>
 <p class="backbottom"><a class="backpill" href="../">→ العودة إلى كل الأدوات</a></p>
 <div class="wrap"><div class="relcard"><b>صفحات ذات صلة</b><a href="../gratuity/">حاسبة مكافأة نهاية الخدمة</a><a href="../prayer/">مواقيت الصلاة</a><a href="../crypto/">أسعار العملات الرقمية</a></div></div>
