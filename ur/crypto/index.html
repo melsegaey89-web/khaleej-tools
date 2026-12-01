@@ -72,7 +72,7 @@ async function load(){const E=$('err');E.style.display='block';E.textContent=lan
     }catch(e2){fail();}
   }
 }
-function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
+function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur')?'rtl':'ltr';
   $('langToggle').textContent=t?'اردو':'العربية';
   $('tTitle').textContent=t?'أسعار العملات الرقمية':'کرپٹو قیمتیں';
   $('tSub').textContent=t?'أسعار لحظية للمعلومة فقط، ليست نصيحة استثمارية أو توصية تداول': 'براہِ راست قیمتیں صرف معلومات کے لیے، سرمایہ کاری کا مشورہ نہیں';
