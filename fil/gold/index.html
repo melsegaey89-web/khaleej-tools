@@ -50,7 +50,7 @@ const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
 let DATA={usdPerOz:null,rates:null};
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
-  $('langToggle').textContent=t?'Filipino':'العربية';
+  {const lt=$('langToggle'); if(lt) lt.textContent=t?'Filipino':'العربية';}
   $('tTitle').textContent=t?'أسعار الذهب اليوم':'Presyo ng Ginto Ngayon';
   $('tSub').textContent=t?'سعر الجرام لكل العيارات، بيانات لحظية، للمعلومة فقط وليست نصيحة استثمارية': 'Presyo kada gramo ayon sa karat, live na datos, para sa impormasyon lamang, hindi payo sa pamumuhunan';
   $('tCur').textContent=t?'العملة':'Pera';
@@ -76,7 +76,7 @@ async function load(){
   }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'Hindi ma-load ang mga presyo';}
 }
 $('currency').onchange=render;
-$('langToggle').onclick=()=>{lang=lang==='ar'?'fil':'ar';renderLabels();render();};
+{const lt=$('langToggle'); if(lt) lt.onclick=()=>{lang=lang==='ar'?'fil':'ar';renderLabels();render();};}
 renderLabels();load();
 </script>
 </div>
