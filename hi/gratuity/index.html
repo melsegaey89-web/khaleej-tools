@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सेवा समाप्ति ग्रेच्युटी कैलकुलेटर | Worldly</title>
+<meta name="description" content="प्रत्येक देश के आधिकारिक श्रम कानून के अनुसार सेवा-समाप्ति ग्रेच्युटी की गणना करें: UAE, सऊदी अरब, कतर, कुवैत, बहरीन, ओमान और अन्य देश। स्रोतों सहित सांकेतिक अनुमान।">
+
+<link rel="canonical" href="https://sigotools.com/hi/gratuity/">
+<link rel="alternate" hreflang="ar" href="https://sigotools.com/gratuity/">
+<link rel="alternate" hreflang="en" href="https://sigotools.com/en/gratuity/">
+<link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/gratuity/">
+<link rel="alternate" hreflang="fil" href="https://sigotools.com/fil/gratuity/">
+<link rel="alternate" hreflang="zh" href="https://sigotools.com/zh/gratuity/">
+<link rel="alternate" hreflang="hi" href="https://sigotools.com/hi/gratuity/">
+<link rel="alternate" hreflang="fr" href="https://sigotools.com/fr/gratuity/">
+<link rel="alternate" hreflang="x-default" href="https://sigotools.com/gratuity/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
+<meta name="google-adsense-account" content="ca-pub-8085205781930266">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Worldly">
+<meta property="og:title" content="सेवा समाप्ति ग्रेच्युटी कैलकुलेटर | Worldly">
+<meta property="og:description" content="प्रत्येक देश के आधिकारिक श्रम कानून के अनुसार सेवा-समाप्ति ग्रेच्युटी की गणना करें: UAE, सऊदी अरब, कतर, कुवैत, बहरीन, ओमान और अन्य देश। स्रोतों सहित सांकेतिक अनुमान।">
+<meta property="og:url" content="https://sigotools.com/hi/gratuity/">
+<meta property="og:locale" content="hi_IN">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/hi/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"></path><circle cx="12" cy="11.6" r="3" fill="#c9a227"></circle></svg> Worldly</a><span class="topside"><a class="langpill" href="/gratuity/">العربية</a><a class="langpill" href="/en/gratuity/">English</a></span></header>
+<nav class="mainnav"><a href="/hi/">होम</a><a href="/hi/#tools">टूल</a><a href="/hi/#guides">गाइड</a><a href="/services/">हमारी सेवाएँ</a><a href="/hi/about/">हमारे बारे में</a><a href="/contact/">संपर्क करें</a></nav>
+
+
+<div class="wrap">
+<div class="crumb"><a href="/hi/">होम</a> › सेवा समाप्ति ग्रेच्युटी कैलकुलेटर</div>
+
+<div class="card">
+  
+  <h1 id="tTitle">सेवा समाप्ति ग्रेच्युटी कैलकुलेटर</h1>
+<p class="note">कैलकुलेटर में वर्तमान में 21 देश शामिल हैं: छह खाड़ी देश, अन्य अरब देश और दुनिया भर के देश।</p>
+  <p class="sub" id="tSub">प्रत्येक देश के श्रम कानून के आधार पर सांकेतिक अनुमान। यह आधिकारिक स्रोत या कानूनी सलाह का विकल्प नहीं है।</p>
+
+  <label id="tCountry">देश</label>
+  <select id="country"></select>
+
+  <label id="tSalary">मासिक वेतन <span id="tWageType"></span> <span id="tCur"></span></label>
+  <input type="number" id="salary" min="0" step="any" placeholder="5000">
+
+  <div class="row">
+    <div>
+      <label id="tStart">शुरुआत की तारीख</label>
+      <input type="date" id="startDate">
+    </div>
+    <div>
+      <label id="tEnd">समाप्ति की तारीख</label>
+      <input type="date" id="endDate">
+    </div>
+  </div>
+
+  <label id="tUnpaid">बिना वेतन वाली छुट्टी के दिन (गणना में शामिल नहीं)</label>
+  <input type="number" id="unpaid" min="0" step="1" value="0">
+
+  <label id="tTermType">समाप्ति का कारण</label>
+  <select id="termType">
+    <option value="employer" id="oEmployer">नियोक्ता द्वारा सेवा समाप्ति / अनुबंध की अवधि समाप्त होना</option>
+    <option value="resign" id="oResign">इस्तीफा</option>
+  </select>
+
+
+  <div id="phWrap" style="display:none">
+  <label id="tPhReason">समाप्ति का कारण (फिलीपींस, अनुच्छेद 298)</label>
+  <select id="phReason">
+    <option value="redund">कर्मचारियों की छंटनी या श्रम-बचत उपकरणों का उपयोग: प्रति वर्ष 1 महीने</option>
+    <option value="retr">गंभीर नुकसान के कारण नहीं होने वाली छंटनी या व्यवसाय बंद होना: प्रति वर्ष 1/2 महीने</option>
+    <option value="other">अन्य प्रकार की सेवा समाप्ति (जैसे उचित कारण): इस अनुच्छेद के तहत कोई पृथक्करण भुगतान देय नहीं है</option>
+    <option value="resign">इस्तीफा: सामान्य वैधानिक भुगतान का कोई प्रावधान नहीं है</option>
+  </select>
+  </div>
+
+  <button id="calc">गणना करें</button>
+
+  <div class="result" id="result">
+    <div id="tResultLabel" style="font-size:13px;color:var(--sub)">अनुमानित ग्रेच्युटी</div>
+    <div class="amount" id="amount"></div>
+    <div class="detail" id="breakdown">वेतन और मान्य तारीखें दर्ज करें।</div>
+  </div>
+
+  <noscript><p class="note">इस टूल के लिए JavaScript आवश्यक है। इसके नियम पृष्ठ पर उद्धृत आधिकारिक स्रोतों पर आधारित हैं। अंतिम सत्यापन की तारीख भी दिखाई गई है।</p></noscript>
+<p class="note" id="tNote"></p>
+</div>
+<script>
+// Rules: piecewise [untilYear, daysPerYear] accrual; resignationFactor(years)->0..1; capYears caps total wage years.
+// day = salary/30. month = salary. Sources cited per country (official labour laws).
+const COUNTRIES = [
+ {id:'AE',g:'gcc',ar:'الإمارات',en:'UAE',cur:'درهم',curEn:'AED',minYears:1,wageAr:'الأساسي',wageEn:'basic',
+  tiers:[[5,21],[Infinity,30]],resign:y=>y>=1?1:0,cap:2*365,
+  noteAr: 'المادة 51 من المرسوم بقانون اتحادي 33/2021: 21 يوماً من الأجر الأساسي عن كل سنة من أول 5 سنوات و30 يوماً عما بعدها, بشرط سنة خدمة كاملة، وبحد أقصى إجمالي أجر سنتين.',noteEn:'Art. 51, Federal Decree-Law 33/2021: 21 days basic wage per year for the first 5 years, 30 days after; min 1 year; capped at 2 years total wage.',
+  srcAr:'وزارة الموارد البشرية والتوطين (MOHRE)',srcEn:'UAE MOHRE'},
+ {id:'SA',g:'gcc',ar:'السعودية',en:'Saudi Arabia',cur:'ريال',curEn:'SAR',minYears:2,wageAr:'الأخير (شامل البدلات الثابتة)',wageEn:'last (incl. fixed allowances)',
+  tiers:[[5,15],[Infinity,30]],resign:y=>y<2?0:y<5?1/3:y<10?2/3:1,cap:Infinity,
+  noteAr: 'المادتان 84 و85 من نظام العمل: نصف شهر عن كل سنة من أول 5 سنوات وشهر كامل عما بعدها. عند الاستقالة: لا شيء قبل سنتين, ثلث المكافأة من 2-5، ثلثاها من 5-10، وكاملها بعد 10 سنوات.',noteEn:'Arts. 84-85, Saudi Labor Law: half a month per year for the first 5 years, one month after. Resignation: nothing under 2 years, 1/3 for 2-5, 2/3 for 5-10, full after 10.',
+  srcAr:'وزارة الموارد البشرية والتنمية الاجتماعية (MHRSD)',srcEn:'Saudi MHRSD'},
+ {id:'QA',g:'gcc',ar:'قطر',en:'Qatar',cur:'ريال',curEn:'QAR',minYears:1,wageAr:'الأساسي',wageEn:'basic',
+  tiers:[[Infinity,21]],resign:y=>y>=1?1:0,cap:Infinity,
+  noteAr: 'المادة 54 من قانون العمل 14/2004: 3 أسابيع (21 يوماً) من الأجر عن كل سنة, بشرط سنة خدمة كاملة.',noteEn:'Art. 54, Labour Law 14/2004: three weeks wage per year of service, min 1 year.',
+  srcAr:'وزارة العمل القطرية',srcEn:'Qatar Ministry of Labour'},
+ {id:'KW',g:'gcc',ar:'الكويت',en:'Kuwait',cur:'دينار',curEn:'KWD',minYears:1,wageAr:'الشهري',wageEn:'monthly',
+  tiers:[[5,15],[Infinity,30]],resign:y=>y<3?0:y<5?0.5:y<10?2/3:1,cap:548,
+  noteAr: 'المواد 51 و53 من قانون العمل 6/2010 للقطاع الخاص: 15 يوماً عن كل سنة من أول 5 سنوات وشهر عما بعدها, بحد أقصى أجر سنة ونصف. الاستقالة: لا شيء قبل 3 سنوات، النصف من 3-5، الثلثان من 5-10، والكاملة بعد 10.',noteEn:'Arts. 51 and 53, Labour Law 6/2010 (private sector): 15 days per year for first 5 years, one month after, capped at 1.5 years wage. Resignation: 0 under 3y, 1/2 for 3-5y, 2/3 for 5-10y, full after 10.',
+  srcAr:'الهيئة العامة للقوى العاملة',srcEn:'Kuwait PAM'},
+ {id:'BH',g:'gcc',ar:'البحرين',en:'Bahrain',cur:'دينار',curEn:'BHD',minYears:1,wageAr:'الشهري',wageEn:'monthly',
+  tiers:[[3,15],[Infinity,30]],resign:y=>y>=1?1:0,cap:Infinity,
+  noteAr:'المادة 54 من قانون العمل 36/2012: نصف شهر عن كل سنة من أول 3 سنوات وشهر كامل عما بعدها (لغير المشمولين بنظام التأمينات الاجتماعية للمكافأة).',noteEn:'Art. 54, Labour Law 36/2012: half a month per year for first 3 years, one month after (for those not covered by the SIO gratuity scheme).',
+  srcAr:'هيئة تنظيم سوق العمل (LMRA)',srcEn:'Bahrain LMRA'},
+ {id:'OM',g:'gcc',ar:'عُمان',en:'Oman',cur:'ريال',curEn:'OMR',minYears:1,wageAr:'الأساسي',wageEn:'basic',
+  tiers:[[Infinity,30]],resign:y=>y>=1?1:0,cap:Infinity,
+  noteAr:'قانون العمل العُماني الجديد (المرسوم السلطاني 53/2023) وتوضيح وزارة العمل 2026: لا تقل المكافأة عن شهر من الأجر الأساسي الأخير عن كل سنة مكتملة لغير المشمولين بالحماية الاجتماعية (العقود القديمة تحت القانون السابق: 15 يوماً عن أول 3 سنوات وشهر عما بعدها).',noteEn:'New Oman Labour Law (RD 53/2023) per the 2026 Ministry of Labour circular: not less than one month of the last basic wage per completed year for those not covered by social protection (legacy contracts under the old law: 15 days for the first 3 years, one month after).',
+  srcAr:'وزارة العمل العُمانية',srcEn:'Oman Ministry of Labour'},
+ {id:'EG',g:'arab',ar:'مصر',en:'Egypt',cur:'جنيه',curEn:'EGP',minYears:0,wageAr:'الشامل',wageEn:'gross',
+  tiers:[[Infinity,45]],resign:y=>0,cap:Infinity,employerOnly:true,
+  noteAr: 'لا توجد مكافأة نهاية خدمة عامة للعقود غير المحددة (يغطيها التأمين الاجتماعي بقانون 148/2019). الحساب هنا لتعويض الفصل التعسفي وفق المادة 53 من قانون العمل 12/2003: شهر ونصف عن كل سنة بحد أدنى شهرين, وليس عند الاستقالة.',noteEn:'No general end-of-service gratuity for indefinite contracts (covered by Social Insurance Law 148/2019). Shown: unfair-dismissal indemnity, Art. 53 Labour Law 12/2003: 1.5 months per year, min 2 months; not due on resignation.',
+  srcAr:'قانون العمل المصري 12/2003',srcEn:'Egyptian Labour Law 12/2003'},
+ {id:'JO',g:'arab',ar:'الأردن',en:'Jordan',cur:'دينار',curEn:'JOD',minYears:1,wageAr:'الأخير',wageEn:'last',
+  tiers:[[Infinity,30]],resign:y=>y>=1?1:0,cap:Infinity,
+  noteAr:'لغير الخاضعين للضمان الاجتماعي: مكافأة شهر عن كل سنة خدمة وفق قانون العمل الأردني. من يشملهم الضمان يحصلون على مكافأتهم من مؤسسة الضمان.',noteEn:'For those not covered by Social Security: one month per year of service (Jordanian Labour Law). SSC-covered workers receive it from the SSC.',
+  srcAr:'وزارة العمل الأردنية',srcEn:'Jordan Ministry of Labour'},
+ {id:'LB',g:'arab',ar:'لبنان',en:'Lebanon',cur:'ليرة',curEn:'LBP',minYears:1,wageAr:'الأخير',wageEn:'last',
+  tiers:[[Infinity,30]],resign:y=>y<1?0:y>=20?1:0.5,cap:Infinity,
+  noteAr: 'تعويض نهاية الخدمة شهر عن كل سنة (نظام الضمان الاجتماعي 1963). عند ترك العمل قبل 20 سنة يخفض التعويض بين 50% و85% حسب المدة, حسبنا هنا 50% كتقدير متحفظ. راجع الصندوق الوطني للضمان.',noteEn: 'End-of-service indemnity: one month of last wage per year (NSSF scheme, 1963). Leaving before 20 years reduces it to 50-85% by service length, we estimate 50%. Verify with the NSSF.',
+  srcAr:'الصندوق الوطني للضمان الاجتماعي',srcEn:'Lebanon NSSF'},
+ {id:'MA',g:'arab',ar:'المغرب',en:'Morocco',cur:'درهم',curEn:'MAD',minYears:0.5,wageAr:'الشهري',wageEn:'monthly',
+  tiers:[[5,12],[10,18],[15,24],[Infinity,30]],resign:y=>0,cap:Infinity,employerOnly:true,
+  noteAr: 'تعويض الفصل وفق مدونة الشغل: 96 ساعة (12 يوماً) عن كل سنة من أول 5, ثم 144 ساعة (18 يوماً) حتى 10، ثم 192 ساعة (24 يوماً) حتى 15، ثم 240 ساعة (30 يوماً) بعدها. يستحق بعد 6 أشهر وعند الفصل فقط.',noteEn:'Dismissal indemnity (Code du travail): 96h (12d)/yr first 5y, 144h (18d) to 10y, 192h (24d) to 15y, 240h (30d) after; due after 6 months and on dismissal only.',
+  srcAr:'مدونة الشغل المغربية',srcEn:'Moroccan Labour Code'},
+ {id:'DZ',g:'arab',ar:'الجزائر',en:'Algeria',cur:'دينار',curEn:'DZD',minYears:0,wageAr:'الشهري',wageEn:'monthly',
+  tiers:[[Infinity,15]],resign:y=>0,cap:Infinity,employerOnly:true,
+  noteAr: 'تعويض التسريح وفق القانون 90-11: 15 يوماً عن كل سنة عمل, ولا يستحق عند الاستقالة أو الخطأ الجسيم.',noteEn:'Redundancy indemnity (Law 90-11): 15 days per year of service; not due on resignation or gross misconduct.',
+  srcAr:'قانون علاقات العمل الجزائري 90-11',srcEn:'Algerian Law 90-11'},
+ {id:'TN',g:'arab',ar:'تونس',en:'Tunisia',cur:'دينار',curEn:'TND',minYears:0,wageAr:'الشهري',wageEn:'monthly',
+  tiers:[[Infinity,12]],resign:y=>0,cap:Infinity,employerOnly:true,
+  noteAr: 'تعويض الفصل لأسباب اقتصادية/تقنية وفق مجلة الشغل: يوم عن كل شهر عمل بحد أقصى 12 شهراً في بعض الأحكام. تقدير مبسط, راجع مكتب التشغيل.',noteEn: 'Economic-dismissal indemnity (Code du travail): one day per month of service, with caps in some provisions. Simplified estimate, verify with ANETI.',
+  srcAr:'مجلة الشغل التونسية',srcEn:'Tunisian Labour Code'},
+ {id:'IQ',g:'arab',ar:'العراق',en:'Iraq',cur:'دينار',curEn:'IQD',minYears:1,wageAr:'الشهري',wageEn:'monthly',
+  tiers:[[Infinity,14]],resign:y=>y>=1?1:0,cap:Infinity,
+  noteAr:'قانون العمل العراقي 37/2015: تعويض أسبوعين عن كل سنة لغير المشمولين بقانون التقاعد والضمان الاجتماعي. من يشملهم الضمان يتقاضون حقوقهم من المؤسسة.',noteEn:'Iraqi Labour Law 37/2015: two weeks per year for those not covered by the pension/social security law; covered workers receive benefits from the fund.',
+  srcAr:'وزارة العمل والشؤون الاجتماعية العراقية',srcEn:'Iraq MOLSA'},
+ {id:'IN',g:'world',ar:'الهند',en:'India',cur:'روبية',curEn:'INR',minYears:5,wageAr:'الأخير (أساسي + بدل غلاء)',wageEn:'last (basic + DA)',
+  tiers:[[Infinity,15]],resign:y=>y>=5?1:0,cap:Infinity,divisor:26,
+  noteAr: 'قانون مكافأة نهاية الخدمة 1972: 15 يوماً من الأجر عن كل سنة مكتملة بعد 5 سنوات خدمة, بقسمة الشهر على 26 يوم عمل. يسري على المنشآت التي بها 10 موظفين فأكثر.',noteEn:'Payment of Gratuity Act 1972: 15 days wages per completed year after 5 years service, month counted as 26 working days; applies to establishments with 10+ employees.',
+  srcAr:'وزارة العمل والتوظيف الهندية',srcEn:'India Ministry of Labour'},
+ {id:'TR',g:'world',ar:'تركيا',en:'Turkey',cur:'ليرة',curEn:'TRY',minYears:1,wageAr:'الشامل الأخير',wageEn:'last gross',
+  tiers:[[Infinity,30]],resign:y=>0,cap:Infinity,employerOnly:true,
+  noteAr: 'تعويض نهاية الخدمة (kıdem tazminatı) وفق المادة 14 من قانون العمل 1475: 30 يوماً عن كل سنة بشرط سنة كاملة, وبسقف أعلى يُحدَّث دورياً، ويستحق أساساً عند الفصل أو التقاعد.',noteEn:'Severance pay (Art. 14, Law 1475): 30 days per year, min 1 year, subject to a periodically updated ceiling; mainly due on dismissal or retirement.',
+  srcAr:'وزارة العمل والضمان الاجتماعي التركية',srcEn:'Turkey ÇSGB'},
+ {id:'ID',g:'world',ar:'إندونيسيا',en:'Indonesia',cur:'روبية',curEn:'IDR',minYears:0,wageAr:'الشهري',wageEn:'monthly',
+  months:[[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[Infinity,9]],resign:y=>0,cap:Infinity,employerOnly:true,
+  noteAr: 'تعويض إنهاء الخدمة وفق PP 35/2021: من شهر إلى 9 أشهر حسب سنوات الخدمة, وتضرب النسبة حسب سبب الإنهاء (0.5 إلى 2). حسبنا النسبة الكاملة (1)، راجع الوزارة.',noteEn:'Severance per PP 35/2021: 1-9 months by years of service, multiplied by a 0.5-2 factor by termination cause; we show factor 1. Verify with the Ministry of Manpower.',
+  srcAr:'وزارة القوى العاملة الإندونيسية',srcEn:'Indonesia Kemnaker'},
+ {id:'PK',g:'world',ar:'باكستان',en:'Pakistan',cur:'روبية',curEn:'PKR',minYears:1,wageAr:'الأخير',wageEn:'last',
+  tiers:[[Infinity,30]],resign:y=>y>=1?1:0,cap:Infinity,
+  noteAr:'الأمر الدائري 12(6) من أمر 1968: 30 يوماً من الأجر عن كل سنة مكتملة (أو جزء يتجاوز 6 أشهر) عند عدم وجود صندوق ادخار مؤهل.',noteEn:'Standing Order 12(6), Ordinance 1968: 30 days wages per completed year (or part over 6 months) where no qualifying provident fund exists.',
+  srcAr:'قوانين العمل الباكستانية',srcEn:'Pakistan labour law'},
+ {id:'BD',g:'world',ar:'بنغلاديش',en:'Bangladesh',cur:'تاكا',curEn:'BDT',minYears:1,wageAr:'الأساسي الأخير',wageEn:'last basic',
+  tiers:[[Infinity,30]],resign:y=>y<5?0:y<10?0.5:1,cap:Infinity,
+  noteAr: 'قانون العمل 2006 (المادتان 26-27): عند الإنهاء 30 يوماً عن كل سنة بعد سنة خدمة. عند الاستقالة: لا شيء قبل 5 سنوات, 15 يوماً من 5-10، و30 يوماً بعد 10.',noteEn:'Labour Act 2006 (ss. 26-27): on termination 30 days per year after 1 year. On resignation: none under 5y, 15 days for 5-10y, 30 days after 10.',
+  srcAr:'وزارة العمل والتوظيف البنغلاديشية',srcEn:'Bangladesh MoLE'},
+ {id:'LK',g:'world',ar:'سريلانكا',en:'Sri Lanka',cur:'روبية',curEn:'LKR',minYears:5,wageAr:'الأخير',wageEn:'last',
+  tiers:[[Infinity,15]],resign:y=>y>=5?1:0,cap:Infinity,
+  noteAr: 'قانون مكافأة نهاية الخدمة 1983: نصف شهر عن كل سنة مكتملة بعد 5 سنوات, للمنشآت التي بها 15 موظفاً فأكثر.',noteEn:'Payment of Gratuity Act 1983: half a month per completed year after 5 years; establishments with 15+ employees.',
+  srcAr:'وزارة العمل السريلانكية',srcEn:'Sri Lanka labour dept'},
+ {id:'NP',g:'world',ar:'نيبال',en:'Nepal',cur:'روبية',curEn:'NPR',minYears:0,wageAr:'الأساسي',wageEn:'basic',
+  tiers:[[Infinity,30]],resign:y=>1,cap:Infinity,
+  noteAr: 'قانون العمل 2074 (المادة 53): 8.33% من الأجر الأساسي شهرياً (ما يعادل شهراً عن كل سنة) منذ اليوم الأول, يودع في صندوق المكافآت.',noteEn:'Labour Act 2074 (s. 53): 8.33% of basic remuneration monthly (equivalent to one month per year) from day one, deposited to the gratuity fund.',
+  srcAr:'وزارة العمل النيبالية',srcEn:'Nepal MoLESS'},
+ {id:'PH',g:'world',ar:'الفلبين',en:'Philippines',cur:'بيزو',curEn:'PHP',minYears:0,wageAr:'الشهري',wageEn:'monthly',
+  tiers:[[Infinity,30]],resign:y=>0,cap:Infinity,employerOnly:true,minOneMonth:true,round6:true,phBranches:true,
+  noteAr: 'تعويض الفصل وفق قانون العمل (المادة 298): شهر عن كل سنة عند التسريح للوفورات أو الآلات الموفرة للعمالة (redundancy)، ونصف شهر عن كل سنة عند تقليص العمالة أو الإغلاق دون خسائر جسيمة، وبحد أدنى شهر لكل حالة. لا تعويض قانوني عام عند الاستقالة. الحد الأدنى شهر، وكسر السنة 6 أشهر فأكثر يُحسب سنة كاملة.',noteEn:'Separation pay (Art. 298): one month per year for redundancy or labor-saving devices, half a month per year for retrenchment or closure not due to serious losses, each with a one-month minimum; no general statutory pay on resignation. Minimum one month; a fraction of 6 months or more counts as a full year.',
+  srcAr:'وزارة العمل والتوظيف الفلبينية',srcEn:'Philippines DOLE'}
+];
+const GROUPS={gcc:{ar:'دول الخليج',en:'GCC'},arab:{ar:'دول عربية أخرى',en:'Other Arab countries'},world:{ar:'دول أخرى حول العالم',en:'Other countries'}};
+let lang='en';
+const $=id=>document.getElementById(id);
+const sel=$('country');
+['gcc','arab','world'].forEach(g=>{
+  const og=document.createElement('optgroup');
+  sel.appendChild(og);
+  COUNTRIES.filter(c=>c.g===g).forEach(c=>{const o=document.createElement('option');o.value=c.id;og.appendChild(o);});
+});
+function renderLabels(){
+  const t=lang==='ar';
+  document.documentElement.lang=t?'ar':'en';document.documentElement.dir=t?'rtl':'ltr';
+  $('langToggle').textContent=t?'English':'العربية';
+  $('tTitle').textContent=t?'حاسبة مكافأة نهاية الخدمة':'End of Service Gratuity Calculator';
+  $('tSub').textContent=t?'تقدير استرشادي وفق قانون العمل في كل دولة، لا يغني عن المصدر الرسمي أو الاستشارة القانونية': 'Indicative estimate per each country labour law, not a substitute for the official source or legal advice';
+  $('tCountry').textContent=t?'الدولة':'Country';
+  $('tStart').textContent=t?'تاريخ بداية العمل':'Start date';
+  $('tEnd').textContent=t?'تاريخ نهاية العمل':'End date';
+  $('tUnpaid').textContent=t?'أيام الإجازات غير المدفوعة (تُستبعد)':'Unpaid leave days (excluded)';
+  $('tTermType').textContent=t?'سبب انتهاء العلاقة':'Reason for ending';
+  $('oEmployer').textContent=t?'إنهاء من صاحب العمل / انتهاء العقد':'Employer termination / contract end';
+  $('oResign').textContent=t?'استقالة':'Resignation';
+  $('tPhReason').textContent=t?'سبب إنهاء العلاقة (الفلبين، المادة 298)':'Reason for ending (Philippines, Art. 298)';
+  $('calc').textContent=t?'احسب المكافأة':'Calculate';
+  $('tResultLabel').textContent=t?'المكافأة التقديرية':'Estimated gratuity';
+  sel.querySelectorAll('optgroup').forEach((og,i)=>{og.label=t?Object.values(GROUPS)[i].ar:Object.values(GROUPS)[i].en;});
+  COUNTRIES.forEach(c=>{const o=sel.querySelector('option[value="'+c.id+'"]');if(o)o.textContent=t?c.ar:c.en;});
+  updateWage();
+}
+function cur(){return COUNTRIES.find(c=>c.id===sel.value)||COUNTRIES[0];}
+function updateWage(){const c=cur();const ph=c.id==='PH';$('phWrap').style.display=ph?'block':'none';$('tTermType').style.display=ph?'none':'';$('termType').style.display=ph?'none':'';$('tWageType').textContent=lang==='ar'?c.wageAr:c.wageEn;$('tCur').textContent='('+(lang==='ar'?c.cur:c.curEn)+')';
+  $('tNote').textContent=(lang==='ar'?c.noteAr:c.noteEn)+'\n'+(lang==='ar'?'المصدر: ':'Source: ')+(lang==='ar'?c.srcAr:c.srcEn)+(lang==='ar'?'، آخر تحقق: 30 نوفمبر 2026.': ', last verified: Nov 30, 2026.')+'\n'+(lang==='ar'?'الدول المشمولة: كل دول الخليج + مصر والأردن ولبنان والمغرب والجزائر وتونس والعراق + الهند وتركيا وإندونيسيا وباكستان وبنغلاديش وسريلانكا ونيبال والفلبين.':'Covered: all GCC + Egypt, Jordan, Lebanon, Morocco, Algeria, Tunisia, Iraq + India, Turkey, Indonesia, Pakistan, Bangladesh, Sri Lanka, Nepal, Philippines.');}
+function fmt(n){return n.toLocaleString('en',{maximumFractionDigits:2});}
+$('calc').onclick=()=>{
+  const c=cur(),t=lang==='ar'; const sal=parseFloat($('salary').value)|| 0; const s=new Date($('startDate').value),e=new Date($('endDate').value); const unpaid=parseInt($('unpaid').value)|| 0; const resign=c.phBranches?false:$('termType').value==='resign'; const box=$('result');box.style.display='block'; if(!sal||!$('startDate').value||!$('endDate').value||e<=s){$('amount').textContent='—';$('breakdown').textContent=t?'أدخل راتباً وتواريخ صحيحة.':'Enter a salary and valid dates.';return;}
+  const cy=(a,b)=>{let y=b.getUTCFullYear()-a.getUTCFullYear();const an=k=>{const d=new Date(a.getTime());d.setUTCFullYear(a.getUTCFullYear()+k);return d;};if(an(y)>b)y--;const p=an(y),q=an(y+ 1);return y+(b-p)/(q-p);}; let lines 0;let years=cy(s,e)-unpaid/ 365; let phRate=null; if(c.phBranches){ const rsn=$('phReason').value;phRate={redund: 30,retr: 15 }[rsn]|| 0; const eEff=new Date(e.getTime()+ 86400000 -unpaid* 86400000); let m=(eEff.getUTCFullYear()-s.getUTCFullYear())* 12 +(eEff.getUTCMonth()-s.getUTCMonth());if(eEff.getUTCDate()<s.getUTCDate())m--;if(m<0)m=0;
+    years=Math.floor(m/12)+((m%12)>=6?1:0);
+    if(!phRate){$('amount').textContent='0 '+(t?c.cur:c.curEn);$('breakdown').textContent=(t?'هذا السبب لا يمنح تعويض فصل قانوني بموجب المادة 298.':'This reason carries no statutory separation pay under Art. 298.')+'\n\n'+(t?c.noteAr:c.noteEn)+'\n'+(t?'المصدر: ':'Source: ')+(t?c.srcAr:c.srcEn)+(t?'، آخر تحقق: 1 ديسمبر 2026.':', last verified: Dec 1, 2026.');return;}
+    lines0=(t?'سنوات الخدمة المحتسبة (6 أشهر فأكثر = سنة): ':'Counted years (6+ months = 1 year): ')+years;
+  }
+  else if(c.round6)years=Math.floor(years)+((years%1)>=0.5? 1:0); let factor=resign?c.resign(years): 1; if(resign&amp;&amp;c.employerOnly)factor= 0; if(years<c.minYears){$('amount').textContent='0';$('breakdown').textContent=(t?'المدة أقل من الحد الأدنى المطلوب ('+c.minYears+' سنة).':'Service below the minimum required ('+c.minYears+' year(s)).')+'\n'+(t?c.noteAr:c.noteEn);return;}
+  const dayWage=sal/(c.divisor||30);
+  let amt=0,lines=[];if(typeof lines0!=='undefined'&&c.phBranches)lines.push(lines0);
+  if(c.months){let m=0;c.months.forEach(([lim,mo])=>{if(years<lim&&m===0)m=mo;});if(years<1)m=c.months[0][1];amt=m*sal*factor;lines.push((t?'سنوات الخدمة: ':'Years: ')+fmt(years)+' → '+m+(t?' شهر':' month(s)'));}
+  else{let rem=years;let prev=0;(phRate?[[Infinity,phRate]]:c.tiers).forEach(([lim,d])=>{const span=Math.min(rem,lim-prev);if(span>0){const a=span*d*dayWage;amt+=a;lines.push(fmt(span)+(t?' سنة × ':' yr × ')+d+(t?' يوم = ':' days = ')+fmt(a)+' '+(t?c.cur:c.curEn));rem-=span;prev=lim;}});}
+  const capAmt=c.cap*dayWage;if(amt>capAmt){amt=capAmt;lines.push(t?'طبق الحد الأقصى.':'Cap applied.');}
+  if(c.minOneMonth&&factor>0 &amp;&amp;amt<sal){amt=sal;lines.push(t?'طُبّق الحد الأدنى: شهر.':'Minimum one month applied.');}
+  amt*=factor;
+  if(resign&&factor<1)lines.push((t?'معامل الاستقالة: ':'Resignation factor: ')+fmt(factor));
+  $('amount').textContent=fmt(Math.round(amt*100)/100)+' '+(t?c.cur:c.curEn);
+  $('breakdown').textContent=lines.join('\n')+'\n\n'+(t?c.noteAr:c.noteEn)+'\n'+(t?'المصدر: ':'Source: ')+(t?c.srcAr:c.srcEn)+(t?'، آخر تحقق: 30 نوفمبر 2026.': ', last verified: Nov 30, 2026.');
+};
+sel.onchange=updateWage;
+$('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';renderLabels();}; renderLabels();
+</script>
+<p class="backbottom"><a class="backpill" href="/hi/">← सभी टूल पर वापस जाएं</a></p>
+<div class="wrap"><div class="relcard"><b>संबंधित पृष्ठ</b><a href="/hi/prayer/">नमाज़ का समय</a><a href="/hi/gold/">आज के सोने के भाव</a><a href="/hi/crypto/">क्रिप्टोकरेंसी की कीमतें</a></div></div>
+<footer class="sitefoot"><div class="footline">स्वतंत्र साइट, किसी सरकारी निकाय से संबद्ध नहीं।</div><a href="/hi/about/">हमारे बारे में</a> · <a href="/contact/">संपर्क करें</a> · <a href="/privacy/">गोपनीयता नीति</a> · <a href="/disclaimer/">अस्वीकरण</a> · <a href="/terms/">उपयोग की शर्तें</a> · <a href="/gratuity/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/gratuity/" hreflang="en" lang="en">English</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">त्रुटि की सूचना दें</a></footer>
+
+<div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
+<p style="margin:0 0 12px">हम आपके अनुभव को बेहतर बनाने और विज्ञापन दिखाने के लिए कुकीज़ का उपयोग करते हैं। आप स्वीकार या अस्वीकार कर सकते हैं; विवरण हमारी <a href="/privacy/" style="color:#0d7a6f">गोपनीयता नीति</a> में।</p>
+<button id="cookie-accept" type="button" style="background:#0d7a6f;color:#fff;border:0;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer;margin-inline-end:8px">स्वीकार करें</button>
+<button id="cookie-decline" type="button" style="background:#fff;color:#1f2933;border:1px solid #e6e2dc;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer">अस्वीकार करें</button>
+</div>
+<script>(function(){var K='sigotools-consent',b=document.getElementById('cookie-banner');if(!b)return;if(!localStorage.getItem(K))b.hidden=false;document.getElementById('cookie-accept').addEventListener('click',function(){localStorage.setItem(K,'accepted');b.hidden=true});document.getElementById('cookie-decline').addEventListener('click',function(){localStorage.setItem(K,'declined');b.hidden=true})})();</script>
+
+<script src="/assets/picker.js" defer></script>
+<script src="/assets/langmenu.js" defer></script>
+</body>
+</html>
