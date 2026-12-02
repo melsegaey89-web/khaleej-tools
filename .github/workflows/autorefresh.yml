@@ -1,0 +1,52 @@
+name: autorefresh
+on:
+  push:
+    paths:
+      - '.github/workflows/autorefresh.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: autorefresh
+  cancel-in-progress: false
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install script and add tag to 12 pages
+        run: |
+          cat > assets/autorefresh.js <<'JSEOF'
+          (function(){
+          var T={en:'Prices refresh automatically every 60 seconds.',ur:'قیمتیں ہر 60 سیکنڈ میں خود بخود اپ ڈیٹ ہوتی ہیں۔',hi:'भाव हर 60 सेकंड में अपने आप अपडेट होते हैं।',fil:'Awtomatikong nag-a-update ang mga presyo kada 60 segundo.',zh:'价格每60秒自动刷新。',fr:'Les prix se rafraîchissent automatiquement toutes les 60 secondes.'};
+          var l=(document.documentElement.lang||'en').toLowerCase();l=l.indexOf('fil')===0?'fil':l.slice(0,2);
+          if(l==='ar'||!T[l]||typeof load!=='function')return;
+          var st=document.createElement('style');st.textContent='#err.silent{display:none!important}';document.head.appendChild(st);
+          var u=document.getElementById('updated');
+          if(u){var n=document.createElement('div');n.className='updated';n.textContent=T[l];u.parentNode.insertBefore(n,u.nextSibling);}
+          setInterval(function(){
+            if(document.hidden)return;
+            var E=document.getElementById('err'),t=document.getElementById('times');
+            if(!E||!t)return;
+            if(!t.innerHTML.trim()){try{load();}catch(e){}return;}
+            E.classList.add('silent');
+            var p;try{p=load();}catch(e){}
+            Promise.resolve(p).then(function(){},function(){}).then(function(){E.classList.remove('silent');E.style.display='none';});
+          },60000);
+          })();
+          JSEOF
+          for p in en ur fil zh hi fr; do
+            for t in gold crypto; do
+              f="$p/$t/index.html"
+              if ! grep -q 'autorefresh.js' "$f"; then
+                sed -i 's#</body>#<script src="/assets/autorefresh.js" defer></script></body>#' "$f"
+              fi
+            done
+          done
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Add 60-second auto-refresh to gold and crypto pages (non-Arabic)"
+          git pull --rebase
+          git push
