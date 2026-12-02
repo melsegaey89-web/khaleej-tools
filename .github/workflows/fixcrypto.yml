@@ -1,0 +1,31 @@
+name: fixcrypto
+on:
+  push:
+    paths:
+      - '.github/workflows/fixcrypto.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fixcrypto
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make langToggle references null-safe on fil, zh, hi, fr crypto pages
+        run: |
+          for p in fil zh hi fr; do
+            f="$p/crypto/index.html"
+            if ! grep -q "if(\$('langToggle'))" "$f"; then
+              sed -i "s#\$('langToggle')\.textContent=#if(\$('langToggle'))\$('langToggle').textContent=#; s#\$('langToggle')\.onclick=#if(\$('langToggle'))\$('langToggle').onclick=#" "$f"
+            fi
+          done
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Fix crypto pages (fil, zh, hi, fr): null-safe language toggle so prices load"
+          git pull --rebase
+          git push
