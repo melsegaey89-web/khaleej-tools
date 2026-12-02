@@ -76,14 +76,14 @@ async function load(){const E=$('err');E.style.display='block';E.textContent=lan
   }
 }
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
-  $('langToggle').textContent=t?'Français':'العربية';
+  if($('langToggle'))$('langToggle').textContent=t?'Français':'العربية';
   $('tTitle').textContent=t?'أسعار العملات الرقمية':'Prix des cryptos';
   $('tSub').textContent=t?'أسعار لحظية للمعلومة فقط، ليست نصيحة استثمارية أو توصية تداول': 'Prix en direct à titre informatif, pas un conseil d\'investissement';
   $('tCur').textContent=t?'العملة':'Devise';
   $('tNote').textContent=t?'المصدر: CoinGecko API. الأسعار استرشادية وقد تختلف عن المنصات المحلية. تداول الأصول الرقمية عالي المخاطر وقد يخضع لتنظيمات خاصة في بلدك، هذه الصفحة للمعلومة فقط ولا تقدم أي نصيحة مالية. آخر تحقق من المصدر: 30 نوفمبر 2026.': 'Source : API CoinGecko. Les prix sont indicatifs et peuvent différer de ceux des plateformes locales. Le trading de cryptos est très risqué et peut être réglementé dans votre pays ; cette page est informative et ne donne aucun conseil financier. Source vérifiée pour la dernière fois le 30 nov. 2026.';
 }
 $('currency').onchange=load;
-$('langToggle').onclick=()=>{lang=lang==='ar'?'fr':'ar';renderLabels();load();};
+if($('langToggle'))$('langToggle').onclick=()=>{lang=lang==='ar'?'fr':'ar';renderLabels();load();};
 renderLabels();load();
 </script>
 </div>

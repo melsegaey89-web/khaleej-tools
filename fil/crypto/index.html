@@ -75,14 +75,14 @@ async function load(){const E=$('err');E.style.display='block';E.textContent=lan
   }
 }
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
-  $('langToggle').textContent=t?'Filipino':'العربية';
+  if($('langToggle'))$('langToggle').textContent=t?'Filipino':'العربية';
   $('tTitle').textContent=t?'أسعار العملات الرقمية':'Presyo ng Crypto';
   $('tSub').textContent=t?'أسعار لحظية للمعلومة فقط، ليست نصيحة استثمارية أو توصية تداول': 'Live na presyo para sa impormasyon lamang, hindi payo sa pamumuhunan';
   $('tCur').textContent=t?'العملة':'Pera';
   $('tNote').textContent=t?'المصدر: CoinGecko API. الأسعار استرشادية وقد تختلف عن المنصات المحلية. تداول الأصول الرقمية عالي المخاطر وقد يخضع لتنظيمات خاصة في بلدك، هذه الصفحة للمعلومة فقط ولا تقدم أي نصيحة مالية. آخر تحقق من المصدر: 30 نوفمبر 2026.': 'Pinagmulan: CoinGecko API. Indikatibo lamang ang mga presyo at maaaring iba sa mga lokal na platform. Mataas ang panganib ng crypto trading at maaaring may regulasyon sa inyong bansa; impormasyon lamang ang pahinang ito at hindi nagbibigay ng payong pinansyal. Huling na-verify ang pinagmulan: Nob 30, 2026.';
 }
 $('currency').onchange=load;
-$('langToggle').onclick=()=>{lang=lang==='ar'?'fil':'ar';renderLabels();load();};
+if($('langToggle'))$('langToggle').onclick=()=>{lang=lang==='ar'?'fil':'ar';renderLabels();load();};
 renderLabels();load();
 </script>
 </div>
