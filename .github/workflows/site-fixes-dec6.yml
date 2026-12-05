@@ -1,0 +1,228 @@
+name: site-fixes-dec6
+on:
+  push:
+    paths:
+      - '.github/workflows/site-fixes-dec6.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-fixes-dec6
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply site fixes
+        run: |
+          python3 <<'PYEOF'
+          import re, pathlib, sys
+
+          root = pathlib.Path('.')
+          changes = []
+
+          def edit(path, old, new, count_expected=None, label=''):
+              p = root / path
+              if not p.exists():
+                  print(f'MISSING FILE: {path}')
+                  return False
+              s = p.read_text(encoding='utf-8')
+              n = 0
+              for o, nw in ((old, new), (old.replace("'", '&#x27;'), new.replace("'", '&#x27;'))):
+                  c = s.count(o)
+                  if c:
+                      s = s.replace(o, nw)
+                      n += c
+              if n == 0:
+                  print(f'NO MATCH ({label}): {path}')
+                  return False
+              p.write_text(s, encoding='utf-8')
+              changes.append((path, n, label))
+              return True
+
+          # ---------- A. site-map: replace generic "Worldly" link texts with real page names ----------
+          sm = root / 'site-map/index.html'
+          s = sm.read_text(encoding='utf-8')
+
+          def target_h1(href):
+              # href like /bank-account-gcc/ : resolve its canonical target, then read its h1
+              stub = root / href.lstrip('/') / 'index.html'
+              target_dir = href
+              if stub.exists():
+                  t = stub.read_text(encoding='utf-8')
+                  m = re.search(r'<link rel="canonical" href="https://sigotools\.com(/[a-z0-9-]+/)"', t)
+                  if m:
+                      target_dir = m.group(1)
+              page = root / target_dir.lstrip('/') / 'index.html'
+              if not page.exists():
+                  return None
+              m = re.search(r'<h1[^>]*>(.*?)</h1>', page.read_text(encoding='utf-8'), re.S)
+              if not m:
+                  return None
+              return re.sub(r'<[^>]+>', '', m.group(1)).strip()
+
+          count_a = 0
+          def repl_worldly(m):
+              global count_a
+              href, text = m.group(1), m.group(2)
+              if text.strip() != 'Worldly':
+                  return m.group(0)
+              stub = root / href.lstrip('/') / 'index.html'
+              target_dir = href
+              if stub.exists():
+                  t0 = stub.read_text(encoding='utf-8')
+                  mm = re.search(r'<link rel="canonical" href="https://sigotools\.com(/[a-z0-9-]+/)"', t0)
+                  if mm:
+                      target_dir = mm.group(1)
+              t = target_h1(target_dir)
+              if not t or t == 'Worldly':
+                  print(f'SKIP (no h1) {href}')
+                  return m.group(0)
+              count_a += 1
+              return f'<a href="{target_dir}">{t}</a>'
+
+          s2 = re.sub(r'<a href="(/[a-z0-9-]+/)">([^<]*)</a>', repl_worldly, s)
+          if s2 != s:
+              sm.write_text(s2, encoding='utf-8')
+          changes.append(('site-map/index.html', count_a, 'worldly-link-texts'))
+
+          # ---------- A2. -gcc stub pages: replace generic <title>Worldly</title> with the real page title ----------
+          gcc_n = 0
+          for p in root.glob('*-gcc/index.html'):
+              ss = p.read_text(encoding='utf-8')
+              m = re.search(r'<link rel="canonical" href="https://sigotools\.com(/[a-z0-9-]+/)"', ss)
+              if not m:
+                  continue
+              tp = root / m.group(1).lstrip('/') / 'index.html'
+              if not tp.exists():
+                  continue
+              tt = tp.read_text(encoding='utf-8')
+              h = re.search(r'<h1[^>]*>(.*?)</h1>', tt, re.S)
+              if not h:
+                  continue
+              title = re.sub(r'<[^>]+>', '', h.group(1)).strip()
+              if '<title>Worldly</title>' in ss:
+                  ss = ss.replace('<title>Worldly</title>', f'<title>{title} | Worldly</title>')
+                  p.write_text(ss, encoding='utf-8')
+                  gcc_n += 1
+          changes.append(('*-gcc/index.html', gcc_n, 'gcc-stub-titles'))
+
+          # ---------- B. fr/index.html header: remove duplicate English, unified lang pills ----------
+          edit('fr/index.html',
+               '<a class="backpill" href="/en/" hreflang="en">English</a><span class="topside"><a class="langpill" href="/en/">English</a></span>',
+               '<span class="topside"><a class="langpill" href="/">العربية</a><a class="langpill" href="/en/">English</a></span>',
+               label='fr-header-dedupe')
+
+          # ---------- C. translate Arabic apps nav item in non-Arabic language navs ----------
+          NAV = {
+              'en': 'Games and apps by us',
+              'fr': 'Jeux et applis par nos soins',
+              'ur': 'ہمارے بنائے گئے گیمز اور ایپس',
+              'hi': 'हमारे बनाए गेम और ऐप्स',
+              'fil': 'Mga laro at app na gawa namin',
+              'zh': '我们自主开发的游戏和应用',
+          }
+          OLD_NAV = '<a href="/apps/">ألعاب وبرامج من تطويرنا</a>'
+          for lang, label_txt in NAV.items():
+              nfiles = 0
+              for p in (root / lang).rglob('index.html'):
+                  s = p.read_text(encoding='utf-8')
+                  if OLD_NAV in s:
+                      s = s.replace(OLD_NAV, f'<a href="/apps/">{label_txt}</a>')
+                      p.write_text(s, encoding='utf-8')
+                      nfiles += 1
+              changes.append((f'{lang}/**', nfiles, 'nav-apps-translation'))
+
+          # ---------- D. honest coverage wording on fuel / trademark / driving-licence index pages ----------
+          SUBS = {
+              # path: (old_sub, new_sub, old_desc_or_None, new_desc_or_None)
+              'fuel-prices/index.html': (
+                  'الأسعار الرسمية المعلنة للوقود في كل دولة، مع دورة التسعير ورابط المصدر الرسمي وتاريخ آخر تحقق. نضيف دولاً جديدة تباعاً.',
+                  'الأسعار الرسمية الموثقة متاحة حالياً لعدد محدود من الدول، ولباقي الدول نعرض آلية التسعير ورابط المصدر الرسمي وتاريخ آخر تحقق. نضيف دولاً جديدة تباعاً.',
+                  'الأسعار الرسمية المعلنة للوقود في كل دولة مع دورة التسعير والمصدر الرسمي وتاريخ التحقق.',
+                  'الأسعار الرسمية الموثقة للوقود لعدد محدود من الدول حالياً، مع آلية التسعير والمصدر الرسمي لكل دولة، ونضيف دولاً جديدة تباعاً.'),
+              'trademark-registration/index.html': (
+                  'خطوات تسجيل العلامة التجارية ورسومها من مكاتب الملكية الفكرية الرسمية في كل دولة عالمية.',
+                  'خطوات تسجيل العلامة التجارية ورسومها من مكاتب الملكية الفكرية الرسمية، بتغطية موثقة للإمارات والسعودية حالياً ودول أخرى تُضاف تباعاً.',
+                  'خطوات تسجيل العلامة التجارية ورسومها من مكاتب الملكية الفكرية الرسمية في كل دولة عالمية.',
+                  'خطوات تسجيل العلامة التجارية ورسومها من مكاتب الملكية الفكرية الرسمية، بتغطية موثقة للإمارات والسعودية حالياً ودول أخرى تُضاف تباعاً.'),
+              'driving-license-renewal/index.html': (
+                  'خطوات تجديد رخصة القيادة في كل دولة عالمية من إدارات المرور الرسمية، مع روابط الخدمات الإلكترونية.',
+                  'خطوات تجديد رخصة القيادة من إدارات المرور الرسمية، بتغطية موثقة لدول الخليج حالياً ودول أخرى تُضاف تباعاً، مع روابط الخدمات الإلكترونية.',
+                  'خطوات تجديد رخصة القيادة في كل دولة عالمية من إدارات المرور الرسمية، مع روابط الخدمات الإلكترونية.',
+                  'خطوات تجديد رخصة القيادة من إدارات المرور الرسمية، بتغطية موثقة لدول الخليج حالياً ودول أخرى تُضاف تباعاً، مع روابط الخدمات الإلكترونية.'),
+              'en/fuel-prices/index.html': (
+                  'Officially published fuel prices for each country, with the pricing cycle, official source link and last verification date. More countries are being added.',
+                  'Verified official fuel prices are currently available for a limited number of countries; for other countries we list the pricing mechanism, official source link and last verification date. More countries are being added.', None, None),
+              'en/trademark-registration/index.html': (
+                  'Trademark registration steps and fees from the official intellectual property offices in every Worldwide country.',
+                  'Trademark registration steps and fees from official intellectual property offices, with verified coverage for the UAE and Saudi Arabia and more countries being added.', None, None),
+              'en/driving-license-renewal/index.html': (
+                  'Driving licence renewal steps in every Worldwide country from the official traffic departments, with links to the e-services.',
+                  'Driving licence renewal steps from official traffic departments, with verified coverage for Gulf countries and more countries being added, plus links to the e-services.', None, None),
+              'fr/fuel-prices/index.html': (
+                  'Prix des carburants officiellement publiés pour chaque pays, avec le cycle de tarification, le lien vers la source officielle et la date de dernière vérification. D’autres pays seront ajoutés.',
+                  'Les prix officiels vérifiés des carburants sont disponibles pour un nombre limité de pays ; pour les autres, nous indiquons le mécanisme de tarification, le lien vers la source officielle et la date de dernière vérification. D’autres pays seront ajoutés.',
+                  'Prix des carburants officiellement publiés dans chaque pays, avec les cycles de tarification, les sources officielles et les dates de vérification.',
+                  'Prix des carburants officiels vérifiés pour un nombre limité de pays, avec les mécanismes de tarification, les sources officielles et les dates de vérification.'),
+              'fr/trademark-registration/index.html': (
+                  "Étapes et frais d'enregistrement des marques auprès des offices officiels de propriété intellectuelle de chaque pays du monde.",
+                  "Étapes et frais d'enregistrement des marques auprès des offices officiels de propriété intellectuelle, avec une couverture vérifiée pour les Émirats arabes unis et l'Arabie saoudite, et d'autres pays ajoutés progressivement.", None, None),
+              'fr/driving-license-renewal/index.html': (
+                  'Étapes de renouvellement du permis de conduire dans chaque pays du monde, selon les informations des services officiels de la circulation, avec des liens vers les services en ligne.',
+                  'Étapes de renouvellement du permis de conduire selon les services officiels de la circulation, avec une couverture vérifiée pour les pays du Golfe et d’autres pays ajoutés progressivement, ainsi que des liens vers les services en ligne.', None, None),
+              'ur/fuel-prices/index.html': (
+                  'ہر ملک کی سرکاری طور پر جاری شدہ ایندھن کی قیمتیں، قیمت مقرر کرنے کے چکر، سرکاری ماخذ کے لنک اور آخری تصدیق کی تاریخ کے ساتھ۔ مزید ممالک شامل کیے جا رہے ہیں۔',
+                  'مصدقہ سرکاری ایندھن کی قیمتیں فی الحال چند ممالک کے لیے دستیاب ہیں؛ باقی ممالک کے لیے قیمت مقرر کرنے کا طریقہ کار، سرکاری ماخذ کا لنک اور آخری تصدیق کی تاریخ درج ہے۔ مزید ممالک شامل کیے جا رہے ہیں۔', None, None),
+              'ur/trademark-registration/index.html': (
+                  'ہر عالمی ملک میں سرکاری دانشورانہ ملکیت کے دفاتر سے ٹریڈ مارک کی رجسٹریشن کے مراحل اور فیس۔',
+                  'سرکاری دانشورانہ ملکیت کے دفاتر سے ٹریڈ مارک رجسٹریشن کے مراحل اور فیس، فی الحال متحدہ عرب امارات اور سعودی عرب کی مصدقہ تفصیل کے ساتھ، اور مزید ممالک شامل کیے جا رہے ہیں۔', None, None),
+              'ur/driving-license-renewal/index.html': (
+                  'ہر عالمی ملک میں ڈرائیونگ لائسنس کی تجدید کے مراحل، سرکاری ٹریفک اداروں سے، الیکٹرانک خدمات کے روابط اور تصدیق شدہ فیس کی جدول کے ساتھ۔',
+                  'سرکاری ٹریفک اداروں سے ڈرائیونگ لائسنس کی تجدید کے مراحل، فی الحال خلیجی ممالک کی مصدقہ تفصیل کے ساتھ اور مزید ممالک شامل کیے جا رہے ہیں، الیکٹرانک خدمات کے روابط کے ساتھ۔', None, None),
+              'hi/fuel-prices/index.html': (
+                  'प्रत्येक देश के लिए आधिकारिक रूप से प्रकाशित ईंधन की कीमतें, मूल्य निर्धारण चक्र, आधिकारिक स्रोत लिंक और अंतिम सत्यापन तिथि सहित। और देशों को जोड़ा जा रहा है।',
+                  'सत्यापित आधिकारिक ईंधन कीमतें फिलहाल सीमित देशों के लिए उपलब्ध हैं; अन्य देशों के लिए मूल्य निर्धारण तंत्र, आधिकारिक स्रोत लिंक और अंतिम सत्यापन तिथि दी गई है। और देशों को जोड़ा जा रहा है।', None, None),
+              'hi/trademark-registration/index.html': (
+                  'दुनिया के प्रत्येक देश के आधिकारिक बौद्धिक संपदा कार्यालयों से ट्रेडमार्क पंजीकरण के चरण और शुल्क।',
+                  'आधिकारिक बौद्धिक संपदा कार्यालयों से ट्रेडमार्क पंजीकरण के चरण और शुल्क, फिलहाल UAE और सऊदी अरब के सत्यापित विवरण के साथ, और अधिक देशों को जोड़ा जा रहा है।', None, None),
+              'hi/driving-license-renewal/index.html': (
+                  'दुनिया के प्रत्येक देश में आधिकारिक यातायात विभागों की जानकारी के आधार पर ड्राइविंग लाइसेंस नवीनीकरण के चरण, ई-सेवाओं के लिंक सहित।',
+                  'आधिकारिक यातायात विभागों से ड्राइविंग लाइसेंस नवीनीकरण के चरण, फिलहाल खाड़ी देशों के सत्यापित विवरण के साथ और अधिक देशों को जोड़ा जा रहा है, ई-सेवाओं के लिंक सहित।', None, None),
+              'fil/fuel-prices/index.html': (
+                  'Mga opisyal na inilathalang presyo ng gasolina sa bawat bansa, kasama ang siklo ng pagtatakda ng presyo, link sa opisyal na mapagkukunan at petsa ng huling beripikasyon. Patuloy na nagdaragdag ng mga bansa.',
+                  'Ang mga beripikadong opisyal na presyo ng gasolina ay kasalukuyang available sa ilang bansa; para sa iba pang bansa, nakalista ang mekanismo ng pagtatakda ng presyo, link sa opisyal na mapagkukunan at petsa ng huling beripikasyon. Patuloy na nagdaragdag ng mga bansa.', None, None),
+              'fil/trademark-registration/index.html': (
+                  'Mga hakbang at bayarin sa pagpaparehistro ng trademark mula sa mga opisyal na tanggapan ng intelektuwal na pag-aari sa bawat bansa sa buong mundo.',
+                  'Mga hakbang at bayarin sa pagpaparehistro ng trademark mula sa mga opisyal na tanggapan ng intelektuwal na pag-aari, na may beripikadong saklaw para sa UAE at Saudi Arabia, at patuloy na dinadagdagan ang iba pang bansa.', None, None),
+              'fil/driving-license-renewal/index.html': (
+                  'Mga hakbang sa pag-renew ng lisensya sa pagmamaneho sa bawat bansa sa buong mundo, batay sa impormasyon mula sa mga opisyal na departamento ng trapiko, kasama ang mga link sa mga serbisyong elektroniko.',
+                  'Mga hakbang sa pag-renew ng lisensya sa pagmamaneho mula sa mga opisyal na departamento ng trapiko, na may beripikadong saklaw para sa mga bansa sa Gulf at patuloy na dinadagdagan ang iba pang bansa, kasama ang mga link sa mga e-serbisyo.', None, None),
+              'zh/fuel-prices/index.html': (
+                  '各国官方公布的燃油价格，包括定价周期、官方来源链接和最后核实日期。更多国家正在陆续添加。',
+                  '目前仅提供部分国家的经核实官方燃油价格；其他国家则列出定价机制、官方来源链接和最后核实日期。更多国家正在陆续添加。', None, None),
+              'zh/trademark-registration/index.html': (
+                  '各国官方知识产权机构公布的商标注册步骤和费用。',
+                  '官方知识产权机构的商标注册步骤和费用，目前提供阿联酋和沙特阿拉伯的经核实信息，更多国家正在陆续添加。', None, None),
+              'zh/driving-license-renewal/index.html': (
+                  '根据各国官方交通部门的信息，介绍全球各国驾驶执照续期步骤，并提供电子服务链接。',
+                  '根据官方交通部门的信息介绍驾驶执照续期步骤，目前提供海湾国家的经核实信息，更多国家正在陆续添加，并提供电子服务链接。', None, None),
+          }
+
+          for path, (old, new, old_d, new_d) in SUBS.items():
+              edit(path, old, new, label='sub')
+              if old_d:
+                  edit(path, old_d, new_d, label='meta-desc')
+
+          print('---SUMMARY---')
+          for path, n, label in changes:
+              print(f'{path}: {n} ({label})')
+          PYEOF
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Site fixes: real sitemap link names, gcc stub titles, dedupe fr header, translate apps nav item, honest coverage wording"
+          git pull --rebase
+          git push
