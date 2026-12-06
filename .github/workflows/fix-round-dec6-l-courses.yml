@@ -1,0 +1,67 @@
+name: publish courses (market-digital-products)
+on:
+  push:
+    paths:
+      - .github/workflows/fix-round-dec6-l-courses.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and publish course
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/course.zip 'https://github.com/melsegaey89-web/khaleej-tools/releases/download/course-assets-v1/12-worldly-course-site-acc0d780.zip'
+          python3 - <<'PYEOF'
+          import zipfile, os, shutil, sys
+          os.chdir(os.environ["GITHUB_WORKSPACE"])
+          with zipfile.ZipFile("/tmp/course.zip") as z:
+              z.extractall("/tmp/course-x")
+          src = "/tmp/course-x/course"
+          order = os.path.join(src, "order.html")
+          assert os.path.isfile(order), "order.html missing from zip, aborting"
+          os.remove(order)
+          os.makedirs("courses", exist_ok=True)
+          dst = "courses/market-digital-products"
+          if os.path.exists(dst):
+              shutil.rmtree(dst)
+          shutil.move(src, dst)
+          assert not os.path.exists(os.path.join(dst, "order.html")), "order.html survived"
+          INDEX = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Courses | Worldly</title><meta name="description" content="Free practical courses from Worldly."><style>*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,'Noto Sans',sans-serif;color:#251f21;background:#fff}main{max-width:820px;margin:auto;padding:24px 20px 64px}h1{font-size:2.1rem;line-height:1.2;margin:.4em 0}.fact{color:#585254}.card{display:block;border:1px solid #eae9ea;border-radius:12px;padding:16px 18px;margin:14px 0;text-decoration:none;color:#251f21;background:#f4efec}.card b{font-size:1.15rem}.card p{margin:.3em 0 0}.top a{color:#251f21}</style></head><body><main>
+          <p class="top"><a href="https://itsworldly.com/">&larr; Worldly</a></p>
+          <h1>Courses</h1><p class="fact">Free, practical courses from Worldly.</p>
+          <a class="card" href="/courses/market-digital-products/"><b>Market digital products with AI</b><p>A free, practical course on using AI to market books, journals, templates and other digital products. 8 modules, copy-paste prompts, audio for each module, 30-day plan.</p></a>
+          </main></body></html>
+          """
+          with open("courses/index.html", "w") as f:
+              f.write(INDEX)
+          with open("index.html") as f:
+              home = f.read()
+          assert home.count("</footer>") == 1
+          LINK = ' &middot; <a href="/courses/">Courses</a>'
+          assert "/courses/" not in home, "footer link already present"
+          home = home.replace("</footer>", LINK + "</footer>")
+          with open("index.html", "w") as f:
+              f.write(home)
+          with open("sitemap-2.xml") as f:
+              sm = f.read()
+          URLS = ["https://itsworldly.com/courses/", "https://itsworldly.com/courses/market-digital-products/", "https://itsworldly.com/courses/market-digital-products/certificate.html"]
+          if URLS[0] not in sm:
+              add = "".join("<url>\n<loc>%s</loc>\n</url>\n" % u for u in URLS)
+              sm = sm.replace("</urlset>", add + "</urlset>")
+              with open("sitemap-2.xml", "w") as f:
+                  f.write(sm)
+          for n in range(1, 9):
+              p = os.path.join(dst, "audio", "track%d.mp3" % n)
+              assert os.path.getsize(p) > 300000, p
+          print("course files in place:", sorted(os.listdir(dst)))
+
+          PYEOF
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet && { echo 'no changes'; exit 0; }
+          git commit -m 'Publish courses/market-digital-products, /courses/ index, footer link, sitemap'
+          git push origin main
