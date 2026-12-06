@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="hi" href="https://sigotools.com/hi/fuel-prices/">
 <link rel="alternate" hreflang="fr" href="https://sigotools.com/fr/fuel-prices/">
 <link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
 <meta name="google-adsense-account" content="ca-pub-8085205781930266">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
@@ -36,6 +36,7 @@
 <div class="card">
   <h1>今日全球燃油价格</h1>
   <p class="sub">目前仅提供部分国家的经核实官方燃油价格；其他国家则列出定价机制、官方来源链接和最后核实日期。更多国家正在陆续添加。</p>
+<p class="note">单位：除美国外，所有核实价格均为每升；美国为每美制加仑（1 加仑 = 3.78541 升）。每个核实价格均标注燃油等级（如 95 号汽油或普通汽油），"期间"列标明价格适用期间。</p>
 <table><tr><th>国家</th><th>最新核实价格</th><th>周期</th><th>来源</th></tr>
 <tr><td><a href="/zh/fuel-prices/uae/">阿拉伯联合酋长国</a></td><td>Special 95: 3.16 AED/升</td><td>2026年12月</td><td><a href="https://www.wam.ae/ar/article/c3il911-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AC%D8%A7%D8%B2%D9%88%D9%84%D9%8A%D9%86-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D9%86%D8%B3%D8%A8%D8%A9-%D8%AA%D8%B5%D9%84-%D8%A5%D9%84%D9%89-22" rel="nofollow noopener" target="_blank">Emirates News Agency (WAM)</a></td></tr>
 <tr><td><a href="/zh/fuel-prices/saudi-arabia/">沙特阿拉伯</a></td><td>Gasoline 95: 2.33 SAR/升</td><td>2026年11月</td><td><a href="https://www.aramco.com/en/what-we-do/energy-products/retail-fuels" rel="nofollow noopener" target="_blank">Saudi Aramco，零售燃油页面</a></td></tr>
@@ -153,10 +154,24 @@
 <tr><td><a href="/zh/fuel-prices/laos/">老挝</a></td><td>尚无有记录的价格；定价机制：官方发布</td><td>定期</td><td><a href="https://www.moic.gov.la/" rel="nofollow noopener" target="_blank">老挝工业与贸易部</a></td></tr>
 <tr><td><a href="/zh/fuel-prices/bhutan/">不丹</a></td><td>尚无有记录的价格；定价机制：官方制定的价格</td><td>每次调整时</td><td><a href="https://www.bpc.bt/" rel="nofollow noopener" target="_blank">Bhutan Petroleum Corporation (BPC)</a></td></tr>
 </table>
+<h2>近似标准化比较</h2>
+<p class="note">仅针对有核实价格的国家，按 open.er-api.com 参考汇率（2026年12月6日 (UTC)）折算为每升美元。各国的燃油等级、价格期间和来源不同，因此此比较仅供参考，不构成排名。</p>
+<table><tr><th>国家</th><th>核实价格（按公布）</th><th>≈ 美元/升</th><th>期间</th></tr>
+<tr><td>阿拉伯联合酋长国</td><td>Special 95: 3.16 AED/升</td><td>0.861</td><td>2026年12月</td></tr>
+<tr><td>沙特阿拉伯</td><td>Gasoline 95: 2.33 SAR/升</td><td>0.621</td><td>2026年11月</td></tr>
+<tr><td>卡塔尔</td><td>Super 95: 2.10 QAR/升</td><td>0.577</td><td>2026年11月</td></tr>
+<tr><td>科威特</td><td>Gasoline 95: 110 fils/升</td><td>0.358</td><td>Q4 2026</td></tr>
+<tr><td>巴林</td><td>Mumtaz 95: 0.277 BHD/升</td><td>0.737</td><td>2026年11月</td></tr>
+<tr><td>阿曼</td><td>Mogas 95: 239 baisa/升</td><td>0.622</td><td>2026年11月</td></tr>
+<tr><td>埃及</td><td>Gasoline 92: 22.25 EGP/升</td><td>0.413</td><td>截至2026年12月底</td></tr>
+<tr><td>美国</td><td>普通汽油：3.642 USD/加仑</td><td>0.962</td><td>2026年11月23日所在周</td></tr>
+<tr><td>巴基斯坦</td><td>汽油：314.00 PKR/升</td><td>1.137</td><td>自2026年11月26日起</td></tr>
+</table>
+
 <p class="note">本页面仅供参考，不能替代各国主管官方机构。最后核实日期：2026年11月30日。</p>
 </div>
 <p class="backbottom"><a class="backpill" href="/zh/">← 返回所有工具</a></p>
-<footer class="sitefoot"><div class="footline aipre"></div><div class="ainote" style="font-size:.85em;opacity:.8;margin:.4em 0">本页面由 AI 辅助翻译。请务必以官方来源为准（页面中附有链接）。</div><div class="footline">独立网站，不隶属于任何政府机构。</div><a href="/zh/about/">关于我们</a> · <a href="/contact/">联系我们</a> · <a href="/privacy/">隐私政策</a> · <a href="/disclaimer/">免责声明</a> · <a href="/terms/">使用条款</a> · <a href="/fuel-prices/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/fuel-prices/" hreflang="en" lang="en">English</a> · <a href="/fr/fuel-prices/" hreflang="fr" lang="fr">Français</a> · <a href="mailto:info@itsworldly.com?subject=网站错误报告">报告错误</a></footer>
+<footer class="sitefoot"><div class="footline aipre"></div><div class="ainote" style="font-size:.85em;opacity:.8;margin:.4em 0">本页面由 AI 辅助翻译。请务必以官方来源为准（页面中附有链接）。</div><div class="footline">独立网站，不隶属于任何政府机构。</div><a href="/zh/about/">关于我们</a> · <a href="/contact/">联系我们</a> · <a href="/privacy/">隐私政策</a> · <a href="/disclaimer/">免责声明</a> · <a href="/terms/">使用条款</a> · <a href="/fuel-prices/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/fuel-prices/" hreflang="en" lang="en">English</a> · <a href="/fr/fuel-prices/" hreflang="fr" lang="fr">Français</a> · <a href="mailto:info@sigotools.com?subject=网站错误报告">报告错误</a></footer>
 
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
 <p style="margin:0 0 12px">我们使用 cookie 来改善您的体验并展示广告。您可以接受或拒绝；详见我们的<a href="/privacy/" style="color:#0d7a6f">隐私政策</a>。</p>
@@ -167,6 +182,5 @@
 
 <script src="/assets/picker.js" defer></script>
 <script src="/assets/langmenu.js" defer></script>
-<script src="/assets/design.js" defer></script>
 </body>
 </html>

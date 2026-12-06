@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="hi" href="https://sigotools.com/hi/fuel-prices/">
 <link rel="alternate" hreflang="fr" href="https://sigotools.com/fr/fuel-prices/">
 <link rel="alternate" hreflang="x-default" href="https://sigotools.com/fuel-prices/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
 <meta name="google-adsense-account" content="ca-pub-8085205781930266">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
@@ -36,6 +36,7 @@
 <div class="card">
   <h1>Mga presyo ng gasolina sa buong mundo ngayon</h1>
   <p class="sub">Ang mga beripikadong opisyal na presyo ng gasolina ay kasalukuyang available sa ilang bansa; para sa iba pang bansa, nakalista ang mekanismo ng pagtatakda ng presyo, link sa opisyal na mapagkukunan at petsa ng huling beripikasyon. Patuloy na nagdaragdag ng mga bansa.</p>
+<p class="note">Mga yunit: lahat ng verified na presyo ay kada litro maliban sa Estados Unidos na kada US gallon (1 gallon = 3.78541 litro). Nakasaad ang grade ng fuel sa bawat verified na presyo (hal. 95 petrol o regular), at ipinapakita ng column na "Panahon" kung anong panahon ang saklaw ng presyo.</p>
 <table><tr><th>Bansa</th><th>Pinakabagong napatunayang presyo</th><th>Panahon</th><th>Pinagmulan</th></tr>
 <tr><td><a href="/fil/fuel-prices/uae/">United Arab Emirates</a></td><td>Special 95: 3.16 AED/litre</td><td>Disyembre 2026</td><td><a href="https://www.wam.ae/ar/article/c3il911-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AC%D8%A7%D8%B2%D9%88%D9%84%D9%8A%D9%86-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D9%86%D8%B3%D8%A8%D8%A9-%D8%AA%D8%B5%D9%84-%D8%A5%D9%84%D9%89-22" rel="nofollow noopener" target="_blank">Emirates News Agency (WAM)</a></td></tr>
 <tr><td><a href="/fil/fuel-prices/saudi-arabia/">Saudi Arabia</a></td><td>Gasoline 95: 2.33 SAR/litre</td><td>Nobyembre 2026</td><td><a href="https://www.aramco.com/en/what-we-do/energy-products/retail-fuels" rel="nofollow noopener" target="_blank">Saudi Aramco, pahina ng mga retail na produktong panggatong</a></td></tr>
@@ -153,10 +154,24 @@
 <tr><td><a href="/fil/fuel-prices/laos/">Laos</a></td><td>Wala pang naitalang presyo; mekanismo ng pagtatakda ng presyo: Opisyal na publikasyon</td><td>Pana-panahon</td><td><a href="https://www.moic.gov.la/" rel="nofollow noopener" target="_blank">Ministry of Industry and Commerce, Laos</a></td></tr>
 <tr><td><a href="/fil/fuel-prices/bhutan/">Bhutan</a></td><td>Wala pang naitalang presyo; mekanismo ng pagtatakda ng presyo: Mga presyong opisyal na itinakda</td><td>Sa bawat pagsasaayos</td><td><a href="https://www.bpc.bt/" rel="nofollow noopener" target="_blank">Bhutan Petroleum Corporation (BPC)</a></td></tr>
 </table>
+<h2>Tinatayang normalized na paghahambing</h2>
+<p class="note">Para sa mga bansang may verified na presyo lamang, na-convert sa US dollars kada litro gamit ang reference exchange rates mula open.er-api.com na may petsang Disyembre 6, 2026 (UTC). Magkakaiba ang mga grade, panahon ng presyo at pinagmulan bawat bansa, kaya indikatibo lamang ang paghahambing na ito at hindi isang ranggo.</p>
+<table><tr><th>Bansa</th><th>Verified na presyo (ayon sa pagkalathala)</th><th>≈ USD/litro</th><th>Panahon</th></tr>
+<tr><td>United Arab Emirates</td><td>Special 95: 3.16 AED/litre</td><td>0.861</td><td>Disyembre 2026</td></tr>
+<tr><td>Saudi Arabia</td><td>Gasoline 95: 2.33 SAR/litre</td><td>0.621</td><td>Nobyembre 2026</td></tr>
+<tr><td>Qatar</td><td>Super 95: 2.10 QAR/litre</td><td>0.577</td><td>Nobyembre 2026</td></tr>
+<tr><td>Kuwait</td><td>Gasoline 95: 110 fils/litre</td><td>0.358</td><td>Q4 2026</td></tr>
+<tr><td>Bahrain</td><td>Mumtaz 95: 0.277 BHD/litre</td><td>0.737</td><td>Nobyembre 2026</td></tr>
+<tr><td>Oman</td><td>Mogas 95: 239 baisa/litre</td><td>0.622</td><td>Nobyembre 2026</td></tr>
+<tr><td>Ehipto</td><td>Gasoline 92: 22.25 EGP/litre</td><td>0.413</td><td>Hanggang sa katapusan ng Disyembre 2026</td></tr>
+<tr><td>United States</td><td>Regular: 3.642 USD/gallon</td><td>0.962</td><td>Linggo ng Nobyembre 23, 2026</td></tr>
+<tr><td>Pakistan</td><td>Petrol: 314.00 PKR/litre</td><td>1.137</td><td>Mula Nobyembre 26, 2026</td></tr>
+</table>
+
 <p class="note">Ang pahinang ito ay para lamang sa pagbibigay ng impormasyon at hindi kapalit ng kinauukulang opisyal na awtoridad sa bawat bansa. Huling napatunayan: Nobyembre 30, 2026.</p>
 </div>
 <p class="backbottom"><a class="backpill" href="/fil/">← Bumalik sa lahat ng tool</a></p>
-<footer class="sitefoot"><div class="footline aipre"></div><div class="ainote" style="font-size:.85em;opacity:.8;margin:.4em 0">Isinalin ang pahinang ito sa tulong ng AI. Palaging i-verify ang impormasyon sa opisyal na source (may mga link sa pahina).</div><div class="footline">Independiyenteng site, hindi kaanib ng anumang ahensya ng gobyerno.</div><a href="/fil/about/">Tungkol sa Amin</a> · <a href="/contact/">Makipag-ugnayan</a> · <a href="/privacy/">Patakaran sa Privacy</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/terms/">Mga Tuntunin ng Paggamit</a> · <a href="/fuel-prices/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/fuel-prices/" hreflang="en" lang="en">English</a> · <a href="mailto:info@itsworldly.com?subject=Website%20error%20report">Iulat ang Error</a></footer>
+<footer class="sitefoot"><div class="footline aipre"></div><div class="ainote" style="font-size:.85em;opacity:.8;margin:.4em 0">Isinalin ang pahinang ito sa tulong ng AI. Palaging i-verify ang impormasyon sa opisyal na source (may mga link sa pahina).</div><div class="footline">Independiyenteng site, hindi kaanib ng anumang ahensya ng gobyerno.</div><a href="/fil/about/">Tungkol sa Amin</a> · <a href="/contact/">Makipag-ugnayan</a> · <a href="/privacy/">Patakaran sa Privacy</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/terms/">Mga Tuntunin ng Paggamit</a> · <a href="/fuel-prices/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/fuel-prices/" hreflang="en" lang="en">English</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">Iulat ang Error</a></footer>
 
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
 <p style="margin:0 0 12px">Gumagamit kami ng cookies para mapabuti ang iyong karanasan at magpakita ng ads. Maaari mong tanggapin o tanggihan; detalye sa aming <a href="/privacy/" style="color:#0d7a6f">privacy policy</a>.</p>
@@ -167,6 +182,5 @@
 
 <script src="/assets/picker.js" defer></script>
 <script src="/assets/langmenu.js" defer></script>
-<script src="/assets/design.js" defer></script>
 </body>
 </html>
