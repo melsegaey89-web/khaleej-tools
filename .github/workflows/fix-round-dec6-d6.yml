@@ -1,0 +1,46 @@
+name: fix-round-dec6-d6
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-round-dec6-d6.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fix-round-dec6-d6
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix asset cache-bust links
+        run: |
+          python3 <<'PYEOF'
+          import pathlib, re, os
+          ver = os.environ.get('GITHUB_SHA', '')[:7]
+          assert len(ver) == 7, ver
+          rx = re.compile(r'(/assets/(?:style\.css|picker\.js|langmenu\.js))(\?v=[^"\'\s>]*)?')
+          n = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts:
+                  continue
+              t = p.read_text()
+              t2 = rx.sub(lambda m: m.group(1) + '?v=' + ver, t)
+              if t2 != t:
+                  p.write_text(t2)
+                  n += 1
+          print('versioned files:', n, 'ver:', ver)
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git add -u
+          git diff --cached --quiet && exit 0
+          git commit -m 'Fix asset cache-bust links to real short hash'
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase
+          done
+          exit 1
