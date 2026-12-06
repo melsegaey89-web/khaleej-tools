@@ -1,0 +1,190 @@
+name: fix-round-dec6-e-domain-menu
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-round-dec6-e-domain-menu.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fix-round-dec6-e-domain-menu
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply site fixes
+        run: |
+          python3 <<'PYEOF'
+          import pathlib, re, sys
+
+          root = pathlib.Path('.')
+          report = []
+
+          def html_files():
+              return [p for p in root.rglob('*.html') if '.git' not in p.parts and '.github' not in p.parts]
+
+          # ---- 0. Normalize asset version params (sibling deploy left literal ?v=${GITHUB_SHA:0:7}, stacked up to 5x) ----
+          ver_re = re.compile(r'((?:style\.css|picker\.js|langmenu\.js)(?:\?v=\$\{GITHUB_SHA:0:7\})+)')
+          nver = 0
+          for p in html_files():
+              t = p.read_text(encoding='utf-8')
+              if '${GITHUB_SHA' not in t:
+                  continue
+              t2, n = ver_re.subn(lambda m: m.group(1).split('?')[0] + '?v=20261206', t)
+              if n:
+                  p.write_text(t2, encoding='utf-8')
+                  nver += 1
+          report.append(f'asset version params normalized in {nver} files')
+
+          # version the one relative unversioned stylesheet ref (Arabic homepage)
+          p = root / 'index.html'
+          t = p.read_text(encoding='utf-8')
+          t2 = t.replace('href="assets/style.css"', 'href="assets/style.css?v=20261206"')
+          if t2 != t:
+              p.write_text(t2, encoding='utf-8')
+              report.append('index.html relative style.css versioned')
+
+          # ---- 1. Domain migration: https URLs in html + sitemaps + robots ----
+          nfiles = 0
+          for p in html_files() + sorted(root.glob('sitemap*.xml')):
+              t = p.read_text(encoding='utf-8')
+              if 'https://sigotools.com' in t:
+                  p.write_text(t.replace('https://sigotools.com', 'https://itsworldly.com'), encoding='utf-8')
+                  nfiles += 1
+          report.append(f'domain URLs migrated in {nfiles} files')
+
+          r = root / 'robots.txt'
+          t = r.read_text(encoding='utf-8')
+          t2 = t.replace('https://sigotools.com', 'https://itsworldly.com')
+          if t2 != t:
+              r.write_text(t2, encoding='utf-8')
+              report.append('robots.txt migrated')
+
+          # ---- 2. Broken email display texts (mailto already itsworldly) ----
+          ndisp = 0
+          for p in html_files():
+              t = p.read_text(encoding='utf-8')
+              t2 = t.replace('info@ sigotools.com', 'info@itsworldly.com').replace('ads@ sigotools.com', 'ads@itsworldly.com')
+              if t2 != t:
+                  p.write_text(t2, encoding='utf-8')
+                  ndisp += 1
+          report.append(f'email display texts fixed in {ndisp} files')
+
+          # ---- 3. sigo-studio prose domain link texts ----
+          nprose = 0
+          for p in root.glob('**/sigo-studio/index.html'):
+              if '.git' in p.parts:
+                  continue
+              t = p.read_text(encoding='utf-8')
+              t2 = t.replace('>sigotools.com</a>', '>itsworldly.com</a>')
+              if t2 != t:
+                  p.write_text(t2, encoding='utf-8')
+                  nprose += 1
+          report.append(f'sigo-studio prose updated in {nprose} files')
+
+          # ---- 4. Honest counts from the repo itself ----
+          topics = set()
+          country_pages = 0
+          countries = set()
+          skip = {'assets', 'tests', 'en', 'fr', 'ur', 'fil', 'hi', 'zh'}
+          for d in root.iterdir():
+              if not d.is_dir() or d.name.startswith('.') or d.name in skip:
+                  continue
+              subs = [s for s in d.iterdir() if s.is_dir() and (s / 'index.html').exists()]
+              if subs:
+                  topics.add(d.name)
+                  country_pages += len(subs)
+                  countries.update(s.name for s in subs)
+          NT, NP, NC = len(topics), country_pages, len(countries)
+          report.append(f'counts: {NT} guide topics, {NP} country pages, {NC} countries')
+
+          # ---- 5. Homepage transparency panel (7 languages) ----
+          PANELS = {
+              'index.html': ('أدلة مفصلة بمصادر رسمية', 'صفحة دولة بتاريخ تحقق', 'دولة مغطاة', 'أدوات تعمل عالمياً', 'لغات'),
+              'en/index.html': ('Detailed guides with official sources', 'Country pages with a verification date', 'Countries covered', 'Tools that work worldwide', 'Languages'),
+              'fr/index.html': ('Guides détaillés avec sources officielles', 'Pages pays avec date de vérification', 'Pays couverts', 'Outils utilisables partout', 'Langues'),
+              'ur/index.html': ('سرکاری ذرائع کے ساتھ تفصیلی رہنما', 'تصدیق کی تاریخ کے ساتھ ممالک کے صفحات', 'شامل ممالک', 'دنیا بھر میں کام کرنے والے ٹولز', 'زبانیں'),
+              'fil/index.html': ('Detalyadong mga gabay na may opisyal na pinagmulan', 'Mga pahina ng bansa na may petsa ng beripikasyon', 'Mga bansang saklaw', 'Mga tool na gumagana sa buong mundo', 'Mga wika'),
+              'hi/index.html': ('आधिकारिक स्रोतों वाले विस्तृत गाइड', 'सत्यापन तिथि वाले देश पेज', 'कवर किए गए देश', 'दुनिया भर में काम करने वाले टूल', 'भाषाएँ'),
+              'zh/index.html': ('附官方来源的详细指南', '附核实日期的国家页面', '覆盖国家', '全球可用的工具', '语言'),
+          }
+          stats_re = re.compile(r'<div class="stats">.*?</div></div>', re.S)
+          for path, (l1, l2, l3, l4, l5) in PANELS.items():
+              p = root / path
+              t = p.read_text(encoding='utf-8')
+              panel = (f'<div class="stats"><div class="stat"><b>{NT}</b><span>{l1}</span></div>'
+                       f'<div class="stat"><b>{NP}</b><span>{l2}</span></div>'
+                       f'<div class="stat"><b>{NC}</b><span>{l3}</span></div>'
+                       f'<div class="stat"><b>4</b><span>{l4}</span></div>'
+                       f'<div class="stat"><b>7</b><span>{l5}</span></div></div>')
+              t2, n = stats_re.subn(panel, t, count=1)
+              if n:
+                  p.write_text(t2, encoding='utf-8')
+                  report.append(f'stats panel replaced: {path}')
+              else:
+                  report.append(f'WARNING no stats block found: {path}')
+
+          # ---- 6. Menu regroup on the 7 homepages ----
+          NAV_LABEL = {
+              'index.html': 'مشاريعنا الجانبية',
+              'en/index.html': 'Side projects',
+              'fr/index.html': 'Projets secondaires',
+              'ur/index.html': 'ہمارے دوسرے منصوبے',
+              'fil/index.html': 'Iba pang mga proyekto',
+              'hi/index.html': 'हमारे अन्य प्रोजेक्ट',
+              'zh/index.html': '其他项目',
+          }
+          nav_re = re.compile(r'<a href="([^"]*noon/)">(.*?)</a><a href="([^"]*trademark-services/)">(.*?)</a><a href="/apps/">(.*?)</a>')
+          for path, label in NAV_LABEL.items():
+              p = root / path
+              t = p.read_text(encoding='utf-8')
+              def _sub(m):
+                  return (f'<details class="navmore"><summary>{label}</summary><div class="menu">'
+                          f'<a href="{m.group(1)}">{m.group(2)}</a>'
+                          f'<a href="{m.group(3)}">{m.group(4)}</a>'
+                          f'<a href="/apps/">{m.group(5)}</a></div></details>')
+              t2, n = nav_re.subn(_sub, t, count=1)
+              if n:
+                  p.write_text(t2, encoding='utf-8')
+                  report.append(f'menu regrouped: {path}')
+              else:
+                  report.append(f'WARNING no side-project links found: {path}')
+
+          # ---- 7. Header dedup: remove duplicate English pill on any page ----
+          ndup = 0
+          for p in html_files():
+              t = p.read_text(encoding='utf-8')
+              m = re.search(r'<header class="topbar">.*?</header>', t, re.S)
+              if not m:
+                  continue
+              h = m.group(0)
+              if h.count('>English<') < 2:
+                  continue
+              h2 = re.sub(r'\s*<a class="backpill"[^>]*>English</a>', '', h)
+              if h2.count('>English<') >= 2:
+                  # still duplicated after removing backpill: drop the first topside English pill
+                  h2 = h2.replace('<a class="langpill" href="/en/">English</a>', '', 1)
+              if '>العربية</a>' not in h2 and '<span class="topside">' in h2:
+                  h2 = h2.replace('<span class="topside">', '<span class="topside"><a class="langpill" href="/">العربية</a>', 1)
+              if h2 != h:
+                  t = t.replace(h, h2, 1)
+                  p.write_text(t, encoding='utf-8')
+                  ndup += 1
+          report.append(f'header dedup applied to {ndup} files')
+
+          print('\n'.join(report))
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m 'Domain migration to itsworldly.com (footer/canonical/og/sitemap/robots), honest homepage stats panel, side-projects menu group, asset version fix (7 languages)'
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1
