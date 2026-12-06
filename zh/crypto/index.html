@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="fil" href="https://sigotools.com/fil/crypto/">
 <link rel="alternate" hreflang="fr" href="https://sigotools.com/fr/crypto/">
 <link rel="alternate" hreflang="x-default" href="https://sigotools.com/crypto/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
 <meta name="google-adsense-account" content="ca-pub-8085205781930266">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
@@ -45,6 +45,7 @@
   <noscript><p class="note">此工具需要启用 JavaScript。其规则来自页面上标注的官方来源，并附最后核实日期。</p></noscript>
 <p class="note" id="tNote">来源：CoinGecko API。价格仅供参考，可能与当地平台不同。加密货币交易风险很高，在您所在的国家可能受到监管；本页仅供参考，不提供任何财务建议。来源最后核实日期：2026年11月30日。</p>
 </div>
+<script src="/assets/feed-core.js"></script>
 <script>
 let lang='zh';
 const $=id=>document.getElementById(id);
@@ -53,8 +54,8 @@ CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];o.textCon
 async function load(){const E=$('err');E.style.display='block';E.textContent=lang==='ar'?'جاري تحميل الأسعار…':'Loading prices…';
   const cur=$('currency').value;
   const show=(d,src)=>{let rows='<tr><td>'+(lang==='ar'?'العملة':'币种')+'</td><td>'+(lang==='ar'?'السعر':'价格')+'</td><td>24h</td></tr>';
-    d.forEach(c=>{const ch=c.ch;const cls=ch>=0?'up':'down';
-      rows+='<tr><td>'+c.name+' ('+c.symbol.toUpperCase()+')</td><td>'+c.price.toLocaleString('en',{maximumFractionDigits:2})+'</td><td class="'+cls+'">'+(ch==null?'-':ch.toFixed(2)+'%')+'</td></tr>';});
+    d.forEach(c=>{const ch=(typeof c.ch==='number'&&isFinite(c.ch))?c.ch:null;const cls=ch==null?'':(ch>=0?'up':'down');
+      rows+='<tr><td>'+c.name+' ('+c.symbol.toUpperCase()+')</td><td>'+FeedCore.priceText(c.price)+'</td><td class="'+cls+'">'+(ch==null?'-':ch.toFixed(2)+'%')+'</td></tr>';});
     $('times').innerHTML=rows;E.style.display='none';
     $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'最后更新：')+new Date().toLocaleString('en')+(src==='cp'?(lang==='ar'?' — مصدر بديل: CoinPaprika':' — '+(lang==='ar'?'مصدر بديل':'备用来源')+': CoinPaprika'):'');};
   const fail=()=>{E.innerHTML=(lang==='ar'?'تعذر تحميل الأسعار. ':'无法加载价格。 ')+'<button type="button" onclick="load()" style="margin-inline-start:8px;padding:6px 14px;border:1px solid #c0392b;background:#fff;color:#c0392b;border-radius:10px;cursor:pointer">'+(lang==='ar'?'إعادة المحاولة':'重试')+'</button>';};
@@ -71,7 +72,7 @@ async function load(){const E=$('err');E.style.display='block';E.textContent=lan
       const p=await pr.json();
       if(!Array.isArray(p))throw new Error('cp shape');
       let rate=1;
-      if(cur!=='usd'){const fr=await fetch('https://open.er-api.com/v6/latest/USD');if(!fr.ok)throw new Error('fx '+fr.status);const fx=await fr.json();rate=fx&&fx.rates&&fx.rates[cur.toUpperCase()];if(!rate)throw new Error('fx cur');}
+      if(cur!=='usd'){const fr=await fetch('https://open.er-api.com/v6/latest/USD');if(!fr.ok)throw new Error('fx '+fr.status);const fx=await fr.json();rate=FeedCore.fxRate(fx&&fx.rates,cur.toUpperCase());if(!rate)throw new Error('fx cur');}
       show(p.map(c=>({name:c.name,symbol:c.symbol,price:c.quotes.USD.price*rate,ch:c.quotes.USD.percent_change_24h})),'cp');
     }catch(e2){fail();}
   }
@@ -90,7 +91,7 @@ renderLabels();load();
 </div>
 <p class="backbottom"><a class="backpill" href="/zh/">← 返回全部工具</a></p>
 <div class="wrap"><div class="relcard"><b>相关页面</b><a href="/zh/gold/">今日金价</a></div></div>
-<footer class="sitefoot"><div class="footline">独立网站，不隶属于任何政府机构。</div><a href="/zh/about/">关于我们</a> · <a href="/contact/">联系我们</a> · <a href="/privacy/">隐私政策</a> · <a href="/disclaimer/">免责声明</a> · <a href="/terms/">使用条款</a> · <a href="/crypto/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/crypto/" hreflang="en" lang="en">English</a> · <a href="/fr/about/" hreflang="fr" lang="fr">Français</a> · <a href="mailto:info@itsworldly.com?subject=网站错误报告">报告错误</a></footer>
+<footer class="sitefoot"><div class="footline">独立网站，不隶属于任何政府机构。</div><a href="/zh/about/">关于我们</a> · <a href="/contact/">联系我们</a> · <a href="/privacy/">隐私政策</a> · <a href="/disclaimer/">免责声明</a> · <a href="/terms/">使用条款</a> · <a href="/crypto/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/crypto/" hreflang="en" lang="en">English</a> · <a href="/fr/about/" hreflang="fr" lang="fr">Français</a> · <a href="mailto:info@sigotools.com?subject=网站错误报告">报告错误</a></footer>
 
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
 <p style="margin:0 0 12px">我们使用 cookie 来改善您的体验并展示广告。您可以接受或拒绝；详见我们的<a href="/privacy/" style="color:#0d7a6f">隐私政策</a>。</p>
@@ -101,6 +102,5 @@ renderLabels();load();
 
 <script src="/assets/picker.js" defer></script>
 <script src="/assets/langmenu.js" defer></script>
-<script src="/assets/design.js" defer></script>
 <script src="/assets/autorefresh.js" defer></script></body>
 </html>

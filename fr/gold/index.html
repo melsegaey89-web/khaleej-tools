@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="hi" href="https://sigotools.com/hi/gold/">
 <link rel="alternate" hreflang="fil" href="https://sigotools.com/fil/gold/">
 <link rel="alternate" hreflang="x-default" href="https://sigotools.com/gold/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><style>:root{--accent:var(--gold);--accent-dark:var(--gold-dark)}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><style>:root{--accent:var(--gold);--accent-dark:var(--gold-dark)}</style>
 <meta name="google-adsense-account" content="ca-pub-8085205781930266">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
@@ -43,11 +43,13 @@
   <noscript><p class="note">Cet outil nécessite JavaScript. Ses règles proviennent des sources officielles citées sur la page, avec la date de dernière vérification.</p></noscript>
 <p class="note" id="tNote">Source : gold-api.com (once au comptant) et exchangerate-api.com (taux de change). Prix au gramme calculés (1 once = 31,1035 g). Hors frais de façon et taxes locales, prix indicatifs, pas un conseil d'achat ou de vente. Source vérifiée pour la dernière fois le 30 nov. 2026.</p>
 </div>
+<script src="/assets/feed-core.js"></script>
 <script>
 let lang='fr';
 const $=id=>document.getElementById(id);
 const CURS=[['AED','درهم إماراتي','Dirham des EAU'],['SAR','ريال سعودي','Riyal saoudien'],['QAR','ريال قطري','Riyal qatari'],['KWD','دينار كويتي','Dinar koweïtien'],['BHD','دينار بحريني','Dinar bahreïni'],['OMR','ريال عماني','Rial omanais'],['EGP','جنيه مصري','Livre égyptienne'],['JOD','دينار أردني','Dinar jordanien'],['USD','دولار أمريكي','Dollar américain'],['EUR','يورو','Euro'],['INR','روبية هندية','Roupie indienne'],['PKR','روبية باكستانية','Roupie pakistanaise'],['TRY','ليرة تركية','Livre turque'],['GBP','جنيه إسترليني','Livre sterling']];
 const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
+const STR_UN={'ar':'هذه العملة غير متاحة حالياً من مزود أسعار الصرف. اختر عملة أخرى.','l':"Cette devise n'est pas disponible actuellement auprès du fournisseur de taux de change. Veuillez choisir une autre devise."};
 let DATA={usdPerOz:null,rates:null};
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
@@ -62,7 +64,10 @@ function fmt(n,c){return n.toLocaleString('en',{maximumFractionDigits:2,minimumF
 function render(){
   if(!DATA.usdPerOz||!DATA.rates)return;
   const c=$('currency').value;
-  const g=DATA.usdPerOz/31.1035*(DATA.rates[c]||1);
+  const _rate=FeedCore.fxRate(DATA.rates,c);
+  if(!_rate){$('times').innerHTML='';const _E=$('err');_E.style.display='block';_E.textContent=(lang==='ar'?STR_UN.ar:STR_UN.l);return;}
+  $('err').style.display='none';
+  const g=DATA.usdPerOz/31.1035*_rate;
   let rows='';
   KARATS.forEach(([k,f])=>{rows+='<tr><td>'+(lang==='ar'?'عيار ':'Carat ')+k+'</td><td>'+fmt(g*f,c)+'</td></tr>';});
   $('times').innerHTML=rows;
@@ -73,7 +78,8 @@ async function load(){
     const [g,fx]=await Promise.all([
       fetch('https://api.gold-api.com/price/XAU').then(r=>r.json()),
       fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())]);
-    DATA.usdPerOz=g.price;DATA.rates=fx.rates;render();
+    const _v=FeedCore.goldPayload(g,fx);if(!_v)throw new Error('empty feed');
+    DATA.usdPerOz=_v.price;DATA.rates=_v.rates;render();
   }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'Impossible de charger les prix';}
 }
 $('currency').onchange=render;
@@ -83,7 +89,7 @@ renderLabels();load();
 </div>
 <p class="backbottom"><a class="backpill" href="/fr/">← Retour à tous les outils</a></p>
 <div class="wrap"><div class="relcard"><b>Pages associées</b><a href="/fr/crypto/">Prix des cryptomonnaies</a></div></div>
-<footer class="sitefoot"><div class="footline">Site indépendant, non affilié à aucun organisme gouvernemental.</div><a href="/fr/about/">À propos</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Politique de confidentialité</a> · <a href="/disclaimer/">Avertissement</a> · <a href="/terms/">Conditions d'utilisation</a> · <a href="/gold/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/gold/" hreflang="en" lang="en">English</a> · <a href="/zh/about/" hreflang="zh" lang="zh">中文</a> · <a href="mailto:info@itsworldly.com?subject=Signaler%20une%20erreur%20sur%20le%20site">Signaler une erreur</a></footer>
+<footer class="sitefoot"><div class="footline">Site indépendant, non affilié à aucun organisme gouvernemental.</div><a href="/fr/about/">À propos</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Politique de confidentialité</a> · <a href="/disclaimer/">Avertissement</a> · <a href="/terms/">Conditions d'utilisation</a> · <a href="/gold/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/gold/" hreflang="en" lang="en">English</a> · <a href="/zh/about/" hreflang="zh" lang="zh">中文</a> · <a href="mailto:info@sigotools.com?subject=Signaler%20une%20erreur%20sur%20le%20site">Signaler une erreur</a></footer>
 
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
 <p style="margin:0 0 12px">Nous utilisons des cookies pour améliorer votre expérience et afficher des publicités. Vous pouvez accepter ou refuser ; détails dans notre <a href="/privacy/" style="color:#0d7a6f">politique de confidentialité</a>.</p>
@@ -94,6 +100,5 @@ renderLabels();load();
 
 <script src="/assets/picker.js" defer></script>
 <script src="/assets/langmenu.js" defer></script>
-<script src="/assets/design.js" defer></script>
 <script src="/assets/dubai-gold.js" defer></script><script src="/assets/autorefresh.js" defer></script></body>
 </html>

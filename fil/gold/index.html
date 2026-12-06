@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/gold/">
 <link rel="alternate" hreflang="hi" href="https://sigotools.com/hi/gold/">
 <link rel="alternate" hreflang="x-default" href="https://sigotools.com/gold/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><style>:root{--accent:var(--gold);--accent-dark:var(--gold-dark)}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><style>:root{--accent:var(--gold);--accent-dark:var(--gold-dark)}</style>
 <meta name="google-adsense-account" content="ca-pub-8085205781930266">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
@@ -42,11 +42,13 @@
   <noscript><p class="note">Kailangan ng JavaScript ang tool na ito. Ang mga tuntunin nito ay galing sa mga opisyal na pinagmulang nakasaad sa pahina, kasama ang petsa ng huling pag-verify.</p></noscript>
 <p class="note" id="tNote">Pinagmulan: gold-api.com (spot na onsa) at exchangerate-api.com (palitan ng pera). Kinuwenta ang presyo kada gramo (1 onsa = 31.1035 g). Hindi kasama ang gastos sa paggawa at lokal na buwis, indikatibo lamang, hindi payo sa pagbili o pagbebenta. Huling na-verify ang pinagmulan: Nob 30, 2026.</p>
 </div>
+<script src="/assets/feed-core.js"></script>
 <script>
 let lang='fil';
 const $=id=>document.getElementById(id);
 const CURS=[['AED','درهم إماراتي','UAE Dirham'],['SAR','ريال سعودي','Saudi Riyal'],['QAR','ريال قطري','Qatari Riyal'],['KWD','دينار كويتي','Kuwaiti Dinar'],['BHD','دينار بحريني','Bahraini Dinar'],['OMR','ريال عماني','Omani Rial'],['EGP','جنيه مصري','Egyptian Pound'],['JOD','دينار أردني','Jordanian Dinar'],['USD','دولار أمريكي','US Dollar'],['EUR','يورو','Euro'],['INR','روبية هندية','Indian Rupee'],['PKR','روبية باكستانية','Pakistani Rupee'],['TRY','ليرة تركية','Turkish Lira'],['GBP','جنيه إسترليني','British Pound']];
 const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
+const STR_UN={'ar':'هذه العملة غير متاحة حالياً من مزود أسعار الصرف. اختر عملة أخرى.','l':'Hindi available ang perang ito sa kasalukuyan mula sa provider ng palitan. Pumili ng ibang pera.'};
 let DATA={usdPerOz:null,rates:null};
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
@@ -61,7 +63,10 @@ function fmt(n,c){return n.toLocaleString('en',{maximumFractionDigits:2,minimumF
 function render(){
   if(!DATA.usdPerOz||!DATA.rates)return;
   const c=$('currency').value;
-  const g=DATA.usdPerOz/31.1035*(DATA.rates[c]||1);
+  const _rate=FeedCore.fxRate(DATA.rates,c);
+  if(!_rate){$('times').innerHTML='';const _E=$('err');_E.style.display='block';_E.textContent=(lang==='ar'?STR_UN.ar:STR_UN.l);return;}
+  $('err').style.display='none';
+  const g=DATA.usdPerOz/31.1035*_rate;
   let rows='';
   KARATS.forEach(([k,f])=>{rows+='<tr><td>'+(lang==='ar'?'عيار ':'Karat ')+k+'</td><td>'+fmt(g*f,c)+'</td></tr>';});
   $('times').innerHTML=rows;
@@ -72,7 +77,8 @@ async function load(){
     const [g,fx]=await Promise.all([
       fetch('https://api.gold-api.com/price/XAU').then(r=>r.json()),
       fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())]);
-    DATA.usdPerOz=g.price;DATA.rates=fx.rates;render();
+    const _v=FeedCore.goldPayload(g,fx);if(!_v)throw new Error('empty feed');
+    DATA.usdPerOz=_v.price;DATA.rates=_v.rates;render();
   }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'Hindi ma-load ang mga presyo';}
 }
 $('currency').onchange=render;
@@ -82,7 +88,7 @@ renderLabels();load();
 </div>
 <p class="backbottom"><a class="backpill" href="/fil/">← Bumalik sa lahat ng tools</a></p>
 <div class="wrap"><div class="relcard"><b>Mga kaugnay na pahina</b><a href="/fil/crypto/">Presyo ng Cryptocurrency</a></div></div>
-<footer class="sitefoot"><div class="footline">Independiyenteng site, hindi kaanib ng anumang ahensya ng gobyerno.</div><a href="/fil/about/">Tungkol sa Amin</a> · <a href="/contact/">Makipag-ugnayan</a> · <a href="/privacy/">Patakaran sa Privacy</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/terms/">Mga Tuntunin ng Paggamit</a> · <a href="/gold/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/gold/" hreflang="en" lang="en">English</a> · <a href="mailto:info@itsworldly.com?subject=Website%20error%20report">Iulat ang Error</a></footer>
+<footer class="sitefoot"><div class="footline">Independiyenteng site, hindi kaanib ng anumang ahensya ng gobyerno.</div><a href="/fil/about/">Tungkol sa Amin</a> · <a href="/contact/">Makipag-ugnayan</a> · <a href="/privacy/">Patakaran sa Privacy</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/terms/">Mga Tuntunin ng Paggamit</a> · <a href="/gold/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/gold/" hreflang="en" lang="en">English</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">Iulat ang Error</a></footer>
 
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
 <p style="margin:0 0 12px">Gumagamit kami ng cookies para mapabuti ang iyong karanasan at magpakita ng ads. Maaari mong tanggapin o tanggihan; detalye sa aming <a href="/privacy/" style="color:#0d7a6f">privacy policy</a>.</p>
@@ -93,6 +99,5 @@ renderLabels();load();
 
 <script src="/assets/picker.js" defer></script>
 <script src="/assets/langmenu.js" defer></script>
-<script src="/assets/design.js" defer></script>
 <script src="/assets/dubai-gold.js" defer></script><script src="/assets/autorefresh.js" defer></script></body>
 </html>

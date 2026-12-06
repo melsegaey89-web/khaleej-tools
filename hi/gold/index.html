@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="hi" href="https://sigotools.com/hi/gold/">
 <link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/gold/">
 <link rel="alternate" hreflang="x-default" href="https://sigotools.com/gold/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><style>:root{--accent:var(--gold);--accent-dark:var(--gold-dark)}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css"><style>:root{--accent:var(--gold);--accent-dark:var(--gold-dark)}</style>
 <meta name="google-adsense-account" content="ca-pub-8085205781930266">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
@@ -41,11 +41,13 @@
   <noscript><p class="note">इस टूल के लिए JavaScript आवश्यक है। इसके नियम पृष्ठ पर दिए गए आधिकारिक स्रोतों से लिए गए हैं, अंतिम सत्यापन की तारीख के साथ।</p></noscript>
 <p class="note" id="tNote">स्रोत: gold-api.com (स्पॉट औंस) और exchangerate-api.com (विनिमय दरें)। प्रति ग्राम भाव गणना से निकाला गया है (1 औंस = 31.1035 ग्राम)। इसमें मेकिंग चार्ज और स्थानीय कर शामिल नहीं हैं, भाव केवल संकेतात्मक हैं, खरीद या बिक्री की सलाह नहीं। स्रोत का अंतिम सत्यापन: 30 नवंबर 2026।</p>
 </div>
+<script src="/assets/feed-core.js"></script>
 <script>
 let lang='hi';
 const $=id=>document.getElementById(id);
 const CURS=[['AED','درهم إماراتي','यूएई दिरहम'],['SAR','ريال سعودي','सऊदी रियाल'],['QAR','ريال قطري','क़तरी रियाल'],['KWD','دينار كويتي','कुवैती दीनार'],['BHD','دينار بحريني','बहरीनी दीनार'],['OMR','ريال عماني','ओमानी रियाल'],['EGP','جنيه مصري','मिस्री पाउंड'],['JOD','دينار أردني','जॉर्डनियन दीनार'],['USD','دولار أمريكي','अमेरिकी डॉलर'],['EUR','يورو','यूरो'],['INR','روبية هندية','भारतीय रुपया'],['PKR','روبية باكستانية','पाकिस्तानी रुपया'],['TRY','ليرة تركية','तुर्की लीरा'],['GBP','جنيه إسترليني','ब्रिटिश पाउंड']];
 const KARATS=[[24,1],[22,22/24],[21,21/24],[18,18/24],[14,14/24]];
+const STR_UN={'ar':'هذه العملة غير متاحة حالياً من مزود أسعار الصرف. اختر عملة أخرى.','l':'यह मुद्रा वर्तमान में विनिमय दर प्रदाता से उपलब्ध नहीं है, कृपया कोई अन्य मुद्रा चुनें।'};
 let DATA={usdPerOz:null,rates:null};
 CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];$('currency').appendChild(o);});
 function renderLabels(){const t=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=t?'rtl':'ltr';
@@ -60,7 +62,10 @@ function fmt(n,c){return n.toLocaleString('en',{maximumFractionDigits:2,minimumF
 function render(){
   if(!DATA.usdPerOz||!DATA.rates)return;
   const c=$('currency').value;
-  const g=DATA.usdPerOz/31.1035*(DATA.rates[c]||1);
+  const _rate=FeedCore.fxRate(DATA.rates,c);
+  if(!_rate){$('times').innerHTML='';const _E=$('err');_E.style.display='block';_E.textContent=(lang==='ar'?STR_UN.ar:STR_UN.l);return;}
+  $('err').style.display='none';
+  const g=DATA.usdPerOz/31.1035*_rate;
   let rows='';
   KARATS.forEach(([k,f])=>{rows+='<tr><td>'+(lang==='ar'?'عيار ':'कैरेट ')+k+'</td><td>'+fmt(g*f,c)+'</td></tr>';});
   $('times').innerHTML=rows;
@@ -71,7 +76,8 @@ async function load(){
     const [g,fx]=await Promise.all([
       fetch('https://api.gold-api.com/price/XAU').then(r=>r.json()),
       fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())]);
-    DATA.usdPerOz=g.price;DATA.rates=fx.rates;render();
+    const _v=FeedCore.goldPayload(g,fx);if(!_v)throw new Error('empty feed');
+    DATA.usdPerOz=_v.price;DATA.rates=_v.rates;render();
   }catch(e){$('err').style.display='block';$('err').textContent=lang==='ar'?'تعذر تحميل الأسعار':'भाव लोड नहीं हो सके';}
 }
 $('currency').onchange=render;
@@ -81,7 +87,7 @@ renderLabels();load();
 </div>
 <p class="backbottom"><a class="backpill" href="/hi/">← सभी टूल पर वापस</a></p>
 <div class="wrap"><div class="relcard"><b>संबंधित पृष्ठ</b><a href="/hi/crypto/">क्रिप्टोकरेंसी भाव</a></div></div>
-<footer class="sitefoot"><div class="footline">स्वतंत्र साइट, किसी सरकारी निकाय से संबद्ध नहीं।</div><a href="/hi/about/">हमारे बारे में</a> · <a href="/contact/">संपर्क करें</a> · <a href="/privacy/">गोपनीयता नीति</a> · <a href="/disclaimer/">अस्वीकरण</a> · <a href="/terms/">उपयोग की शर्तें</a> · <a href="/gold/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/gold/" hreflang="en" lang="en">English</a> · <a href="mailto:info@itsworldly.com?subject=Website%20error%20report">त्रुटि की सूचना दें</a></footer>
+<footer class="sitefoot"><div class="footline">स्वतंत्र साइट, किसी सरकारी निकाय से संबद्ध नहीं।</div><a href="/hi/about/">हमारे बारे में</a> · <a href="/contact/">संपर्क करें</a> · <a href="/privacy/">गोपनीयता नीति</a> · <a href="/disclaimer/">अस्वीकरण</a> · <a href="/terms/">उपयोग की शर्तें</a> · <a href="/gold/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/gold/" hreflang="en" lang="en">English</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">त्रुटि की सूचना दें</a></footer>
 
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
 <p style="margin:0 0 12px">हम आपके अनुभव को बेहतर बनाने और विज्ञापन दिखाने के लिए कुकीज़ का उपयोग करते हैं। आप स्वीकार या अस्वीकार कर सकते हैं; विवरण हमारी <a href="/privacy/" style="color:#0d7a6f">गोपनीयता नीति</a> में।</p>
@@ -92,6 +98,5 @@ renderLabels();load();
 
 <script src="/assets/picker.js" defer></script>
 <script src="/assets/langmenu.js" defer></script>
-<script src="/assets/design.js" defer></script>
 <script src="/assets/dubai-gold.js" defer></script><script src="/assets/autorefresh.js" defer></script></body>
 </html>

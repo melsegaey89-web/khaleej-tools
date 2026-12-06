@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://sigotools.com/en/crypto/">
 <link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/crypto/">
 <link rel="alternate" hreflang="x-default" href="https://sigotools.com/crypto/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
 <meta name="google-adsense-account" content="ca-pub-8085205781930266">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
@@ -41,6 +41,7 @@
   <noscript><p class="note">اس ٹول کے لیے جاوا اسکرپٹ درکار ہے۔ اس کے قواعد صفحے پر دیے گئے سرکاری ذرائع سے لیے گئے ہیں، آخری تصدیق کی تاریخ کے ساتھ۔</p></noscript>
 <p class="note" id="tNote">ماخذ: CoinGecko API۔ قیمتیں اشارتی ہیں اور مقامی پلیٹ فارمز سے مختلف ہو سکتی ہیں۔ ڈیجیٹل اثاثوں کی تجارت میں خطرہ زیادہ ہے اور آپ کے ملک میں یہ ضابطوں کے تحت ہو سکتی ہے، یہ صفحہ صرف معلومات کے لیے ہے اور مالی مشورہ نہیں دیتا۔ ماخذ کی آخری تصدیق: 30 نومبر 2026۔</p>
 </div>
+<script src="/assets/feed-core.js"></script>
 <script>
 let lang='ur';
 const $=id=>document.getElementById(id);
@@ -49,8 +50,8 @@ CURS.forEach(c=>{const o=document.createElement('option');o.value=c[0];o.textCon
 async function load(){const E=$('err');E.style.display='block';E.textContent=lang==='ar'?'جاري تحميل الأسعار…':'Loading prices…';
   const cur=$('currency').value;
   const show=(d,src)=>{let rows='<tr><td>'+(lang==='ar'?'العملة':'سکہ')+'</td><td>'+(lang==='ar'?'السعر':'قیمت')+'</td><td>24h</td></tr>';
-    d.forEach(c=>{const ch=c.ch;const cls=ch>=0?'up':'down';
-      rows+='<tr><td>'+c.name+' ('+c.symbol.toUpperCase()+')</td><td>'+c.price.toLocaleString('en',{maximumFractionDigits:2})+'</td><td class="'+cls+'">'+(ch==null?'-':ch.toFixed(2)+'%')+'</td></tr>';});
+    d.forEach(c=>{const ch=(typeof c.ch==='number'&&isFinite(c.ch))?c.ch:null;const cls=ch==null?'':(ch>=0?'up':'down');
+      rows+='<tr><td>'+c.name+' ('+c.symbol.toUpperCase()+')</td><td>'+FeedCore.priceText(c.price)+'</td><td class="'+cls+'">'+(ch==null?'-':ch.toFixed(2)+'%')+'</td></tr>';});
     $('times').innerHTML=rows;E.style.display='none';
     $('updated').textContent=(lang==='ar'?'آخر تحديث: ':'آخری اپ ڈیٹ: ')+new Date().toLocaleString('en')+(src==='cp'?(lang==='ar'?' — مصدر بديل: CoinPaprika':' — '+(lang==='ar'?'مصدر بديل':'متبادل ماخذ')+': CoinPaprika'):'');};
   const fail=()=>{E.innerHTML=(lang==='ar'?'تعذر تحميل الأسعار. ':'قیمتیں لوڈ نہیں ہو سکیں. ')+'<button type="button" onclick="load()" style="margin-inline-start:8px;padding:6px 14px;border:1px solid #c0392b;background:#fff;color:#c0392b;border-radius:10px;cursor:pointer">'+(lang==='ar'?'إعادة المحاولة':'دوبارہ کوشش')+'</button>';};
@@ -67,7 +68,7 @@ async function load(){const E=$('err');E.style.display='block';E.textContent=lan
       const p=await pr.json();
       if(!Array.isArray(p))throw new Error('cp shape');
       let rate=1;
-      if(cur!=='usd'){const fr=await fetch('https://open.er-api.com/v6/latest/USD');if(!fr.ok)throw new Error('fx '+fr.status);const fx=await fr.json();rate=fx&&fx.rates&&fx.rates[cur.toUpperCase()];if(!rate)throw new Error('fx cur');}
+      if(cur!=='usd'){const fr=await fetch('https://open.er-api.com/v6/latest/USD');if(!fr.ok)throw new Error('fx '+fr.status);const fx=await fr.json();rate=FeedCore.fxRate(fx&&fx.rates,cur.toUpperCase());if(!rate)throw new Error('fx cur');}
       show(p.map(c=>({name:c.name,symbol:c.symbol,price:c.quotes.USD.price*rate,ch:c.quotes.USD.percent_change_24h})),'cp');
     }catch(e2){fail();}
   }
@@ -86,7 +87,7 @@ renderLabels();load();
 </div>
 <p class="backbottom"><a class="backpill" href="/ur/">← تمام ٹولز</a></p>
 <div class="wrap"><div class="relcard"><b>متعلقہ صفحات</b><a href="/gratuity/">گریچوٹی کیلکولیٹر</a><a href="/ur/prayer/">اوقاتِ نماز</a><a href="/gold/">آج کا سونا</a></div></div>
-<footer class="sitefoot"><div class="footline">آزاد ویب سائٹ، کسی بھی سرکاری ادارے سے وابستہ نہیں۔</div><a href="/ur/about/">ہمارے بارے میں</a> · <a href="/ur/contact/">رابطہ کریں</a> · <a href="/ur/privacy/">پرائیویسی پالیسی</a> · <a href="/ur/disclaimer/">دستبرداری</a> · <a href="/ur/terms/">استعمال کی شرائط</a> · <a href="/crypto/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/crypto/" hreflang="en" lang="en">English</a> · <a href="mailto:info@itsworldly.com?subject=Website%20error%20report">غلطی کی اطلاع دیں</a></footer>
+<footer class="sitefoot"><div class="footline">آزاد ویب سائٹ، کسی بھی سرکاری ادارے سے وابستہ نہیں۔</div><a href="/ur/about/">ہمارے بارے میں</a> · <a href="/ur/contact/">رابطہ کریں</a> · <a href="/ur/privacy/">پرائیویسی پالیسی</a> · <a href="/ur/disclaimer/">دستبرداری</a> · <a href="/ur/terms/">استعمال کی شرائط</a> · <a href="/crypto/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/crypto/" hreflang="en" lang="en">English</a> · <a href="mailto:info@sigotools.com?subject=Website%20error%20report">غلطی کی اطلاع دیں</a></footer>
 </div>
 
 <div id="cookie-banner" role="dialog" aria-label="موافقة ملفات تعريف الارتباط" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
@@ -98,6 +99,5 @@ renderLabels();load();
 
 <script src="/assets/picker.js" defer></script>
 <script src="/assets/langmenu.js" defer></script>
-<script src="/assets/design.js" defer></script>
 <script src="/assets/autorefresh.js" defer></script></body>
 </html>
