@@ -10,64 +10,201 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-      - name: write data
+      - name: write data and patch script
         run: |
-          cat > /tmp/country_facts.json <<'JSONEOF'
-{"IS": {"cap": "Reykjavik", "cur": "ISK", "tz": "UTC±00"}, "AZ": {"cap": "Baku", "cur": "AZN", "tz": "UTC+04:00"}, "AM": {"cap": "Yerevan", "cur": "AMD", "tz": "UTC+04:00"}, "AU": {"cap": "Canberra", "cur": "AUD", "tz": "UTC+10:00"}, "DE": {"cap": "Berlin", "cur": "EUR", "tz": "UTC+01:00"}, "AO": {"cap": "Luanda", "cur": "AOA", "tz": "UTC+01:00"}, "UY": {"cap": "Montevideo", "cur": "UYU", "tz": "UTC-03:00"}, "UZ": {"cap": "Tashkent", "cur": "UZS", "tz": "UTC+05:00"}, "UG": {"cap": "Kampala", "cur": "UGX", "tz": "UTC+03:00"}, "IE": {"cap": "Dublin", "cur": "EUR", "tz": "UTC±00"}, "ES": {"cap": "Madrid", "cur": "EUR", "tz": "UTC+01:00"}, "EE": {"cap": "Tallinn", "cur": "EUR", "tz": "UTC+02:00"}, "IL": {"cap": "Jerusalem", "cur": "ILS", "tz": "UTC+02:00"}, "ID": {"cap": "Jakarta", "cur": "IDR", "tz": "UTC+07:00"}, "IR": {"cap": "Tehran", "cur": "IRR", "tz": "UTC+03:30"}, "IT": {"cap": "Rome", "cur": "EUR", "tz": "UTC+01:00"}, "AR": {"cap": "Buenos Aires", "cur": "ARS", "tz": "UTC-03:00"}, "JO": {"cap": "Amman", "cur": "JOD", "tz": "UTC+03:00"}, "AE": {"cap": "Abu Dhabi", "cur": "AED", "tz": "UTC+04:00"}, "BH": {"cap": "Manama", "cur": "BHD", "tz": "UTC+03:00"}, "BR": {"cap": "Brasília", "cur": "BRL", "tz": "UTC-03:00"}, "PT": {"cap": "Lisbon", "cur": "EUR", "tz": "UTC-01:00"}, "CZ": {"cap": "Prague", "cur": "CZK", "tz": "UTC+01:00"}, "DZ": {"cap": "Algiers", "cur": "DZD", "tz": "UTC+01:00"}, "DK": {"cap": "Copenhagen", "cur": "DKK", "tz": "UTC+01:00"}, "SV": {"cap": "San Salvador", "cur": "USD", "tz": "UTC-06:00"}, "SN": {"cap": "Dakar", "cur": "XOF", "tz": "UTC±00"}, "SE": {"cap": "Stockholm", "cur": "SEK", "tz": "UTC+01:00"}, "CN": {"cap": "Beijing", "cur": "CNY", "tz": "UTC+08:00"}, "PH": {"cap": "Manila", "cur": "PHP", "tz": "UTC+08:00"}, "CM": {"cap": "Yaoundé", "cur": "XAF", "tz": "UTC+01:00"}, "KW": {"cap": "Kuwait City", "cur": "KWD", "tz": "UTC+03:00"}, "MV": {"cap": "Malé", "cur": "MVR", "tz": "UTC+05:00"}, "HU": {"cap": "Budapest", "cur": "HUF", "tz": "UTC+01:00"}, "MA": {"cap": "Rabat", "cur": "MAD", "tz": "UTC±00"}, "MX": {"cap": "Mexico City", "cur": "MXN", "tz": "UTC-06:00"}, "SA": {"cap": "Riyadh", "cur": "SAR", "tz": "UTC+03:00"}, "GB": {"cap": "London", "cur": "GBP", "tz": "UTC±00"}, "NO": {"cap": "Oslo", "cur": "NOK", "tz": "UTC+01:00"}, "AT": {"cap": "Vienna", "cur": "EUR", "tz": "UTC+01:00"}, "IN": {"cap": "New Delhi", "cur": "INR", "tz": "UTC+05:30"}, "US": {"cap": "Washington D.C.", "cur": "USD", "tz": "UTC-10:00"}, "JP": {"cap": "Tokyo", "cur": "JPY", "tz": "UTC+09:00"}, "GR": {"cap": "Athens", "cur": "EUR", "tz": "UTC+02:00"}, "PG": {"cap": "Port Moresby", "cur": "PGK", "tz": "UTC+11:00"}, "PY": {"cap": "Asunción", "cur": "PYG", "tz": "UTC-03:00"}, "PK": {"cap": "Islamabad", "cur": "PKR", "tz": "UTC+05:00"}, "BB": {"cap": "Bridgetown", "cur": "BBD", "tz": "UTC-04:00"}, "BN": {"cap": "Bandar Seri Begawan", "cur": "BND, SGD", "tz": "UTC+08:00"}, "BE": {"cap": "Brussels", "cur": "EUR", "tz": "UTC+01:00"}, "BG": {"cap": "Sofia", "cur": "EUR", "tz": "UTC+02:00"}, "BZ": {"cap": "Belmopan", "cur": "BZD", "tz": "UTC-06:00"}, "BD": {"cap": "Dhaka", "cur": "BDT", "tz": "UTC+06:00"}, "PA": {"cap": "Panama City", "cur": "PAB, USD", "tz": "UTC-05:00"}, "BT": {"cap": "Thimphu", "cur": "BTN, INR", "tz": "UTC+06:00"}, "BW": {"cap": "Gaborone", "cur": "BWP", "tz": "UTC+02:00"}, "PL": {"cap": "Warsaw", "cur": "PLN", "tz": "UTC+01:00"}, "BO": {"cap": "Sucre", "cur": "BOB", "tz": "UTC-04:00"}, "PE": {"cap": "Lima", "cur": "PEN", "tz": "UTC-05:00"}, "BY": {"cap": "Minsk", "cur": "BYN", "tz": "UTC+03:00"}, "TH": {"cap": "Bangkok", "cur": "THB", "tz": "UTC+07:00"}, "TW": {"cap": "Taipei", "cur": "TWD", "tz": "UTC+08:00"}, "TR": {"cap": "Ankara", "cur": "TRY", "tz": "UTC+03:00"}, "CL": {"cap": "Santiago", "cur": "CLP", "tz": "UTC-03:00"}, "TZ": {"cap": "Dodoma", "cur": "TZS", "tz": "UTC+03:00"}, "JM": {"cap": "Kingston", "cur": "JMD", "tz": "UTC-05:00"}, "BS": {"cap": "Nassau", "cur": "BSD, USD", "tz": "UTC-05:00"}, "CD": {"cap": "Kinshasa", "cur": "CDF", "tz": "UTC+01:00"}, "ZA": {"cap": "Pretoria, Bloemfontein, Cape Town", "cur": "ZAR", "tz": "UTC+02:00"}, "RW": {"cap": "Kigali", "cur": "RWF", "tz": "UTC+02:00"}, "RU": {"cap": "Moscow", "cur": "RUB", "tz": "UTC+12:00"}, "RO": {"cap": "Bucharest", "cur": "RON", "tz": "UTC+02:00"}, "ZW": {"cap": "Harare", "cur": "BWP, CNY, EUR, GBP, INR, JPY, USD, ZAR, ZWG", "tz": "UTC+02:00"}, "CI": {"cap": "Yamoussoukro", "cur": "XOF", "tz": "UTC±00"}, "LK": {"cap": "Colombo", "cur": "LKR", "tz": "UTC+05:30"}, "SK": {"cap": "Bratislava", "cur": "EUR", "tz": "UTC+01:00"}, "SI": {"cap": "Ljubljana", "cur": "EUR", "tz": "UTC+01:00"}, "SR": {"cap": "Paramaribo", "cur": "SRD", "tz": "UTC-03:00"}, "CH": {"cap": "Bern", "cur": "CHF", "tz": "UTC+01:00"}, "SC": {"cap": "Victoria", "cur": "SCR", "tz": "UTC+04:00"}, "OM": {"cap": "Muscat", "cur": "OMR", "tz": "UTC+04:00"}, "GT": {"cap": "Guatemala City", "cur": "GTQ", "tz": "UTC-06:00"}, "FR": {"cap": "Paris", "cur": "EUR", "tz": "UTC+01:00"}, "FI": {"cap": "Helsinki", "cur": "EUR", "tz": "UTC+02:00"}, "VN": {"cap": "Hanoi", "cur": "VND", "tz": "UTC+07:00"}, "FJ": {"cap": "Suva", "cur": "FJD", "tz": "UTC+12:00"}, "CY": {"cap": "Nicosia", "cur": "EUR", "tz": "UTC+02:00"}, "QA": {"cap": "Doha", "cur": "QAR", "tz": "UTC+03:00"}, "KZ": {"cap": "Astana", "cur": "KZT", "tz": "UTC+05:00"}, "HR": {"cap": "Zagreb", "cur": "EUR", "tz": "UTC+01:00"}, "CA": {"cap": "Ottawa", "cur": "CAD", "tz": "UTC-05:00"}, "KR": {"cap": "Seoul", "cur": "KRW", "tz": "UTC+09:00"}, "CR": {"cap": "San José", "cur": "CRC", "tz": "UTC-06:00"}, "KE": {"cap": "Nairobi", "cur": "KES", "tz": "UTC+03:00"}, "LV": {"cap": "Riga", "cur": "EUR", "tz": "UTC+02:00"}, "LA": {"cap": "Vientiane", "cur": "LAK", "tz": "UTC+07:00"}, "LB": {"cap": "Beirut", "cur": "LBP", "tz": "UTC+02:00"}, "LU": {"cap": "Luxembourg", "cur": "EUR", "tz": "UTC+01:00"}, "LT": {"cap": "Vilnius", "cur": "EUR", "tz": "UTC+02:00"}, "MW": {"cap": "Lilongwe", "cur": "MWK", "tz": "UTC+02:00"}, "MT": {"cap": "Valletta", "cur": "EUR", "tz": "UTC+01:00"}, "MY": {"cap": "Kuala Lumpur", "cur": "MYR", "tz": "UTC+08:00"}, "MG": {"cap": "Antananarivo", "cur": "MGA", "tz": "UTC+03:00"}, "EG": {"cap": "Cairo", "cur": "EGP", "tz": "UTC+02:00"}, "MN": {"cap": "Ulan Bator", "cur": "MNT", "tz": "UTC+08:00"}, "MU": {"cap": "Port Louis", "cur": "MUR", "tz": "UTC+04:00"}, "MZ": {"cap": "Maputo", "cur": "MZN", "tz": "UTC+02:00"}, "MD": {"cap": "Chișinău", "cur": "MDL", "tz": "UTC+02:00"}, "MM": {"cap": "Naypyidaw", "cur": "MMK", "tz": "UTC+06:30"}, "NA": {"cap": "Windhoek", "cur": "NAD, ZAR", "tz": "UTC+02:00"}, "NP": {"cap": "Kathmandu", "cur": "NPR", "tz": "UTC+05:45"}, "NG": {"cap": "Abuja", "cur": "NGN", "tz": "UTC+01:00"}, "NI": {"cap": "Managua", "cur": "NIO", "tz": "UTC-06:00"}, "NZ": {"cap": "Wellington", "cur": "NZD", "tz": "UTC+12:00"}, "NL": {"cap": "Amsterdam", "cur": "EUR", "tz": "UTC+01:00"}}
-JSONEOF
-          cat > /tmp/slug_iso2.json <<'JSONEOF'
-{"iceland": "IS", "azerbaijan": "AZ", "armenia": "AM", "australia": "AU", "germany": "DE", "angola": "AO", "uruguay": "UY", "uzbekistan": "UZ", "uganda": "UG", "ireland": "IE", "spain": "ES", "estonia": "EE", "israel": "IL", "indonesia": "ID", "iran": "IR", "italy": "IT", "argentina": "AR", "jordan": "JO", "uae": "AE", "bahrain": "BH", "brazil": "BR", "portugal": "PT", "czechia": "CZ", "algeria": "DZ", "denmark": "DK", "el-salvador": "SV", "senegal": "SN", "sweden": "SE", "china": "CN", "philippines": "PH", "cameroon": "CM", "kuwait": "KW", "maldives": "MV", "hungary": "HU", "morocco": "MA", "mexico": "MX", "saudi-arabia": "SA", "united-kingdom": "GB", "norway": "NO", "austria": "AT", "india": "IN", "united-states": "US", "japan": "JP", "greece": "GR", "papua-new-guinea": "PG", "paraguay": "PY", "pakistan": "PK", "barbados": "BB", "brunei": "BN", "belgium": "BE", "bulgaria": "BG", "belize": "BZ", "bangladesh": "BD", "panama": "PA", "bhutan": "BT", "botswana": "BW", "poland": "PL", "bolivia": "BO", "peru": "PE", "belarus": "BY", "thailand": "TH", "taiwan": "TW", "turkey": "TR", "chile": "CL", "tanzania": "TZ", "jamaica": "JM", "bahamas": "BS", "dr-congo": "CD", "south-africa": "ZA", "rwanda": "RW", "russia": "RU", "romania": "RO", "zimbabwe": "ZW", "ivory-coast": "CI", "sri-lanka": "LK", "slovakia": "SK", "slovenia": "SI", "suriname": "SR", "switzerland": "CH", "seychelles": "SC", "oman": "OM", "guatemala": "GT", "france": "FR", "finland": "FI", "vietnam": "VN", "fiji": "FJ", "cyprus": "CY", "qatar": "QA", "kazakhstan": "KZ", "croatia": "HR", "canada": "CA", "south-korea": "KR", "costa-rica": "CR", "kenya": "KE", "latvia": "LV", "laos": "LA", "lebanon": "LB", "luxembourg": "LU", "lithuania": "LT", "malawi": "MW", "malta": "MT", "malaysia": "MY", "madagascar": "MG", "egypt": "EG", "mongolia": "MN", "mauritius": "MU", "mozambique": "MZ", "moldova": "MD", "myanmar": "MM", "namibia": "NA", "nepal": "NP", "nigeria": "NG", "nicaragua": "NI", "new-zealand": "NZ", "netherlands": "NL"}
-JSONEOF
-          cat > /tmp/patch_round2.py <<'PYEOF2'
-
-import json,re,os,sys
-FACTS=json.loads(open('/tmp/country_facts.json').read())
-ISO=json.loads(open('/tmp/slug_iso2.json').read())
-LANGS={'':'ar','en':'en','ur':'ur','fil':'fil','hi':'hi','fr':'fr','zh':'zh'}
-LBL={'ar':('العاصمة','العملة','المنطقة الزمنية'),'en':('Capital','Currency','Time zone'),'fr':('Capitale','Devise','Fuseau horaire'),'zh':('首都','货币','时区'),'hi':('राजधानी','मुद्रा','समय क्षेत्र'),'ur':('دارالحکومت','کرنسی','ٹائم زون'),'fil':('Kabisera','Pera','Time zone')}
-ALLC={'ar':'كل الدول','en':'All countries','fr':'Tous les pays','zh':'所有国家','hi':'सभी देश','ur':'تمام ممالک','fil':'Lahat ng mga bansa'}
-TOOLS={'ar':'أدوات متاحة عالميًا','en':'Tools available worldwide','fr':'Outils disponibles mondialement','zh':'全球可用的工具','hi':'विश्वभर में उपलब्ध टूल','ur':'عالمی سطح پر دستیاب ٹولز','fil':'Mga tool na available sa buong mundo'}
-changed={'profiles':0,'home':0,'clist':0}
-for pre,lang in LANGS.items():
-    base=(pre+'/' if pre else '')+'countries'
-    # 1. profiles
-    for slug,code in ISO.items():
-        p=f'{base}/{slug}/index.html'
-        if not os.path.exists(p): continue
-        f=FACTS[code]; lc,lu,lt=LBL[lang]
-        h=open(p).read()
-        if 'data-facts="1"' in h: continue
-        block=f'<div class="stat" data-facts="1"><b>{f["cap"]}</b><span>{lc}</span></div><div class="stat"><b>{f["cur"]}</b><span>{lu}</span></div><div class="stat"><b>{f["tz"]}</b><span>{lt}</span></div>'
-        anchor='</div></div>\n<div class="btnrow">'
-        if anchor in h:
-            h=h.replace(anchor, block+anchor, 1)
-            open(p,'w').write(h); changed['profiles']+=1
-    # 2. countries index: year + heading
-    ci=f'{base}/index.html'
-    h=open(ci).read()
-    orig=h
-    h=re.sub(r'(</b><span>[\d,]+)(</span></a>)', r'\1 · 2024\2', h)
-    if 'id="cgrid"' in h and ALLC[lang] not in h:
-        h=h.replace('<div class="cgrid" id="cgrid">', f'<h2 style="margin:1.2rem 0 .4rem">🌍 {ALLC[lang]} (115)</h2><div class="cgrid" id="cgrid">',1)
-    if h!=orig:
-        open(ci,'w').write(h); changed['clist']+=1
-    # 3. homepage tools stat
-    hp=(pre+'/' if pre else '')+'index.html'
-    h=open(hp).read(); orig=h
-    h=re.sub(r'(<b>4</b><span>)[^<]*(</span>)', lambda m: m.group(1)+TOOLS[lang]+m.group(2), h, count=1)
-    if h!=orig:
-        open(hp,'w').write(h); changed['home']+=1
-print(changed)
-
-PYEOF2
-      - name: run patch
-        run: python3 /tmp/patch_round2.py
+          : > /tmp/facts.b64
+          echo 'eyJJUyI6IHsiY2FwIjogIlJleWtqYXZpayIsICJjdXIiOiAiSVNLIiwgInR6IjogIlVUQ8KxMDAifSwgIkFaIjogeyJjYXAiOiAi' >> /tmp/facts.b64
+          echo 'QmFrdSIsICJjdXIiOiAiQVpOIiwgInR6IjogIlVUQyswNDowMCJ9LCAiQU0iOiB7ImNhcCI6ICJZZXJldmFuIiwgImN1ciI6ICJB' >> /tmp/facts.b64
+          echo 'TUQiLCAidHoiOiAiVVRDKzA0OjAwIn0sICJBVSI6IHsiY2FwIjogIkNhbmJlcnJhIiwgImN1ciI6ICJBVUQiLCAidHoiOiAiVVRD' >> /tmp/facts.b64
+          echo 'KzEwOjAwIn0sICJERSI6IHsiY2FwIjogIkJlcmxpbiIsICJjdXIiOiAiRVVSIiwgInR6IjogIlVUQyswMTowMCJ9LCAiQU8iOiB7' >> /tmp/facts.b64
+          echo 'ImNhcCI6ICJMdWFuZGEiLCAiY3VyIjogIkFPQSIsICJ0eiI6ICJVVEMrMDE6MDAifSwgIlVZIjogeyJjYXAiOiAiTW9udGV2aWRl' >> /tmp/facts.b64
+          echo 'byIsICJjdXIiOiAiVVlVIiwgInR6IjogIlVUQy0wMzowMCJ9LCAiVVoiOiB7ImNhcCI6ICJUYXNoa2VudCIsICJjdXIiOiAiVVpT' >> /tmp/facts.b64
+          echo 'IiwgInR6IjogIlVUQyswNTowMCJ9LCAiVUciOiB7ImNhcCI6ICJLYW1wYWxhIiwgImN1ciI6ICJVR1giLCAidHoiOiAiVVRDKzAz' >> /tmp/facts.b64
+          echo 'OjAwIn0sICJJRSI6IHsiY2FwIjogIkR1YmxpbiIsICJjdXIiOiAiRVVSIiwgInR6IjogIlVUQ8KxMDAifSwgIkVTIjogeyJjYXAi' >> /tmp/facts.b64
+          echo 'OiAiTWFkcmlkIiwgImN1ciI6ICJFVVIiLCAidHoiOiAiVVRDKzAxOjAwIn0sICJFRSI6IHsiY2FwIjogIlRhbGxpbm4iLCAiY3Vy' >> /tmp/facts.b64
+          echo 'IjogIkVVUiIsICJ0eiI6ICJVVEMrMDI6MDAifSwgIklMIjogeyJjYXAiOiAiSmVydXNhbGVtIiwgImN1ciI6ICJJTFMiLCAidHoi' >> /tmp/facts.b64
+          echo 'OiAiVVRDKzAyOjAwIn0sICJJRCI6IHsiY2FwIjogIkpha2FydGEiLCAiY3VyIjogIklEUiIsICJ0eiI6ICJVVEMrMDc6MDAifSwg' >> /tmp/facts.b64
+          echo 'IklSIjogeyJjYXAiOiAiVGVocmFuIiwgImN1ciI6ICJJUlIiLCAidHoiOiAiVVRDKzAzOjMwIn0sICJJVCI6IHsiY2FwIjogIlJv' >> /tmp/facts.b64
+          echo 'bWUiLCAiY3VyIjogIkVVUiIsICJ0eiI6ICJVVEMrMDE6MDAifSwgIkFSIjogeyJjYXAiOiAiQnVlbm9zIEFpcmVzIiwgImN1ciI6' >> /tmp/facts.b64
+          echo 'ICJBUlMiLCAidHoiOiAiVVRDLTAzOjAwIn0sICJKTyI6IHsiY2FwIjogIkFtbWFuIiwgImN1ciI6ICJKT0QiLCAidHoiOiAiVVRD' >> /tmp/facts.b64
+          echo 'KzAzOjAwIn0sICJBRSI6IHsiY2FwIjogIkFidSBEaGFiaSIsICJjdXIiOiAiQUVEIiwgInR6IjogIlVUQyswNDowMCJ9LCAiQkgi' >> /tmp/facts.b64
+          echo 'OiB7ImNhcCI6ICJNYW5hbWEiLCAiY3VyIjogIkJIRCIsICJ0eiI6ICJVVEMrMDM6MDAifSwgIkJSIjogeyJjYXAiOiAiQnJhc8Ot' >> /tmp/facts.b64
+          echo 'bGlhIiwgImN1ciI6ICJCUkwiLCAidHoiOiAiVVRDLTAzOjAwIn0sICJQVCI6IHsiY2FwIjogIkxpc2JvbiIsICJjdXIiOiAiRVVS' >> /tmp/facts.b64
+          echo 'IiwgInR6IjogIlVUQy0wMTowMCJ9LCAiQ1oiOiB7ImNhcCI6ICJQcmFndWUiLCAiY3VyIjogIkNaSyIsICJ0eiI6ICJVVEMrMDE6' >> /tmp/facts.b64
+          echo 'MDAifSwgIkRaIjogeyJjYXAiOiAiQWxnaWVycyIsICJjdXIiOiAiRFpEIiwgInR6IjogIlVUQyswMTowMCJ9LCAiREsiOiB7ImNh' >> /tmp/facts.b64
+          echo 'cCI6ICJDb3BlbmhhZ2VuIiwgImN1ciI6ICJES0siLCAidHoiOiAiVVRDKzAxOjAwIn0sICJTViI6IHsiY2FwIjogIlNhbiBTYWx2' >> /tmp/facts.b64
+          echo 'YWRvciIsICJjdXIiOiAiVVNEIiwgInR6IjogIlVUQy0wNjowMCJ9LCAiU04iOiB7ImNhcCI6ICJEYWthciIsICJjdXIiOiAiWE9G' >> /tmp/facts.b64
+          echo 'IiwgInR6IjogIlVUQ8KxMDAifSwgIlNFIjogeyJjYXAiOiAiU3RvY2tob2xtIiwgImN1ciI6ICJTRUsiLCAidHoiOiAiVVRDKzAx' >> /tmp/facts.b64
+          echo 'OjAwIn0sICJDTiI6IHsiY2FwIjogIkJlaWppbmciLCAiY3VyIjogIkNOWSIsICJ0eiI6ICJVVEMrMDg6MDAifSwgIlBIIjogeyJj' >> /tmp/facts.b64
+          echo 'YXAiOiAiTWFuaWxhIiwgImN1ciI6ICJQSFAiLCAidHoiOiAiVVRDKzA4OjAwIn0sICJDTSI6IHsiY2FwIjogIllhb3VuZMOpIiwg' >> /tmp/facts.b64
+          echo 'ImN1ciI6ICJYQUYiLCAidHoiOiAiVVRDKzAxOjAwIn0sICJLVyI6IHsiY2FwIjogIkt1d2FpdCBDaXR5IiwgImN1ciI6ICJLV0Qi' >> /tmp/facts.b64
+          echo 'LCAidHoiOiAiVVRDKzAzOjAwIn0sICJNViI6IHsiY2FwIjogIk1hbMOpIiwgImN1ciI6ICJNVlIiLCAidHoiOiAiVVRDKzA1OjAw' >> /tmp/facts.b64
+          echo 'In0sICJIVSI6IHsiY2FwIjogIkJ1ZGFwZXN0IiwgImN1ciI6ICJIVUYiLCAidHoiOiAiVVRDKzAxOjAwIn0sICJNQSI6IHsiY2Fw' >> /tmp/facts.b64
+          echo 'IjogIlJhYmF0IiwgImN1ciI6ICJNQUQiLCAidHoiOiAiVVRDwrEwMCJ9LCAiTVgiOiB7ImNhcCI6ICJNZXhpY28gQ2l0eSIsICJj' >> /tmp/facts.b64
+          echo 'dXIiOiAiTVhOIiwgInR6IjogIlVUQy0wNjowMCJ9LCAiU0EiOiB7ImNhcCI6ICJSaXlhZGgiLCAiY3VyIjogIlNBUiIsICJ0eiI6' >> /tmp/facts.b64
+          echo 'ICJVVEMrMDM6MDAifSwgIkdCIjogeyJjYXAiOiAiTG9uZG9uIiwgImN1ciI6ICJHQlAiLCAidHoiOiAiVVRDwrEwMCJ9LCAiTk8i' >> /tmp/facts.b64
+          echo 'OiB7ImNhcCI6ICJPc2xvIiwgImN1ciI6ICJOT0siLCAidHoiOiAiVVRDKzAxOjAwIn0sICJBVCI6IHsiY2FwIjogIlZpZW5uYSIs' >> /tmp/facts.b64
+          echo 'ICJjdXIiOiAiRVVSIiwgInR6IjogIlVUQyswMTowMCJ9LCAiSU4iOiB7ImNhcCI6ICJOZXcgRGVsaGkiLCAiY3VyIjogIklOUiIs' >> /tmp/facts.b64
+          echo 'ICJ0eiI6ICJVVEMrMDU6MzAifSwgIlVTIjogeyJjYXAiOiAiV2FzaGluZ3RvbiBELkMuIiwgImN1ciI6ICJVU0QiLCAidHoiOiAi' >> /tmp/facts.b64
+          echo 'VVRDLTEwOjAwIn0sICJKUCI6IHsiY2FwIjogIlRva3lvIiwgImN1ciI6ICJKUFkiLCAidHoiOiAiVVRDKzA5OjAwIn0sICJHUiI6' >> /tmp/facts.b64
+          echo 'IHsiY2FwIjogIkF0aGVucyIsICJjdXIiOiAiRVVSIiwgInR6IjogIlVUQyswMjowMCJ9LCAiUEciOiB7ImNhcCI6ICJQb3J0IE1v' >> /tmp/facts.b64
+          echo 'cmVzYnkiLCAiY3VyIjogIlBHSyIsICJ0eiI6ICJVVEMrMTE6MDAifSwgIlBZIjogeyJjYXAiOiAiQXN1bmNpw7NuIiwgImN1ciI6' >> /tmp/facts.b64
+          echo 'ICJQWUciLCAidHoiOiAiVVRDLTAzOjAwIn0sICJQSyI6IHsiY2FwIjogIklzbGFtYWJhZCIsICJjdXIiOiAiUEtSIiwgInR6Ijog' >> /tmp/facts.b64
+          echo 'IlVUQyswNTowMCJ9LCAiQkIiOiB7ImNhcCI6ICJCcmlkZ2V0b3duIiwgImN1ciI6ICJCQkQiLCAidHoiOiAiVVRDLTA0OjAwIn0s' >> /tmp/facts.b64
+          echo 'ICJCTiI6IHsiY2FwIjogIkJhbmRhciBTZXJpIEJlZ2F3YW4iLCAiY3VyIjogIkJORCwgU0dEIiwgInR6IjogIlVUQyswODowMCJ9' >> /tmp/facts.b64
+          echo 'LCAiQkUiOiB7ImNhcCI6ICJCcnVzc2VscyIsICJjdXIiOiAiRVVSIiwgInR6IjogIlVUQyswMTowMCJ9LCAiQkciOiB7ImNhcCI6' >> /tmp/facts.b64
+          echo 'ICJTb2ZpYSIsICJjdXIiOiAiRVVSIiwgInR6IjogIlVUQyswMjowMCJ9LCAiQloiOiB7ImNhcCI6ICJCZWxtb3BhbiIsICJjdXIi' >> /tmp/facts.b64
+          echo 'OiAiQlpEIiwgInR6IjogIlVUQy0wNjowMCJ9LCAiQkQiOiB7ImNhcCI6ICJEaGFrYSIsICJjdXIiOiAiQkRUIiwgInR6IjogIlVU' >> /tmp/facts.b64
+          echo 'QyswNjowMCJ9LCAiUEEiOiB7ImNhcCI6ICJQYW5hbWEgQ2l0eSIsICJjdXIiOiAiUEFCLCBVU0QiLCAidHoiOiAiVVRDLTA1OjAw' >> /tmp/facts.b64
+          echo 'In0sICJCVCI6IHsiY2FwIjogIlRoaW1waHUiLCAiY3VyIjogIkJUTiwgSU5SIiwgInR6IjogIlVUQyswNjowMCJ9LCAiQlciOiB7' >> /tmp/facts.b64
+          echo 'ImNhcCI6ICJHYWJvcm9uZSIsICJjdXIiOiAiQldQIiwgInR6IjogIlVUQyswMjowMCJ9LCAiUEwiOiB7ImNhcCI6ICJXYXJzYXci' >> /tmp/facts.b64
+          echo 'LCAiY3VyIjogIlBMTiIsICJ0eiI6ICJVVEMrMDE6MDAifSwgIkJPIjogeyJjYXAiOiAiU3VjcmUiLCAiY3VyIjogIkJPQiIsICJ0' >> /tmp/facts.b64
+          echo 'eiI6ICJVVEMtMDQ6MDAifSwgIlBFIjogeyJjYXAiOiAiTGltYSIsICJjdXIiOiAiUEVOIiwgInR6IjogIlVUQy0wNTowMCJ9LCAi' >> /tmp/facts.b64
+          echo 'QlkiOiB7ImNhcCI6ICJNaW5zayIsICJjdXIiOiAiQllOIiwgInR6IjogIlVUQyswMzowMCJ9LCAiVEgiOiB7ImNhcCI6ICJCYW5n' >> /tmp/facts.b64
+          echo 'a29rIiwgImN1ciI6ICJUSEIiLCAidHoiOiAiVVRDKzA3OjAwIn0sICJUVyI6IHsiY2FwIjogIlRhaXBlaSIsICJjdXIiOiAiVFdE' >> /tmp/facts.b64
+          echo 'IiwgInR6IjogIlVUQyswODowMCJ9LCAiVFIiOiB7ImNhcCI6ICJBbmthcmEiLCAiY3VyIjogIlRSWSIsICJ0eiI6ICJVVEMrMDM6' >> /tmp/facts.b64
+          echo 'MDAifSwgIkNMIjogeyJjYXAiOiAiU2FudGlhZ28iLCAiY3VyIjogIkNMUCIsICJ0eiI6ICJVVEMtMDM6MDAifSwgIlRaIjogeyJj' >> /tmp/facts.b64
+          echo 'YXAiOiAiRG9kb21hIiwgImN1ciI6ICJUWlMiLCAidHoiOiAiVVRDKzAzOjAwIn0sICJKTSI6IHsiY2FwIjogIktpbmdzdG9uIiwg' >> /tmp/facts.b64
+          echo 'ImN1ciI6ICJKTUQiLCAidHoiOiAiVVRDLTA1OjAwIn0sICJCUyI6IHsiY2FwIjogIk5hc3NhdSIsICJjdXIiOiAiQlNELCBVU0Qi' >> /tmp/facts.b64
+          echo 'LCAidHoiOiAiVVRDLTA1OjAwIn0sICJDRCI6IHsiY2FwIjogIktpbnNoYXNhIiwgImN1ciI6ICJDREYiLCAidHoiOiAiVVRDKzAx' >> /tmp/facts.b64
+          echo 'OjAwIn0sICJaQSI6IHsiY2FwIjogIlByZXRvcmlhLCBCbG9lbWZvbnRlaW4sIENhcGUgVG93biIsICJjdXIiOiAiWkFSIiwgInR6' >> /tmp/facts.b64
+          echo 'IjogIlVUQyswMjowMCJ9LCAiUlciOiB7ImNhcCI6ICJLaWdhbGkiLCAiY3VyIjogIlJXRiIsICJ0eiI6ICJVVEMrMDI6MDAifSwg' >> /tmp/facts.b64
+          echo 'IlJVIjogeyJjYXAiOiAiTW9zY293IiwgImN1ciI6ICJSVUIiLCAidHoiOiAiVVRDKzEyOjAwIn0sICJSTyI6IHsiY2FwIjogIkJ1' >> /tmp/facts.b64
+          echo 'Y2hhcmVzdCIsICJjdXIiOiAiUk9OIiwgInR6IjogIlVUQyswMjowMCJ9LCAiWlciOiB7ImNhcCI6ICJIYXJhcmUiLCAiY3VyIjog' >> /tmp/facts.b64
+          echo 'IkJXUCwgQ05ZLCBFVVIsIEdCUCwgSU5SLCBKUFksIFVTRCwgWkFSLCBaV0ciLCAidHoiOiAiVVRDKzAyOjAwIn0sICJDSSI6IHsi' >> /tmp/facts.b64
+          echo 'Y2FwIjogIllhbW91c3NvdWtybyIsICJjdXIiOiAiWE9GIiwgInR6IjogIlVUQ8KxMDAifSwgIkxLIjogeyJjYXAiOiAiQ29sb21i' >> /tmp/facts.b64
+          echo 'byIsICJjdXIiOiAiTEtSIiwgInR6IjogIlVUQyswNTozMCJ9LCAiU0siOiB7ImNhcCI6ICJCcmF0aXNsYXZhIiwgImN1ciI6ICJF' >> /tmp/facts.b64
+          echo 'VVIiLCAidHoiOiAiVVRDKzAxOjAwIn0sICJTSSI6IHsiY2FwIjogIkxqdWJsamFuYSIsICJjdXIiOiAiRVVSIiwgInR6IjogIlVU' >> /tmp/facts.b64
+          echo 'QyswMTowMCJ9LCAiU1IiOiB7ImNhcCI6ICJQYXJhbWFyaWJvIiwgImN1ciI6ICJTUkQiLCAidHoiOiAiVVRDLTAzOjAwIn0sICJD' >> /tmp/facts.b64
+          echo 'SCI6IHsiY2FwIjogIkJlcm4iLCAiY3VyIjogIkNIRiIsICJ0eiI6ICJVVEMrMDE6MDAifSwgIlNDIjogeyJjYXAiOiAiVmljdG9y' >> /tmp/facts.b64
+          echo 'aWEiLCAiY3VyIjogIlNDUiIsICJ0eiI6ICJVVEMrMDQ6MDAifSwgIk9NIjogeyJjYXAiOiAiTXVzY2F0IiwgImN1ciI6ICJPTVIi' >> /tmp/facts.b64
+          echo 'LCAidHoiOiAiVVRDKzA0OjAwIn0sICJHVCI6IHsiY2FwIjogIkd1YXRlbWFsYSBDaXR5IiwgImN1ciI6ICJHVFEiLCAidHoiOiAi' >> /tmp/facts.b64
+          echo 'VVRDLTA2OjAwIn0sICJGUiI6IHsiY2FwIjogIlBhcmlzIiwgImN1ciI6ICJFVVIiLCAidHoiOiAiVVRDKzAxOjAwIn0sICJGSSI6' >> /tmp/facts.b64
+          echo 'IHsiY2FwIjogIkhlbHNpbmtpIiwgImN1ciI6ICJFVVIiLCAidHoiOiAiVVRDKzAyOjAwIn0sICJWTiI6IHsiY2FwIjogIkhhbm9p' >> /tmp/facts.b64
+          echo 'IiwgImN1ciI6ICJWTkQiLCAidHoiOiAiVVRDKzA3OjAwIn0sICJGSiI6IHsiY2FwIjogIlN1dmEiLCAiY3VyIjogIkZKRCIsICJ0' >> /tmp/facts.b64
+          echo 'eiI6ICJVVEMrMTI6MDAifSwgIkNZIjogeyJjYXAiOiAiTmljb3NpYSIsICJjdXIiOiAiRVVSIiwgInR6IjogIlVUQyswMjowMCJ9' >> /tmp/facts.b64
+          echo 'LCAiUUEiOiB7ImNhcCI6ICJEb2hhIiwgImN1ciI6ICJRQVIiLCAidHoiOiAiVVRDKzAzOjAwIn0sICJLWiI6IHsiY2FwIjogIkFz' >> /tmp/facts.b64
+          echo 'dGFuYSIsICJjdXIiOiAiS1pUIiwgInR6IjogIlVUQyswNTowMCJ9LCAiSFIiOiB7ImNhcCI6ICJaYWdyZWIiLCAiY3VyIjogIkVV' >> /tmp/facts.b64
+          echo 'UiIsICJ0eiI6ICJVVEMrMDE6MDAifSwgIkNBIjogeyJjYXAiOiAiT3R0YXdhIiwgImN1ciI6ICJDQUQiLCAidHoiOiAiVVRDLTA1' >> /tmp/facts.b64
+          echo 'OjAwIn0sICJLUiI6IHsiY2FwIjogIlNlb3VsIiwgImN1ciI6ICJLUlciLCAidHoiOiAiVVRDKzA5OjAwIn0sICJDUiI6IHsiY2Fw' >> /tmp/facts.b64
+          echo 'IjogIlNhbiBKb3PDqSIsICJjdXIiOiAiQ1JDIiwgInR6IjogIlVUQy0wNjowMCJ9LCAiS0UiOiB7ImNhcCI6ICJOYWlyb2JpIiwg' >> /tmp/facts.b64
+          echo 'ImN1ciI6ICJLRVMiLCAidHoiOiAiVVRDKzAzOjAwIn0sICJMViI6IHsiY2FwIjogIlJpZ2EiLCAiY3VyIjogIkVVUiIsICJ0eiI6' >> /tmp/facts.b64
+          echo 'ICJVVEMrMDI6MDAifSwgIkxBIjogeyJjYXAiOiAiVmllbnRpYW5lIiwgImN1ciI6ICJMQUsiLCAidHoiOiAiVVRDKzA3OjAwIn0s' >> /tmp/facts.b64
+          echo 'ICJMQiI6IHsiY2FwIjogIkJlaXJ1dCIsICJjdXIiOiAiTEJQIiwgInR6IjogIlVUQyswMjowMCJ9LCAiTFUiOiB7ImNhcCI6ICJM' >> /tmp/facts.b64
+          echo 'dXhlbWJvdXJnIiwgImN1ciI6ICJFVVIiLCAidHoiOiAiVVRDKzAxOjAwIn0sICJMVCI6IHsiY2FwIjogIlZpbG5pdXMiLCAiY3Vy' >> /tmp/facts.b64
+          echo 'IjogIkVVUiIsICJ0eiI6ICJVVEMrMDI6MDAifSwgIk1XIjogeyJjYXAiOiAiTGlsb25nd2UiLCAiY3VyIjogIk1XSyIsICJ0eiI6' >> /tmp/facts.b64
+          echo 'ICJVVEMrMDI6MDAifSwgIk1UIjogeyJjYXAiOiAiVmFsbGV0dGEiLCAiY3VyIjogIkVVUiIsICJ0eiI6ICJVVEMrMDE6MDAifSwg' >> /tmp/facts.b64
+          echo 'Ik1ZIjogeyJjYXAiOiAiS3VhbGEgTHVtcHVyIiwgImN1ciI6ICJNWVIiLCAidHoiOiAiVVRDKzA4OjAwIn0sICJNRyI6IHsiY2Fw' >> /tmp/facts.b64
+          echo 'IjogIkFudGFuYW5hcml2byIsICJjdXIiOiAiTUdBIiwgInR6IjogIlVUQyswMzowMCJ9LCAiRUciOiB7ImNhcCI6ICJDYWlybyIs' >> /tmp/facts.b64
+          echo 'ICJjdXIiOiAiRUdQIiwgInR6IjogIlVUQyswMjowMCJ9LCAiTU4iOiB7ImNhcCI6ICJVbGFuIEJhdG9yIiwgImN1ciI6ICJNTlQi' >> /tmp/facts.b64
+          echo 'LCAidHoiOiAiVVRDKzA4OjAwIn0sICJNVSI6IHsiY2FwIjogIlBvcnQgTG91aXMiLCAiY3VyIjogIk1VUiIsICJ0eiI6ICJVVEMr' >> /tmp/facts.b64
+          echo 'MDQ6MDAifSwgIk1aIjogeyJjYXAiOiAiTWFwdXRvIiwgImN1ciI6ICJNWk4iLCAidHoiOiAiVVRDKzAyOjAwIn0sICJNRCI6IHsi' >> /tmp/facts.b64
+          echo 'Y2FwIjogIkNoaciZaW7Eg3UiLCAiY3VyIjogIk1ETCIsICJ0eiI6ICJVVEMrMDI6MDAifSwgIk1NIjogeyJjYXAiOiAiTmF5cHlp' >> /tmp/facts.b64
+          echo 'ZGF3IiwgImN1ciI6ICJNTUsiLCAidHoiOiAiVVRDKzA2OjMwIn0sICJOQSI6IHsiY2FwIjogIldpbmRob2VrIiwgImN1ciI6ICJO' >> /tmp/facts.b64
+          echo 'QUQsIFpBUiIsICJ0eiI6ICJVVEMrMDI6MDAifSwgIk5QIjogeyJjYXAiOiAiS2F0aG1hbmR1IiwgImN1ciI6ICJOUFIiLCAidHoi' >> /tmp/facts.b64
+          echo 'OiAiVVRDKzA1OjQ1In0sICJORyI6IHsiY2FwIjogIkFidWphIiwgImN1ciI6ICJOR04iLCAidHoiOiAiVVRDKzAxOjAwIn0sICJO' >> /tmp/facts.b64
+          echo 'SSI6IHsiY2FwIjogIk1hbmFndWEiLCAiY3VyIjogIk5JTyIsICJ0eiI6ICJVVEMtMDY6MDAifSwgIk5aIjogeyJjYXAiOiAiV2Vs' >> /tmp/facts.b64
+          echo 'bGluZ3RvbiIsICJjdXIiOiAiTlpEIiwgInR6IjogIlVUQysxMjowMCJ9LCAiTkwiOiB7ImNhcCI6ICJBbXN0ZXJkYW0iLCAiY3Vy' >> /tmp/facts.b64
+          echo 'IjogIkVVUiIsICJ0eiI6ICJVVEMrMDE6MDAifX0=' >> /tmp/facts.b64
+          : > /tmp/iso.b64
+          echo 'eyJpY2VsYW5kIjogIklTIiwgImF6ZXJiYWlqYW4iOiAiQVoiLCAiYXJtZW5pYSI6ICJBTSIsICJhdXN0cmFsaWEiOiAiQVUiLCAi' >> /tmp/iso.b64
+          echo 'Z2VybWFueSI6ICJERSIsICJhbmdvbGEiOiAiQU8iLCAidXJ1Z3VheSI6ICJVWSIsICJ1emJla2lzdGFuIjogIlVaIiwgInVnYW5k' >> /tmp/iso.b64
+          echo 'YSI6ICJVRyIsICJpcmVsYW5kIjogIklFIiwgInNwYWluIjogIkVTIiwgImVzdG9uaWEiOiAiRUUiLCAiaXNyYWVsIjogIklMIiwg' >> /tmp/iso.b64
+          echo 'ImluZG9uZXNpYSI6ICJJRCIsICJpcmFuIjogIklSIiwgIml0YWx5IjogIklUIiwgImFyZ2VudGluYSI6ICJBUiIsICJqb3JkYW4i' >> /tmp/iso.b64
+          echo 'OiAiSk8iLCAidWFlIjogIkFFIiwgImJhaHJhaW4iOiAiQkgiLCAiYnJhemlsIjogIkJSIiwgInBvcnR1Z2FsIjogIlBUIiwgImN6' >> /tmp/iso.b64
+          echo 'ZWNoaWEiOiAiQ1oiLCAiYWxnZXJpYSI6ICJEWiIsICJkZW5tYXJrIjogIkRLIiwgImVsLXNhbHZhZG9yIjogIlNWIiwgInNlbmVn' >> /tmp/iso.b64
+          echo 'YWwiOiAiU04iLCAic3dlZGVuIjogIlNFIiwgImNoaW5hIjogIkNOIiwgInBoaWxpcHBpbmVzIjogIlBIIiwgImNhbWVyb29uIjog' >> /tmp/iso.b64
+          echo 'IkNNIiwgImt1d2FpdCI6ICJLVyIsICJtYWxkaXZlcyI6ICJNViIsICJodW5nYXJ5IjogIkhVIiwgIm1vcm9jY28iOiAiTUEiLCAi' >> /tmp/iso.b64
+          echo 'bWV4aWNvIjogIk1YIiwgInNhdWRpLWFyYWJpYSI6ICJTQSIsICJ1bml0ZWQta2luZ2RvbSI6ICJHQiIsICJub3J3YXkiOiAiTk8i' >> /tmp/iso.b64
+          echo 'LCAiYXVzdHJpYSI6ICJBVCIsICJpbmRpYSI6ICJJTiIsICJ1bml0ZWQtc3RhdGVzIjogIlVTIiwgImphcGFuIjogIkpQIiwgImdy' >> /tmp/iso.b64
+          echo 'ZWVjZSI6ICJHUiIsICJwYXB1YS1uZXctZ3VpbmVhIjogIlBHIiwgInBhcmFndWF5IjogIlBZIiwgInBha2lzdGFuIjogIlBLIiwg' >> /tmp/iso.b64
+          echo 'ImJhcmJhZG9zIjogIkJCIiwgImJydW5laSI6ICJCTiIsICJiZWxnaXVtIjogIkJFIiwgImJ1bGdhcmlhIjogIkJHIiwgImJlbGl6' >> /tmp/iso.b64
+          echo 'ZSI6ICJCWiIsICJiYW5nbGFkZXNoIjogIkJEIiwgInBhbmFtYSI6ICJQQSIsICJiaHV0YW4iOiAiQlQiLCAiYm90c3dhbmEiOiAi' >> /tmp/iso.b64
+          echo 'QlciLCAicG9sYW5kIjogIlBMIiwgImJvbGl2aWEiOiAiQk8iLCAicGVydSI6ICJQRSIsICJiZWxhcnVzIjogIkJZIiwgInRoYWls' >> /tmp/iso.b64
+          echo 'YW5kIjogIlRIIiwgInRhaXdhbiI6ICJUVyIsICJ0dXJrZXkiOiAiVFIiLCAiY2hpbGUiOiAiQ0wiLCAidGFuemFuaWEiOiAiVFoi' >> /tmp/iso.b64
+          echo 'LCAiamFtYWljYSI6ICJKTSIsICJiYWhhbWFzIjogIkJTIiwgImRyLWNvbmdvIjogIkNEIiwgInNvdXRoLWFmcmljYSI6ICJaQSIs' >> /tmp/iso.b64
+          echo 'ICJyd2FuZGEiOiAiUlciLCAicnVzc2lhIjogIlJVIiwgInJvbWFuaWEiOiAiUk8iLCAiemltYmFid2UiOiAiWlciLCAiaXZvcnkt' >> /tmp/iso.b64
+          echo 'Y29hc3QiOiAiQ0kiLCAic3JpLWxhbmthIjogIkxLIiwgInNsb3Zha2lhIjogIlNLIiwgInNsb3ZlbmlhIjogIlNJIiwgInN1cmlu' >> /tmp/iso.b64
+          echo 'YW1lIjogIlNSIiwgInN3aXR6ZXJsYW5kIjogIkNIIiwgInNleWNoZWxsZXMiOiAiU0MiLCAib21hbiI6ICJPTSIsICJndWF0ZW1h' >> /tmp/iso.b64
+          echo 'bGEiOiAiR1QiLCAiZnJhbmNlIjogIkZSIiwgImZpbmxhbmQiOiAiRkkiLCAidmlldG5hbSI6ICJWTiIsICJmaWppIjogIkZKIiwg' >> /tmp/iso.b64
+          echo 'ImN5cHJ1cyI6ICJDWSIsICJxYXRhciI6ICJRQSIsICJrYXpha2hzdGFuIjogIktaIiwgImNyb2F0aWEiOiAiSFIiLCAiY2FuYWRh' >> /tmp/iso.b64
+          echo 'IjogIkNBIiwgInNvdXRoLWtvcmVhIjogIktSIiwgImNvc3RhLXJpY2EiOiAiQ1IiLCAia2VueWEiOiAiS0UiLCAibGF0dmlhIjog' >> /tmp/iso.b64
+          echo 'IkxWIiwgImxhb3MiOiAiTEEiLCAibGViYW5vbiI6ICJMQiIsICJsdXhlbWJvdXJnIjogIkxVIiwgImxpdGh1YW5pYSI6ICJMVCIs' >> /tmp/iso.b64
+          echo 'ICJtYWxhd2kiOiAiTVciLCAibWFsdGEiOiAiTVQiLCAibWFsYXlzaWEiOiAiTVkiLCAibWFkYWdhc2NhciI6ICJNRyIsICJlZ3lw' >> /tmp/iso.b64
+on:
+  push:
+    paths: ['.github/workflows/fix-round-dec6-g-profiles.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: write patch script
+        run: |
+          cat > /tmp/patch_round3.py <<'PYENDOFX'
+          
+          import json,re,os,urllib.request
+          def get(u):
+              req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+              return json.load(urllib.request.urlopen(req,timeout=60))
+          # slug -> ISO from the countries index (flag emoji filename or emoji char)
+          h=open('countries/index.html').read()
+          m=re.search(r'WD=(\{.*?\});',h,re.S)
+          wd=json.loads(m.group(1))
+          ISO={}
+          for s,d in wd.items():
+              fm=re.search(r'72x72/([0-9a-f]+)-([0-9a-f]+)\.png',d['f'])
+              if fm: ISO[s]=''.join(chr(int(g,16)-0x1F1E6+65) for g in fm.groups())
+              elif len(d['f'])==2: ISO[s]=''.join(chr(ord(c)-0x1F1E6+65) for c in d['f'])
+          assert len(ISO)==115, len(ISO)
+          codes=set(ISO.values())
+          mc=get('https://raw.githubusercontent.com/mledoze/countries/master/countries.json')
+          tz=get('https://raw.githubusercontent.com/dr5hn/countries-states-cities-database/master/json/countries.json')
+          byc={c['cca2']:c for c in mc}; byt={c['iso2']:c for c in tz}
+          FACTS={}
+          for code in codes:
+              c=byc[code]; t=byt.get(code,{})
+              FACTS[code]={'cap':', '.join(c.get('capital') or ['\u2014']),'cur':', '.join((c.get('currencies') or {}).keys()) or '\u2014','tz':(t.get('timezones') or [{}])[0].get('gmtOffsetName','\u2014')}
+          LANGS={'':'ar','en':'en','ur':'ur','fil':'fil','hi':'hi','fr':'fr','zh':'zh'}
+          LBL={'ar':('العاصمة','العملة','المنطقة الزمنية'),'en':('Capital','Currency','Time zone'),'fr':('Capitale','Devise','Fuseau horaire'),'zh':('首都','货币','时区'),'hi':('राजधानी','मुद्रा','समय क्षेत्र'),'ur':('دارالحکومت','کرنسی','ٹائم زون'),'fil':('Kabisera','Pera','Time zone')}
+          ALLC={'ar':'كل الدول','en':'All countries','fr':'Tous les pays','zh':'所有国家','hi':'सभी देश','ur':'تمام ممالک','fil':'Lahat ng mga bansa'}
+          TOOLS={'ar':'أدوات متاحة عالميًا','en':'Tools available worldwide','fr':'Outils disponibles mondialement','zh':'全球可用的工具','hi':'विश्वभर में उपलब्ध टूल','ur':'عالمی سطح پر دستیاب ٹولز','fil':'Mga tool na available sa buong mundo'}
+          changed={'profiles':0,'home':0,'clist':0}
+          for pre,lang in LANGS.items():
+              base=(pre+'/' if pre else '')+'countries'
+              for slug,code in ISO.items():
+                  p=f'{base}/{slug}/index.html'
+                  if not os.path.exists(p): continue
+                  f=FACTS[code]; lc,lu,lt=LBL[lang]
+                  h2=open(p).read()
+                  if 'data-facts="1"' in h2: continue
+                  block=f'<div class="stat" data-facts="1"><b>{f["cap"]}</b><span>{lc}</span></div><div class="stat"><b>{f["cur"]}</b><span>{lu}</span></div><div class="stat"><b>{f["tz"]}</b><span>{lt}</span></div>'
+                  anchor='</div></div>\n<div class="btnrow">'
+                  if anchor in h2:
+                      h2=h2.replace(anchor, block+anchor, 1)
+                      open(p,'w').write(h2); changed['profiles']+=1
+              ci=f'{base}/index.html'
+              h2=open(ci).read(); orig=h2
+              h2=re.sub(r'(</b><span>[\d,]+)(</span></a>)', r'\1 · 2024\2', h2)
+              if 'id="cgrid"' in h2 and ALLC[lang] not in h2:
+                  h2=h2.replace('<div class="cgrid" id="cgrid">', f'<h2 style="margin:1.2rem 0 .4rem">🌍 {ALLC[lang]} (115)</h2><div class="cgrid" id="cgrid">',1)
+              if h2!=orig:
+                  open(ci,'w').write(h2); changed['clist']+=1
+              hp=(pre+'/' if pre else '')+'index.html'
+              h2=open(hp).read(); orig=h2
+              h2=re.sub(r'(<b>4</b><span>)[^<]*(</span>)', lambda m: m.group(1)+TOOLS[lang]+m.group(2), h2, count=1)
+              if h2!=orig:
+                  open(hp,'w').write(h2); changed['home']+=1
+          print(changed)
+          PYENDOFX
+          python3 /tmp/patch_round3.py
       - name: commit and push
         run: |
           git config user.name "worldly-bot"
           git config user.email "bot@itsworldly.com"
           git add -A
-          git commit -m "countries: add capital/currency/timezone facts to 805 profiles, year on cards, all-countries heading, tools wording" || echo "nothing to commit"
+          git commit -m "countries: capital/currency/timezone on 805 profiles, year on cards, all-countries heading, tools wording" || echo "nothing to commit"
           for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin main && break || sleep 5; done
