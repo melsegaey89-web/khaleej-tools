@@ -1,0 +1,54 @@
+name: fix round dec6 j2 - density year and dataset version notes
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-round-dec6-j2-density-version-notes.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch profiles
+        run: |
+          python3 <<'PYEOF'
+          import os,re,json
+          h=open('countries/index.html').read()
+          wd=json.loads(re.search(r'WD=(\{.*?\});',h,re.S).group(1))
+          slugs=list(wd.keys())
+          notes={
+           '':' الكثافة السكانية = سكان 2024 ÷ المساحة.',
+           'en':' Population density = 2024 population ÷ area.',
+           'ur':' کثافتِ آبادی = 2024 کی آبادی ÷ رقبہ۔',
+           'fil':' Ang densidad = populasyon 2024 ÷ lawak.',
+           'hi':' जनसंख्या घनत्व = 2024 की जनसंख्या ÷ क्षेत्र।',
+           'fr':' Densité = population 2024 ÷ superficie.',
+           'zh':' 人口密度 = 2024 年人口 ÷ 面积。',
+          }
+          changed=0
+          for pre,note in notes.items():
+              for s in slugs:
+                  p=((pre+'/') if pre else '')+'countries/'+s+'/index.html'
+                  t=open(p).read()
+                  i=t.find('data-facts="2"')
+                  if i<0: raise SystemExit('missing facts2 '+p)
+                  j=t.find('<p style="flex-basis:100%',i)
+                  if j<0: raise SystemExit('missing source p '+p)
+                  k=t.find('</p>',j)
+                  if k<0: raise SystemExit('unclosed p '+p)
+                  line=t[j:k]
+                  if 'data-srcver' in line or note.strip() in line: continue
+                  t=t[:j]+'<p data-srcver="mledoze-countries@2026-12-06" '+t[j+3:k]+note+t[k:]
+                  open(p,'w').write(t)
+                  changed+=1
+          print('patched',changed,'of',len(slugs)*7)
+          PYEOF
+      - name: commit and push
+        run: |
+          git config user.name "site-fix-bot"
+          git config user.email "bot@itsworldly.com"
+          git rm -q --ignore-unmatch .github/workflows/fix-round-dec6-j-density-version-notes.yml
+          git add -A
+          git commit -m "country profiles: density-year note + dataset version label (805 files x7 langs)"
+          git push
