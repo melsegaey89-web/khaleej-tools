@@ -46,15 +46,16 @@ window.cmpRun=function(){
   });
   html+='</table>';out.innerHTML=html;
 };
+function wnorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A').replace(/\u0629/g,'\u0647')}
 /* search */
 window.searchInit=function(){
   var inp=document.getElementById('wsearch'),res=document.getElementById('sres');
   if(!inp||!res)return;
   var idx=window.WIDX||[];
   inp.addEventListener('input',function(){
-    var q=inp.value.trim().toLowerCase();
+    var q=wnorm(inp.value.trim());
     if(!q){res.innerHTML='';return}
-    var hits=idx.filter(function(e){return e.t.toLowerCase().indexOf(q)>=0}).slice(0,30);
+    var hits=idx.filter(function(e){return wnorm(e.t).indexOf(q)>=0}).slice(0,30);
     res.innerHTML=hits.length?('<div class="cgrid">'+hits.map(function(e){return '<a class="ccard" href="'+e.u+'"><b>'+e.n+'</b><span>'+e.c+'</span></a>'}).join('')+'</div>'):'<p class="cmp-note">'+res.getAttribute('data-none')+'</p>';
   });
 };
