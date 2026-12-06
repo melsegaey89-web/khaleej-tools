@@ -7,18 +7,24 @@
 <meta name="description" content="21 ممالک کے لیبر قوانین کے مطابق ملازمت کے اختتام کے مکافات کا تخمینی حساب، سرکاری ماخذات اور آخری تصدیق کی تاریخ کے ساتھ۔">
 <link rel="canonical" href="https://sigotools.com/ur/gratuity/">
 <link rel="alternate" hreflang="ar" href="https://sigotools.com/gratuity/">
+<link rel="alternate" hreflang="en" href="https://sigotools.com/en/gratuity/">
 <link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/gratuity/">
+<link rel="alternate" hreflang="fil" href="https://sigotools.com/fil/gratuity/">
+<link rel="alternate" hreflang="zh" href="https://sigotools.com/zh/gratuity/">
+<link rel="alternate" hreflang="hi" href="https://sigotools.com/hi/gratuity/">
+<link rel="alternate" hreflang="fr" href="https://sigotools.com/fr/gratuity/">
 <link rel="alternate" hreflang="x-default" href="https://sigotools.com/gratuity/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css?v=${GITHUB_SHA:0:7}">
 <meta name="google-adsense-account" content="ca-pub-8085205781930266">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Worldly">
 <meta property="og:title" content="ملازمت کے اختتام کے مکافات کیلکولیٹر | Worldly">
-<meta property="og:description" content="21 ممالک کے لیبر قوانین کے مطابق مکافات کا تخمینی حساب۔">
+<meta property="og:description" content="21 ممالک کے لیبر قوانین کے مطابق ملازمت کے اختتام کے مکافات کا تخمینی حساب، سرکاری ماخذات اور آخری تصدیق کی تاریخ کے ساتھ۔">
 <meta property="og:url" content="https://sigotools.com/ur/gratuity/">
 <meta property="og:locale" content="ur_PK">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ویب سائٹ مانیٹرنگ | Worldly", "description": "21 ممالک کے لیے مکافات کیلکولیٹر۔", "url": "https://sigotools.com/ur/gratuity/", "inLanguage": "ur"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ملازمت کے اختتام کے مکافات کیلکولیٹر | Worldly", "description": "21 ممالک کے لیبر قوانین کے مطابق ملازمت کے اختتام کے مکافات کا تخمینی حساب، سرکاری ماخذات کے ساتھ۔", "url": "https://sigotools.com/ur/gratuity/", "inLanguage": "ur"}</script></head>
 <body>
 <header class="topbar"><a class="brand" href="/ur/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"/><circle cx="12" cy="11.6" r="3" fill="#c9a227"/></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle" href="/gratuity/">العربية</a><a class="langpill" href="/en/gratuity/">English</a></span></header>
 <nav class="mainnav"><a href="/ur/">ہوم</a><a href="/ur/#tools">ٹولز</a><a href="/ur/#guides">رہنمائی</a><a href="/ur/services/">ہماری خدمات</a><a href="/apps/">ہمارے بنائے گئے گیمز اور ایپس</a><a href="/ur/about/">ہمارے بارے میں</a><a href="/ur/contact/">رابطہ کریں</a></nav>
@@ -79,6 +85,16 @@
   <label id="tPtPct"></label>
   <input type="number" id="ptPct" min="1" max="100" step="any" value="50">
   </div>
+  </div>
+
+    <div id="phWrap" style="display:none">
+  <label id="tPhReason">اختتام کی وجہ (فلپائن، دفعہ 298)</label>
+  <select id="phReason">
+    <option value="redund">ڈاؤن سائزنگ یا لیبر بچانے والی مشینری: ہر سال ایک مہینہ</option>
+    <option value="retr">کٹوتی یا بندش (سنگین نقصان کے بغیر): ہر سال آدھا مہینہ</option>
+    <option value="other">دیگر برطرفی (مثلاً جائز سبب): اس دفعہ کے تحت کوئی قانونی رقم نہیں</option>
+    <option value="resign">استعفیٰ: کوئی عمومی قانونی رقم نہیں</option>
+  </select>
   </div>
 
   <button id="calc">مکافات شمار کریں</button>
@@ -178,8 +194,8 @@ const COUNTRIES = [
   noteAr: 'قانون العمل 2074 (المادة 53): 8.33% من الأجر الأساسي شهرياً (ما يعادل شهراً عن كل سنة) منذ اليوم الأول, يودع في صندوق المكافآت.',noteEn:'لیبر ایکٹ 2074 (دفعہ 53): پہلے دن سے بنیادی معاوضے کا 8.33٪ ماہانہ (ہر سال ایک مہینے کے برابر)، مکافات فنڈ میں جمع۔',
   srcAr:'وزارة العمل النيبالية',srcEn:'نیپال کی وزارتِ محنت (MoLESS)'},
  {id:'PH',g:'world',ar:'الفلبين',en:'فلپائن',cur:'بيزو',curEn:'PHP',minYears:0,wageAr:'الشهري',wageEn:'ماہانہ',
-  tiers:[[Infinity,30]],resign:y=>0,cap:Infinity,employerOnly:true,
-  noteAr: 'تعويض الفصل وفق قانون العمل (المادة 298): شهر عن كل سنة عند التسريح للوفورات أو الإغلاق, ونصف شهر عند تقليص العمالة. لا تعويض قانوني عام عند الاستقالة.',noteEn:'الگ ہونے کی رقم (آرٹیکل 298): ڈاؤن سائزنگ پر ہر سال ایک مہینہ، بندش/کٹوتی پر ہر سال آدھا مہینہ؛ استعفیٰ پر عمومی قانونی رقم نہیں۔',
+  tiers:[[Infinity,30]],resign:y=>0,cap:Infinity,employerOnly:true,minOneMonth:true,round6:true,phBranches:true,
+  noteAr: 'تعويض الفصل وفق قانون العمل (المادة 298): شهر عن كل سنة عند التسريح للوفورات أو الآلات الموفرة للعمالة (redundancy)، ونصف شهر عن كل سنة عند تقليص العمالة أو الإغلاق دون خسائر جسيمة، وبحد أدنى شهر لكل حالة. لا تعويض قانوني عام عند الاستقالة. الحد الأدنى شهر، وكسر السنة 6 أشهر فأكثر يُحسب سنة كاملة.',noteEn:'الگ ہونے کی رقم (دفعہ 298): ڈاؤن سائزنگ یا لیبر بچانے والی مشینری پر ہر سال ایک مہینہ، اور کٹوتی یا بندش (سنگین نقصان کے بغیر) پر ہر سال آدھا مہینہ، دونوں میں کم از کم ایک مہینہ؛ استعفیٰ پر کوئی عمومی قانونی رقم نہیں۔ کم از کم ایک مہینہ؛ 6 ماہ یا زیادہ کا حصہ پورا سال شمار ہوتا ہے۔',
   srcAr:'وزارة العمل والتوظيف الفلبينية',srcEn:'فلپائن کا محکمہ محنت (DOLE)'}
 ];
 const GROUPS={gcc:{ar:'دول الخليج',en:'خلیجی ممالک'},arab:{ar:'دول عربية أخرى',en:'دیگر عرب ممالک'},world:{ar:'دول أخرى حول العالم',en:'دیگر ممالک'}};
@@ -193,10 +209,10 @@ const sel=$('country');
 });
 function renderLabels(){
   const t=lang==='ar';
-  document.documentElement.lang=t?'ar':'ur';document.documentElement.dir='rtl';
-  $('langToggle').textContent=t?'اردو':'العربية';
+  document.documentElement.lang=t?'ar':'ur';document.documentElement.dir=t?'rtl':'rtl';
+  var lt=$('langToggle');if(lt)lt.textContent=t?'اردو':'العربية';
   $('tTitle').textContent=t?'حاسبة مكافأة نهاية الخدمة':'ملازمت کے اختتام کے مکافات کیلکولیٹر';
-  $('tSub').textContent=t?'تقدير استرشادي وفق قانون العمل في كل دولة، لا يغني عن المصدر الرسمي أو الاستشارة القانونية': 'ہر ملک کے لیبر قانون کے مطابق تخمینی اندازہ؛ سرکاری ماخذ یا قانونی مشورے کا متبادل نہیں';
+  $('tSub').textContent=t?'تقدير استرشادي وفق قانون العمل في كل دولة، لا يغني عن المصدر الرسمي أو الاستشارة القانونية':'ہر ملک کے لیبر قانون کے مطابق تخمینی اندازہ؛ سرکاری ماخذ یا قانونی مشورے کا متبادل نہیں';
   $('tCountry').textContent=t?'الدولة':'ملک';
   $('tStart').textContent=t?'تاريخ بداية العمل':'شروع کی تاریخ';
   $('tEnd').textContent=t?'تاريخ نهاية العمل':'اختتام کی تاریخ';
@@ -216,6 +232,7 @@ function renderLabels(){
   $('tPtPct').textContent=t?'نسبة ساعات العمل من الدوام الكامل (%)':'فل ٹائم کے مقابلے میں کام کے گھنٹے (%)';
   $('oEmployer').textContent=t?'إنهاء من صاحب العمل / انتهاء العقد':'آجر کی طرف سے اختتام / معاہدے کا اختتام';
   $('oResign').textContent=t?'استقالة':'استعفیٰ';
+  $('tPhReason').textContent=t?'سبب إنهاء العلاقة (الفلبين، المادة 298)':'اختتام کی وجہ (فلپائن، دفعہ 298)';
   $('calc').textContent=t?'احسب المكافأة':'مکافات شمار کریں';
   $('tResultLabel').textContent=t?'المكافأة التقديرية':'تخمینی مکافات';
   sel.querySelectorAll('optgroup').forEach((og,i)=>{og.label=t?Object.values(GROUPS)[i].ar:Object.values(GROUPS)[i].en;});
@@ -223,11 +240,11 @@ function renderLabels(){
   updateWage();
 }
 function cur(){return COUNTRIES.find(c=>c.id===sel.value)||COUNTRIES[0];}
-function updateWage(){const c=cur();$('aeWrap').style.display=c.id==='AE'?'block':'none';$('aeWrap').style.display=c.id==='AE'?'block':'none';$('tWageType').textContent=lang==='ar'?c.wageAr:c.wageEn;$('tCur').textContent='('+(lang==='ar'?c.cur:c.curEn)+')';
-  $('tNote').textContent=(lang==='ar'?c.noteAr:c.noteEn)+'\n'+(lang==='ar'?'المصدر: ':'ماخذ: ')+(lang==='ar'?c.srcAr:c.srcEn)+(lang==='ar'?'، آخر تحقق: 30 نوفمبر 2026.': '، آخری تصدیق: 30 نومبر 2026۔')+'\n'+(lang==='ar'?'الدول المشمولة: كل دول الخليج + مصر والأردن ولبنان والمغرب والجزائر وتونس والعراق + الهند وتركيا وإندونيسيا وباكستان وبنغلاديش وسريلانكا ونيبال والفلبين.':'احاطہ: تمام خلیجی ممالک + مصر، اردن، لبنان، مراکش، الجزائر، تیونس، عراق + بھارت، ترکیہ، انڈونیشیا، پاکستان، بنگلہ دیش، سری لنکا، نیپال، فلپائن۔');}
+function updateWage(){const c=cur();const ph=c.id==='PH';$('aeWrap').style.display=c.id==='AE'?'block':'none';$('phWrap').style.display=ph?'block':'none';$('tTermType').style.display=ph?'none':'';$('termType').style.display=ph?'none':'';$('tWageType').textContent=lang==='ar'?c.wageAr:c.wageEn;$('tCur').textContent='('+(lang==='ar'?c.cur:c.curEn)+')';
+  $('tNote').textContent=(lang==='ar'?c.noteAr:c.noteEn)+'\n'+(lang==='ar'?'المصدر: ':'ماخذ: ')+(lang==='ar'?c.srcAr:c.srcEn)+(lang==='ar'?'، آخر تحقق: 30 نوفمبر 2026.':'، آخری تصدیق: 30 نومبر 2026۔')+'\n'+(lang==='ar'?'الدول المشمولة: كل دول الخليج + مصر والأردن ولبنان والمغرب والجزائر وتونس والعراق + الهند وتركيا وإندونيسيا وباكستان وبنغلاديش وسريلانكا ونيبال والفلبين.':'احاطہ: تمام خلیجی ممالک + مصر، اردن، لبنان، مراکش، الجزائر، تیونس، عراق + بھارت، ترکیہ، انڈونیشیا، پاکستان، بنگلہ دیش، سری لنکا، نیپال، فلپائن۔');}
 function fmt(n){return n.toLocaleString('en',{maximumFractionDigits:2});}
 const AE_STR={'ae-government':['موظفو القطاع الحكومي (الاتحادي أو المحلي) يخضعون لتشريعات التقاعد والمعاشات الخاصة بهم، وليس للمادة 51 من قانون العمل الاتحادي؛ هذه الحاسبة للقطاع الخاص فقط. راجع جهة عملك أو الهيئة العامة للمعاشات والتأمينات الاجتماعية (gpssa.gov.ae).','سرکاری ملازمین (وفاقی یا مقامی) اپنی پنشن کے قوانین کے تابع ہیں، نہ کہ وفاقی لیبر قانون کے آرٹیکل 51 کے؛ یہ کیلکولیٹر صرف نجی شعبے کے لیے ہے۔ اپنے آجر یا GPSSA (gpssa.gov.ae) سے رجوع کریں۔'],'ae-difc':['يعمل مركز دبي المالي العالمي (DIFC) بقانون توظيف خاص: حل نظام الادخار DEWS (مساهمات شهرية من صاحب العمل في خطة ادخار مهني) محل مكافأة نهاية الخدمة التقليدية، وفق الموقع الرسمي لمركز دبي المالي العالمي (difc.com). هذه الحاسبة لا تغطي موظفي DIFC.','DIFC کا اپنا ملازمت کا قانون ہے: روایتی گریچوٹی کی جگہ DEWS ورک پلیس سیونگز اسکیم (آجر کی ماہانہ شراکت) لاگو ہے، سرکاری DIFC سائٹ (difc.com) کے مطابق۔ یہ کیلکولیٹر DIFC ملازمین کا احاطہ نہیں کرتا۔'],'ae-adgm':['لسوق أبوظبي العالمي (ADGM) لوائح توظيف خاصة (Employment Regulations 2024) وقاعدة مختلفة لاحتساب مكافأة نهاية الخدمة (اليوم = الأجر الأساسي ÷ 365)، وفق دليل القواعد الرسمي للسوق. هذه الحاسبة لا تغطي موظفي ADGM؛ راجع adgm.com.','ADGM کے اپنے ملازمت کے ضوابط (2024) اور گریچوٹی کی مختلف بنیاد ہے (ایک دن = بنیادی تنخواہ ÷ 365)، اس کے سرکاری قاعدہ نامے کے مطابق۔ یہ کیلکولیٹر ADGM ملازمین کا احاطہ نہیں کرتا؛ دیکھیں adgm.com۔'],'ae-pension':['وفق البوابة الرسمية لحكومة الإمارات (u.ae)، يحصل مواطنو الدولة العاملون في القطاع الخاص على مستحقات نهاية الخدمة وفق تشريعات المعاشات والتأمينات الاجتماعية (المرسوم بقانون اتحادي 57/2023) وليس وفق المادة 51 من قانون العمل. راجع الهيئة العامة للمعاشات والتأمينات الاجتماعية (gpssa.gov.ae).','اماراتی حکومت کے سرکاری پورٹل (u.ae) کے مطابق، نجی شعبے میں کام کرنے والے شہریوں کو ملازمت کے اختتام کے فوائد پنشن اور سوشل سکیورٹی قانون (وفاقی ڈیکری قانون 57/2023) کے تحت ملتے ہیں، لیبر قانون کے آرٹیکل 51 کے تحت نہیں۔ دیکھیں GPSSA (gpssa.gov.ae)۔']};
-const L={invalidInput:'درست تنخواہ (صفر سے زیادہ) اور درست تاریخیں درج کریں جن میں اختتام آغاز کے بعد ہو۔',invalidPart:'پارٹ ٹائم کی شرح 1 سے 100 کے درمیان درج کریں۔',phYears:'شماری شدہ سال (6+ ماہ = 1 سال): ',years:'سال: ',cap:'حد لاگو کی گئی۔',minmonth:'کم از کم ایک ماہ لاگو کیا گیا۔',resignfactor:'استعفے کا عنصر: ',partfactor:'پارٹ ٹائم عنصر (کابینہ قرارداد 1/2022، آرٹیکل 30): '};
+const L={invalidInput:'درست تنخواہ (صفر سے زیادہ) اور درست تاریخیں درج کریں جن میں اختتام آغاز کے بعد ہو۔',invalidPart:'پارٹ ٹائم کی شرح 1 سے 100 کے درمیان درج کریں۔',phYears:'شماری شدہ سال (6+ ماہ = 1 سال): ',years:'سال: ',cap:'حد لاگو کی گئی۔',minmonth:'کم از کم ایک ماہ لاگو کیا گیا۔',resignfactor:'استعفے کا عنصر: ',partfactor:'پارٹ ٹائم عنصر (کابینہ قرارداد 1/2022، آرٹیکل 30): ',phNoBenefit:'اس وجہ پر دفعہ 298 کے تحت کوئی قانونی رقم مستحق نہیں۔'};
 $('calc').onclick=()=>{
   const c=cur(),t=lang==='ar';
   const box=$('result');box.style.display='block';
@@ -238,17 +255,17 @@ $('calc').onclick=()=>{
     partPct:(c.id==='AE'&&$('workType').value==='part')?parseFloat($('ptPct').value):null,
     ae:c.id==='AE'?{employer:$('aeEmployer').value,pension:$('aePension').value}:null};
   const r=GratuityCore.compute(opts);
-  const note=(t?c.noteAr:c.noteEn)+'\n'+(t?'المصدر: ':'Source: ')+(t?c.srcAr:c.srcEn)+(t?'، آخر تحقق: 30 نوفمبر 2026.':', last verified: Nov 30, 2026.');
+  const note=(t?c.noteAr:c.noteEn)+'\n'+(t?'المصدر: ':'ماخذ: ')+(t?c.srcAr:c.srcEn)+(t?'، آخر تحقق: 30 نوفمبر 2026.':'، آخری تصدیق: 30 نومبر 2026۔');
   if(r.status==='invalid'){$('amount').textContent='—';$('breakdown').textContent=t?'أدخل راتباً صحيحاً (أكبر من صفر) وتواريخ صحيحة تكون النهاية بعد البداية.':L.invalidInput;return;}
   if(r.status==='invalid-part'){$('amount').textContent='—';$('breakdown').textContent=t?'أدخل نسبة دوام جزئي بين 1 و100.':L.invalidPart;return;}
   if(r.status==='outofscope'){$('amount').textContent='—';$('breakdown').textContent=(t?AE_STR[r.reason][0]:AE_STR[r.reason][1]);return;}
-  if(r.status==='zero'){$('amount').textContent='0 '+(t?c.cur:c.curEn);$('breakdown').textContent=(t?'هذا السبب لا يمنح تعويض فصل قانوني بموجب المادة 298.':L.phNoBenefit||'This reason carries no statutory separation pay under Art. 298.')+'\n\n'+note;return;}
-  if(r.status==='belowmin'){$('amount').textContent='0';$('breakdown').textContent=(t?'المدة أقل من الحد الأدنى المطلوب ('+r.minYears+' سنة).':'Service below the minimum required ('+r.minYears+' year(s)).')+'\n'+(t?c.noteAr:c.noteEn);return;}
+  if(r.status==='zero'){$('amount').textContent='0 '+(t?c.cur:c.curEn);$('breakdown').textContent=(t?'هذا السبب لا يمنح تعويض فصل قانوني بموجب المادة 298.':L.phNoBenefit)+'\n\n'+note;return;}
+  if(r.status==='belowmin'){$('amount').textContent='0';$('breakdown').textContent=(t?'المدة أقل من الحد الأدنى المطلوب (':'خدمت کی مدد مطلوبہ کم از کم حد (')+r.minYears+(t?' سنة).':' سال) سے کم ہے۔')+'\n'+(t?c.noteAr:c.noteEn);return;}
   const lines=[];
   r.lines.forEach(li=>{
     if(li.key==='ph-years')lines.push((t?'سنوات الخدمة المحتسبة (6 أشهر فأكثر = سنة): ':L.phYears)+li.years);
-    else if(li.key==='months')lines.push((t?'سنوات الخدمة: ':L.years)+fmt(li.years)+' → '+li.months+(t?' شهر':' month(s)'));
-    else if(li.key==='tier')lines.push(fmt(li.span)+(t?' سنة × ':' yr × ')+li.days+(t?' يوم = ':' days = ')+fmt(li.amount)+' '+(t?c.cur:c.curEn));
+    else if(li.key==='months')lines.push((t?'سنوات الخدمة: ':L.years)+fmt(li.years)+' → '+li.months+(t?' شهر':' ماہ'));
+    else if(li.key==='tier')lines.push(fmt(li.span)+(t?' سنة × ':' سال × ')+li.days+(t?' يوم = ':' دن = ')+fmt(li.amount)+' '+(t?c.cur:c.curEn));
     else if(li.key==='cap')lines.push(t?'طبق الحد الأقصى.':L.cap);
     else if(li.key==='minmonth')lines.push(t?'طُبّق الحد الأدنى: شهر.':L.minmonth);
     else if(li.key==='resignfactor')lines.push((t?'معامل الاستقالة: ':L.resignfactor)+fmt(li.factor));
@@ -259,20 +276,21 @@ $('calc').onclick=()=>{
 };
 if($('workType'))$('workType').onchange=()=>{$('ptWrap').style.display=$('workType').value==='part'?'block':'none';};
 sel.onchange=updateWage;
-$('langToggle').onclick=()=>{lang=lang==='ar'?'ur':'ar';renderLabels();};
+var lt2=$('langToggle');if(lt2)lt2.onclick=(e)=>{e.preventDefault();lang=lang==='ar'?'ur':'ar';renderLabels();};
 renderLabels();
 </script>
 <p class="backbottom"><a class="backpill" href="/ur/">→ تمام ٹولز پر واپس</a></p>
+<div class="wrap"><div class="relcard"><b>متعلقہ صفحات</b><a href="/ur/prayer/">نماز کے اوقات</a><a href="/ur/gold/">آج سونے کی قیمتیں</a><a href="/ur/crypto/">کرپٹو کرنسی کی قیمتیں</a></div></div>
 </div>
-<footer class="sitefoot"><div class="footline">آزاد ویب سائٹ، کسی بھی سرکاری ادارے سے وابستہ نہیں۔</div><a href="/ur/about/">ہمارے بارے میں</a> · <a href="/ur/contact/">رابطہ کریں</a> · <a href="/ur/privacy/">پرائیویسی پالیسی</a> · <a href="/ur/disclaimer/">دستبرداری</a> · <a href="/ur/terms/">استعمال کی شرائط</a> · <a href="/site-monitoring/" hreflang="ar" lang="ar">العربية</a> · <a href="/cdn-cgi/l/email-protection#b6dfd8d0d9f6c5dfd1d9c2d9d9dac598d5d9db89c5c3d4dcd3d5c28be1d3d4c5dfc2d3938486d3c4c4d9c4938486c4d3c6d9c4c2">غلطی کی اطلاع دیں</a></footer>
+<footer class="sitefoot"><div class="footline">آزاد ویب سائٹ، کسی بھی سرکاری ادارے سے وابستہ نہیں۔</div><a href="/ur/about/">ہمارے بارے میں</a> · <a href="/ur/contact/">رابطہ کریں</a> · <a href="/ur/privacy/">پرائیویسی پالیسی</a> · <a href="/ur/disclaimer/">دستبرداری</a> · <a href="/ur/terms/">استعمال کی شرائط</a> · <a href="/gratuity/" hreflang="ar" lang="ar">العربية</a> · <a href="mailto:info@itsworldly.com?subject=Website%20error%20report">غلطی کی اطلاع دیں</a></footer>
 </div>
 <div id="cookie-banner" role="dialog" aria-label="کوکیز کی رضامندی" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
 <p style="margin:0 0 12px">ہم آپ کا تجربہ بہتر بنانے اور اشتہارات دکھانے کے لیے کوکیز استعمال کرتے ہیں۔ آپ قبول یا مسترد کر سکتے ہیں؛ تفصیل ہماری <a href="/ur/privacy/" style="color:#0d7a6f">پرائیویسی پالیسی</a> میں۔</p>
 <button id="cookie-accept" type="button" style="background:#0d7a6f;color:#fff;border:0;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer;margin-inline-end:8px">قبول</button>
 <button id="cookie-decline" type="button" style="background:#fff;color:#1f2933;border:1px solid #e6e2dc;border-radius:12px;padding:12px 24px;font-weight:700;cursor:pointer">مسترد</button>
 </div>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>(function(){var K='sigotools-consent',b=document.getElementById('cookie-banner');if(!b)return;if(!localStorage.getItem(K))b.hidden=false;document.getElementById('cookie-accept').addEventListener('click',function(){localStorage.setItem(K,'accepted');b.hidden=true});document.getElementById('cookie-decline').addEventListener('click',function(){localStorage.setItem(K,'declined');b.hidden=true})})();</script>
-<script src="/assets/picker.js?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}" defer></script>
-<script src="/assets/langmenu.js?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}" defer></script>
+<script>(function(){var K='sigotools-consent',b=document.getElementById('cookie-banner');if(!b)return;if(!localStorage.getItem(K))b.hidden=false;document.getElementById('cookie-accept').addEventListener('click',function(){localStorage.setItem(K,'accepted');b.hidden=true});document.getElementById('cookie-decline').addEventListener('click',function(){localStorage.setItem(K,'declined');b.hidden=true})})();</script>
+<script src="/assets/picker.js?v=${GITHUB_SHA:0:7}" defer></script>
+<script src="/assets/langmenu.js?v=${GITHUB_SHA:0:7}" defer></script>
 </body>
 </html>
