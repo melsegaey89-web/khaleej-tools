@@ -1,0 +1,50 @@
+name: fix-round-dec6-d7
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-round-dec6-d7.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fix-round-dec6-d7
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add 5 missing noon cards to zh homepage
+        run: |
+          python3 <<'PYEOF'
+          import pathlib
+          p = pathlib.Path('zh/index.html')
+          t = p.read_text()
+          if 's.noon.com' in t:
+              print('already present, skipping')
+              raise SystemExit(0)
+          anchor = '<a class="tool" href="/zh/noon/"><span class="ico">🛍️</span><span><h2>Noon：全部分类</h2><p>Noon 阿联酋分类链接。</p></span><span class="arrow">→</span></a>'
+          assert anchor in t, 'anchor not found'
+          cards = '\n'.join([
+            '<a class="tool" href="https://s.noon.com/eVZFaI_lUwg" rel="sponsored nofollow noopener" target="_blank"><span class="ico">🛒</span><span><h2>noon 阿联酋主页</h2><p>选购 noon 阿联酋的所有品类。</p></span><span class="arrow">←</span></a>',
+            '<a class="tool" href="https://s.noon.com/ydt06RZFL2k" rel="sponsored nofollow noopener" target="_blank"><span class="ico">📚</span><span><h2>noon 图书</h2><p>阿拉伯语和英语图书，以及儿童读物。</p></span><span class="arrow">←</span></a>',
+            '<a class="tool" href="https://s.noon.com/iXLrBmFmoEM" rel="sponsored nofollow noopener" target="_blank"><span class="ico">🍼</span><span><h2>noon 婴儿用品</h2><p>宝宝所需的一切，一站式购齐。</p></span><span class="arrow">←</span></a>',
+            '<a class="tool" href="https://s.noon.com/3Y9ivGswE70" rel="sponsored nofollow noopener" target="_blank"><span class="ico">⌚</span><span><h2>noon 手表</h2><p>男女腕表系列。</p></span><span class="arrow">←</span></a>',
+            '<a class="tool" href="https://s.noon.com/8CbcRn-64_U" rel="sponsored nofollow noopener" target="_blank"><span class="ico">🏠</span><span><h2>noon 家居与厨房</h2><p>家居和厨房工具及电器。</p></span><span class="arrow">←</span></a>',
+          ])
+          t = t.replace(anchor, anchor + '\n' + cards)
+          p.write_text(t)
+          print('inserted 5 noon cards')
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git add -u
+          git diff --cached --quiet && exit 0
+          git commit -m 'zh homepage: add 5 missing noon cards (parity with en)'
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase
+          done
+          exit 1
