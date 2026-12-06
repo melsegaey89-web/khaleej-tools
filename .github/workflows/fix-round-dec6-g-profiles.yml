@@ -1,0 +1,73 @@
+name: fix-round-dec6-g-profiles
+on:
+  push:
+    paths: ['.github/workflows/fix-round-dec6-g-profiles.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: write data
+        run: |
+          cat > /tmp/country_facts.json <<'JSONEOF'
+{"IS": {"cap": "Reykjavik", "cur": "ISK", "tz": "UTC±00"}, "AZ": {"cap": "Baku", "cur": "AZN", "tz": "UTC+04:00"}, "AM": {"cap": "Yerevan", "cur": "AMD", "tz": "UTC+04:00"}, "AU": {"cap": "Canberra", "cur": "AUD", "tz": "UTC+10:00"}, "DE": {"cap": "Berlin", "cur": "EUR", "tz": "UTC+01:00"}, "AO": {"cap": "Luanda", "cur": "AOA", "tz": "UTC+01:00"}, "UY": {"cap": "Montevideo", "cur": "UYU", "tz": "UTC-03:00"}, "UZ": {"cap": "Tashkent", "cur": "UZS", "tz": "UTC+05:00"}, "UG": {"cap": "Kampala", "cur": "UGX", "tz": "UTC+03:00"}, "IE": {"cap": "Dublin", "cur": "EUR", "tz": "UTC±00"}, "ES": {"cap": "Madrid", "cur": "EUR", "tz": "UTC+01:00"}, "EE": {"cap": "Tallinn", "cur": "EUR", "tz": "UTC+02:00"}, "IL": {"cap": "Jerusalem", "cur": "ILS", "tz": "UTC+02:00"}, "ID": {"cap": "Jakarta", "cur": "IDR", "tz": "UTC+07:00"}, "IR": {"cap": "Tehran", "cur": "IRR", "tz": "UTC+03:30"}, "IT": {"cap": "Rome", "cur": "EUR", "tz": "UTC+01:00"}, "AR": {"cap": "Buenos Aires", "cur": "ARS", "tz": "UTC-03:00"}, "JO": {"cap": "Amman", "cur": "JOD", "tz": "UTC+03:00"}, "AE": {"cap": "Abu Dhabi", "cur": "AED", "tz": "UTC+04:00"}, "BH": {"cap": "Manama", "cur": "BHD", "tz": "UTC+03:00"}, "BR": {"cap": "Brasília", "cur": "BRL", "tz": "UTC-03:00"}, "PT": {"cap": "Lisbon", "cur": "EUR", "tz": "UTC-01:00"}, "CZ": {"cap": "Prague", "cur": "CZK", "tz": "UTC+01:00"}, "DZ": {"cap": "Algiers", "cur": "DZD", "tz": "UTC+01:00"}, "DK": {"cap": "Copenhagen", "cur": "DKK", "tz": "UTC+01:00"}, "SV": {"cap": "San Salvador", "cur": "USD", "tz": "UTC-06:00"}, "SN": {"cap": "Dakar", "cur": "XOF", "tz": "UTC±00"}, "SE": {"cap": "Stockholm", "cur": "SEK", "tz": "UTC+01:00"}, "CN": {"cap": "Beijing", "cur": "CNY", "tz": "UTC+08:00"}, "PH": {"cap": "Manila", "cur": "PHP", "tz": "UTC+08:00"}, "CM": {"cap": "Yaoundé", "cur": "XAF", "tz": "UTC+01:00"}, "KW": {"cap": "Kuwait City", "cur": "KWD", "tz": "UTC+03:00"}, "MV": {"cap": "Malé", "cur": "MVR", "tz": "UTC+05:00"}, "HU": {"cap": "Budapest", "cur": "HUF", "tz": "UTC+01:00"}, "MA": {"cap": "Rabat", "cur": "MAD", "tz": "UTC±00"}, "MX": {"cap": "Mexico City", "cur": "MXN", "tz": "UTC-06:00"}, "SA": {"cap": "Riyadh", "cur": "SAR", "tz": "UTC+03:00"}, "GB": {"cap": "London", "cur": "GBP", "tz": "UTC±00"}, "NO": {"cap": "Oslo", "cur": "NOK", "tz": "UTC+01:00"}, "AT": {"cap": "Vienna", "cur": "EUR", "tz": "UTC+01:00"}, "IN": {"cap": "New Delhi", "cur": "INR", "tz": "UTC+05:30"}, "US": {"cap": "Washington D.C.", "cur": "USD", "tz": "UTC-10:00"}, "JP": {"cap": "Tokyo", "cur": "JPY", "tz": "UTC+09:00"}, "GR": {"cap": "Athens", "cur": "EUR", "tz": "UTC+02:00"}, "PG": {"cap": "Port Moresby", "cur": "PGK", "tz": "UTC+11:00"}, "PY": {"cap": "Asunción", "cur": "PYG", "tz": "UTC-03:00"}, "PK": {"cap": "Islamabad", "cur": "PKR", "tz": "UTC+05:00"}, "BB": {"cap": "Bridgetown", "cur": "BBD", "tz": "UTC-04:00"}, "BN": {"cap": "Bandar Seri Begawan", "cur": "BND, SGD", "tz": "UTC+08:00"}, "BE": {"cap": "Brussels", "cur": "EUR", "tz": "UTC+01:00"}, "BG": {"cap": "Sofia", "cur": "EUR", "tz": "UTC+02:00"}, "BZ": {"cap": "Belmopan", "cur": "BZD", "tz": "UTC-06:00"}, "BD": {"cap": "Dhaka", "cur": "BDT", "tz": "UTC+06:00"}, "PA": {"cap": "Panama City", "cur": "PAB, USD", "tz": "UTC-05:00"}, "BT": {"cap": "Thimphu", "cur": "BTN, INR", "tz": "UTC+06:00"}, "BW": {"cap": "Gaborone", "cur": "BWP", "tz": "UTC+02:00"}, "PL": {"cap": "Warsaw", "cur": "PLN", "tz": "UTC+01:00"}, "BO": {"cap": "Sucre", "cur": "BOB", "tz": "UTC-04:00"}, "PE": {"cap": "Lima", "cur": "PEN", "tz": "UTC-05:00"}, "BY": {"cap": "Minsk", "cur": "BYN", "tz": "UTC+03:00"}, "TH": {"cap": "Bangkok", "cur": "THB", "tz": "UTC+07:00"}, "TW": {"cap": "Taipei", "cur": "TWD", "tz": "UTC+08:00"}, "TR": {"cap": "Ankara", "cur": "TRY", "tz": "UTC+03:00"}, "CL": {"cap": "Santiago", "cur": "CLP", "tz": "UTC-03:00"}, "TZ": {"cap": "Dodoma", "cur": "TZS", "tz": "UTC+03:00"}, "JM": {"cap": "Kingston", "cur": "JMD", "tz": "UTC-05:00"}, "BS": {"cap": "Nassau", "cur": "BSD, USD", "tz": "UTC-05:00"}, "CD": {"cap": "Kinshasa", "cur": "CDF", "tz": "UTC+01:00"}, "ZA": {"cap": "Pretoria, Bloemfontein, Cape Town", "cur": "ZAR", "tz": "UTC+02:00"}, "RW": {"cap": "Kigali", "cur": "RWF", "tz": "UTC+02:00"}, "RU": {"cap": "Moscow", "cur": "RUB", "tz": "UTC+12:00"}, "RO": {"cap": "Bucharest", "cur": "RON", "tz": "UTC+02:00"}, "ZW": {"cap": "Harare", "cur": "BWP, CNY, EUR, GBP, INR, JPY, USD, ZAR, ZWG", "tz": "UTC+02:00"}, "CI": {"cap": "Yamoussoukro", "cur": "XOF", "tz": "UTC±00"}, "LK": {"cap": "Colombo", "cur": "LKR", "tz": "UTC+05:30"}, "SK": {"cap": "Bratislava", "cur": "EUR", "tz": "UTC+01:00"}, "SI": {"cap": "Ljubljana", "cur": "EUR", "tz": "UTC+01:00"}, "SR": {"cap": "Paramaribo", "cur": "SRD", "tz": "UTC-03:00"}, "CH": {"cap": "Bern", "cur": "CHF", "tz": "UTC+01:00"}, "SC": {"cap": "Victoria", "cur": "SCR", "tz": "UTC+04:00"}, "OM": {"cap": "Muscat", "cur": "OMR", "tz": "UTC+04:00"}, "GT": {"cap": "Guatemala City", "cur": "GTQ", "tz": "UTC-06:00"}, "FR": {"cap": "Paris", "cur": "EUR", "tz": "UTC+01:00"}, "FI": {"cap": "Helsinki", "cur": "EUR", "tz": "UTC+02:00"}, "VN": {"cap": "Hanoi", "cur": "VND", "tz": "UTC+07:00"}, "FJ": {"cap": "Suva", "cur": "FJD", "tz": "UTC+12:00"}, "CY": {"cap": "Nicosia", "cur": "EUR", "tz": "UTC+02:00"}, "QA": {"cap": "Doha", "cur": "QAR", "tz": "UTC+03:00"}, "KZ": {"cap": "Astana", "cur": "KZT", "tz": "UTC+05:00"}, "HR": {"cap": "Zagreb", "cur": "EUR", "tz": "UTC+01:00"}, "CA": {"cap": "Ottawa", "cur": "CAD", "tz": "UTC-05:00"}, "KR": {"cap": "Seoul", "cur": "KRW", "tz": "UTC+09:00"}, "CR": {"cap": "San José", "cur": "CRC", "tz": "UTC-06:00"}, "KE": {"cap": "Nairobi", "cur": "KES", "tz": "UTC+03:00"}, "LV": {"cap": "Riga", "cur": "EUR", "tz": "UTC+02:00"}, "LA": {"cap": "Vientiane", "cur": "LAK", "tz": "UTC+07:00"}, "LB": {"cap": "Beirut", "cur": "LBP", "tz": "UTC+02:00"}, "LU": {"cap": "Luxembourg", "cur": "EUR", "tz": "UTC+01:00"}, "LT": {"cap": "Vilnius", "cur": "EUR", "tz": "UTC+02:00"}, "MW": {"cap": "Lilongwe", "cur": "MWK", "tz": "UTC+02:00"}, "MT": {"cap": "Valletta", "cur": "EUR", "tz": "UTC+01:00"}, "MY": {"cap": "Kuala Lumpur", "cur": "MYR", "tz": "UTC+08:00"}, "MG": {"cap": "Antananarivo", "cur": "MGA", "tz": "UTC+03:00"}, "EG": {"cap": "Cairo", "cur": "EGP", "tz": "UTC+02:00"}, "MN": {"cap": "Ulan Bator", "cur": "MNT", "tz": "UTC+08:00"}, "MU": {"cap": "Port Louis", "cur": "MUR", "tz": "UTC+04:00"}, "MZ": {"cap": "Maputo", "cur": "MZN", "tz": "UTC+02:00"}, "MD": {"cap": "Chișinău", "cur": "MDL", "tz": "UTC+02:00"}, "MM": {"cap": "Naypyidaw", "cur": "MMK", "tz": "UTC+06:30"}, "NA": {"cap": "Windhoek", "cur": "NAD, ZAR", "tz": "UTC+02:00"}, "NP": {"cap": "Kathmandu", "cur": "NPR", "tz": "UTC+05:45"}, "NG": {"cap": "Abuja", "cur": "NGN", "tz": "UTC+01:00"}, "NI": {"cap": "Managua", "cur": "NIO", "tz": "UTC-06:00"}, "NZ": {"cap": "Wellington", "cur": "NZD", "tz": "UTC+12:00"}, "NL": {"cap": "Amsterdam", "cur": "EUR", "tz": "UTC+01:00"}}
+JSONEOF
+          cat > /tmp/slug_iso2.json <<'JSONEOF'
+{"iceland": "IS", "azerbaijan": "AZ", "armenia": "AM", "australia": "AU", "germany": "DE", "angola": "AO", "uruguay": "UY", "uzbekistan": "UZ", "uganda": "UG", "ireland": "IE", "spain": "ES", "estonia": "EE", "israel": "IL", "indonesia": "ID", "iran": "IR", "italy": "IT", "argentina": "AR", "jordan": "JO", "uae": "AE", "bahrain": "BH", "brazil": "BR", "portugal": "PT", "czechia": "CZ", "algeria": "DZ", "denmark": "DK", "el-salvador": "SV", "senegal": "SN", "sweden": "SE", "china": "CN", "philippines": "PH", "cameroon": "CM", "kuwait": "KW", "maldives": "MV", "hungary": "HU", "morocco": "MA", "mexico": "MX", "saudi-arabia": "SA", "united-kingdom": "GB", "norway": "NO", "austria": "AT", "india": "IN", "united-states": "US", "japan": "JP", "greece": "GR", "papua-new-guinea": "PG", "paraguay": "PY", "pakistan": "PK", "barbados": "BB", "brunei": "BN", "belgium": "BE", "bulgaria": "BG", "belize": "BZ", "bangladesh": "BD", "panama": "PA", "bhutan": "BT", "botswana": "BW", "poland": "PL", "bolivia": "BO", "peru": "PE", "belarus": "BY", "thailand": "TH", "taiwan": "TW", "turkey": "TR", "chile": "CL", "tanzania": "TZ", "jamaica": "JM", "bahamas": "BS", "dr-congo": "CD", "south-africa": "ZA", "rwanda": "RW", "russia": "RU", "romania": "RO", "zimbabwe": "ZW", "ivory-coast": "CI", "sri-lanka": "LK", "slovakia": "SK", "slovenia": "SI", "suriname": "SR", "switzerland": "CH", "seychelles": "SC", "oman": "OM", "guatemala": "GT", "france": "FR", "finland": "FI", "vietnam": "VN", "fiji": "FJ", "cyprus": "CY", "qatar": "QA", "kazakhstan": "KZ", "croatia": "HR", "canada": "CA", "south-korea": "KR", "costa-rica": "CR", "kenya": "KE", "latvia": "LV", "laos": "LA", "lebanon": "LB", "luxembourg": "LU", "lithuania": "LT", "malawi": "MW", "malta": "MT", "malaysia": "MY", "madagascar": "MG", "egypt": "EG", "mongolia": "MN", "mauritius": "MU", "mozambique": "MZ", "moldova": "MD", "myanmar": "MM", "namibia": "NA", "nepal": "NP", "nigeria": "NG", "nicaragua": "NI", "new-zealand": "NZ", "netherlands": "NL"}
+JSONEOF
+          cat > /tmp/patch_round2.py <<'PYEOF2'
+
+import json,re,os,sys
+FACTS=json.loads(open('/tmp/country_facts.json').read())
+ISO=json.loads(open('/tmp/slug_iso2.json').read())
+LANGS={'':'ar','en':'en','ur':'ur','fil':'fil','hi':'hi','fr':'fr','zh':'zh'}
+LBL={'ar':('العاصمة','العملة','المنطقة الزمنية'),'en':('Capital','Currency','Time zone'),'fr':('Capitale','Devise','Fuseau horaire'),'zh':('首都','货币','时区'),'hi':('राजधानी','मुद्रा','समय क्षेत्र'),'ur':('دارالحکومت','کرنسی','ٹائم زون'),'fil':('Kabisera','Pera','Time zone')}
+ALLC={'ar':'كل الدول','en':'All countries','fr':'Tous les pays','zh':'所有国家','hi':'सभी देश','ur':'تمام ممالک','fil':'Lahat ng mga bansa'}
+TOOLS={'ar':'أدوات متاحة عالميًا','en':'Tools available worldwide','fr':'Outils disponibles mondialement','zh':'全球可用的工具','hi':'विश्वभर में उपलब्ध टूल','ur':'عالمی سطح پر دستیاب ٹولز','fil':'Mga tool na available sa buong mundo'}
+changed={'profiles':0,'home':0,'clist':0}
+for pre,lang in LANGS.items():
+    base=(pre+'/' if pre else '')+'countries'
+    # 1. profiles
+    for slug,code in ISO.items():
+        p=f'{base}/{slug}/index.html'
+        if not os.path.exists(p): continue
+        f=FACTS[code]; lc,lu,lt=LBL[lang]
+        h=open(p).read()
+        if 'data-facts="1"' in h: continue
+        block=f'<div class="stat" data-facts="1"><b>{f["cap"]}</b><span>{lc}</span></div><div class="stat"><b>{f["cur"]}</b><span>{lu}</span></div><div class="stat"><b>{f["tz"]}</b><span>{lt}</span></div>'
+        anchor='</div></div>\n<div class="btnrow">'
+        if anchor in h:
+            h=h.replace(anchor, block+anchor, 1)
+            open(p,'w').write(h); changed['profiles']+=1
+    # 2. countries index: year + heading
+    ci=f'{base}/index.html'
+    h=open(ci).read()
+    orig=h
+    h=re.sub(r'(</b><span>[\d,]+)(</span></a>)', r'\1 · 2024\2', h)
+    if 'id="cgrid"' in h and ALLC[lang] not in h:
+        h=h.replace('<div class="cgrid" id="cgrid">', f'<h2 style="margin:1.2rem 0 .4rem">🌍 {ALLC[lang]} (115)</h2><div class="cgrid" id="cgrid">',1)
+    if h!=orig:
+        open(ci,'w').write(h); changed['clist']+=1
+    # 3. homepage tools stat
+    hp=(pre+'/' if pre else '')+'index.html'
+    h=open(hp).read(); orig=h
+    h=re.sub(r'(<b>4</b><span>)[^<]*(</span>)', lambda m: m.group(1)+TOOLS[lang]+m.group(2), h, count=1)
+    if h!=orig:
+        open(hp,'w').write(h); changed['home']+=1
+print(changed)
+
+PYEOF2
+      - name: run patch
+        run: python3 /tmp/patch_round2.py
+      - name: commit and push
+        run: |
+          git config user.name "worldly-bot"
+          git config user.email "bot@itsworldly.com"
+          git add -A
+          git commit -m "countries: add capital/currency/timezone facts to 805 profiles, year on cards, all-countries heading, tools wording" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin main && break || sleep 5; done
