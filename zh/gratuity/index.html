@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="hi" href="https://sigotools.com/hi/gratuity/">
 <link rel="alternate" hreflang="fr" href="https://sigotools.com/fr/gratuity/">
 <link rel="alternate" hreflang="x-default" href="https://sigotools.com/gratuity/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css?v=${GITHUB_SHA:0:7}">
 <meta name="google-adsense-account" content="ca-pub-8085205781930266">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8085205781930266" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/zh/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"></path><circle cx="12" cy="11.6" r="3" fill="#c9a227"></circle></svg> Worldly</a><span class="topside"><a class="langpill" href="/gratuity/">العربية</a><a class="langpill" href="/en/gratuity/">English</a></span></header>
+<header class="topbar"><a class="brand" href="/zh/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.7 6.4 6.9.7-5.2 4.6 1.5 6.8L12 16.9 6.1 20.3l1.5-6.8L2.4 8.9l6.9-.7L12 1.8z" fill="#0d7a6f"></path><circle cx="12" cy="11.6" r="3" fill="#c9a227"></circle></svg> Worldly</a><span class="topside"><a class="langpill" id="langToggle" href="/gratuity/">العربية</a><a class="langpill" href="/en/gratuity/">English</a></span></header>
 <nav class="mainnav"><a href="/zh/">首页</a><a href="/zh/#tools">工具</a><a href="/zh/#guides">指南</a><a href="/services/">我们的服务</a><a href="/apps/">我们自主开发的游戏和应用</a><a href="/zh/about/">关于我们</a><a href="/contact/">联系我们</a></nav>
 
 
@@ -116,93 +116,93 @@
 // Rules: piecewise [untilYear, daysPerYear] accrual; resignationFactor(years)->0..1; capYears caps total wage years.
 // day = salary/30. month = salary. Sources cited per country (official labour laws).
 const COUNTRIES = [
- {id:'AE',g:'gcc',ar:'الإمارات',en:'UAE',cur:'درهم',curEn:'AED',minYears:1,wageAr:'الأساسي',wageEn:'basic',
+ {id:'AE',g:'gcc',ar:'الإمارات',en:'阿联酋',cur:'درهم',curEn:'AED',minYears:1,wageAr:'الأساسي',wageEn:'基本工资',
   tiers:[[5,21],[Infinity,30]],resign:y=>y>=1?1:0,cap:2*365,
-  noteAr: 'المادة 51 من المرسوم بقانون اتحادي 33/2021: 21 يوماً من الأجر الأساسي عن كل سنة من أول 5 سنوات و30 يوماً عما بعدها, بشرط سنة خدمة كاملة، وبحد أقصى إجمالي أجر سنتين.',noteEn:'Art. 51, Federal Decree-Law 33/2021: 21 days basic wage per year for the first 5 years, 30 days after; min 1 year; capped at 2 years total wage.',
-  srcAr:'وزارة الموارد البشرية والتوطين (MOHRE)',srcEn:'UAE MOHRE'},
- {id:'SA',g:'gcc',ar:'السعودية',en:'Saudi Arabia',cur:'ريال',curEn:'SAR',minYears:2,wageAr:'الأخير (شامل البدلات الثابتة)',wageEn:'last (incl. fixed allowances)',
+  noteAr: 'المادة 51 من المرسوم بقانون اتحادي 33/2021: 21 يوماً من الأجر الأساسي عن كل سنة من أول 5 سنوات و30 يوماً عما بعدها, بشرط سنة خدمة كاملة، وبحد أقصى إجمالي أجر سنتين.',noteEn:'联邦法令33/2021第51条：前5年每年21天基本工资，之后每年30天；至少满1年；总额上限为2年工资。',
+  srcAr:'وزارة الموارد البشرية والتوطين (MOHRE)',srcEn:'阿联酋MOHRE'},
+ {id:'SA',g:'gcc',ar:'السعودية',en:'沙特阿拉伯',cur:'ريال',curEn:'SAR',minYears:2,wageAr:'الأخير (شامل البدلات الثابتة)',wageEn:'最后工资（含固定津贴）',
   tiers:[[5,15],[Infinity,30]],resign:y=>y<2?0:y<5?1/3:y<10?2/3:1,cap:Infinity,
-  noteAr: 'المادتان 84 و85 من نظام العمل: نصف شهر عن كل سنة من أول 5 سنوات وشهر كامل عما بعدها. عند الاستقالة: لا شيء قبل سنتين, ثلث المكافأة من 2-5، ثلثاها من 5-10، وكاملها بعد 10 سنوات.',noteEn:'Arts. 84-85, Saudi Labor Law: half a month per year for the first 5 years, one month after. Resignation: nothing under 2 years, 1/3 for 2-5, 2/3 for 5-10, full after 10.',
-  srcAr:'وزارة الموارد البشرية والتنمية الاجتماعية (MHRSD)',srcEn:'Saudi MHRSD'},
- {id:'QA',g:'gcc',ar:'قطر',en:'Qatar',cur:'ريال',curEn:'QAR',minYears:1,wageAr:'الأساسي',wageEn:'basic',
+  noteAr: 'المادتان 84 و85 من نظام العمل: نصف شهر عن كل سنة من أول 5 سنوات وشهر كامل عما بعدها. عند الاستقالة: لا شيء قبل سنتين, ثلث المكافأة من 2-5، ثلثاها من 5-10، وكاملها بعد 10 سنوات.',noteEn:'沙特劳动法第84-85条：前5年每年半个月，之后每年一个月。辞职：不满2年无，2-5年为三分之一，5-10年为三分之二，满10年全额。',
+  srcAr:'وزارة الموارد البشرية والتنمية الاجتماعية (MHRSD)',srcEn:'沙特MHRSD'},
+ {id:'QA',g:'gcc',ar:'قطر',en:'卡塔尔',cur:'ريال',curEn:'QAR',minYears:1,wageAr:'الأساسي',wageEn:'基本工资',
   tiers:[[Infinity,21]],resign:y=>y>=1?1:0,cap:Infinity,
-  noteAr: 'المادة 54 من قانون العمل 14/2004: 3 أسابيع (21 يوماً) من الأجر عن كل سنة, بشرط سنة خدمة كاملة.',noteEn:'Art. 54, Labour Law 14/2004: three weeks wage per year of service, min 1 year.',
-  srcAr:'وزارة العمل القطرية',srcEn:'Qatar Ministry of Labour'},
- {id:'KW',g:'gcc',ar:'الكويت',en:'Kuwait',cur:'دينار',curEn:'KWD',minYears:1,wageAr:'الشهري',wageEn:'monthly',
+  noteAr: 'المادة 54 من قانون العمل 14/2004: 3 أسابيع (21 يوماً) من الأجر عن كل سنة, بشرط سنة خدمة كاملة.',noteEn:'劳动法14/2004第54条：每服务满一年支付三周工资，至少满1年。',
+  srcAr:'وزارة العمل القطرية',srcEn:'卡塔尔劳工部'},
+ {id:'KW',g:'gcc',ar:'الكويت',en:'科威特',cur:'دينار',curEn:'KWD',minYears:1,wageAr:'الشهري',wageEn:'月工资',
   tiers:[[5,15],[Infinity,30]],resign:y=>y<3?0:y<5?0.5:y<10?2/3:1,cap:548,
-  noteAr: 'المواد 51 و53 من قانون العمل 6/2010 للقطاع الخاص: 15 يوماً عن كل سنة من أول 5 سنوات وشهر عما بعدها, بحد أقصى أجر سنة ونصف. الاستقالة: لا شيء قبل 3 سنوات، النصف من 3-5، الثلثان من 5-10، والكاملة بعد 10.',noteEn:'Arts. 51 and 53, Labour Law 6/2010 (private sector): 15 days per year for first 5 years, one month after, capped at 1.5 years wage. Resignation: 0 under 3y, 1/2 for 3-5y, 2/3 for 5-10y, full after 10.',
-  srcAr:'الهيئة العامة للقوى العاملة',srcEn:'Kuwait PAM'},
- {id:'BH',g:'gcc',ar:'البحرين',en:'Bahrain',cur:'دينار',curEn:'BHD',minYears:1,wageAr:'الشهري',wageEn:'monthly',
+  noteAr: 'المواد 51 و53 من قانون العمل 6/2010 للقطاع الخاص: 15 يوماً عن كل سنة من أول 5 سنوات وشهر عما بعدها, بحد أقصى أجر سنة ونصف. الاستقالة: لا شيء قبل 3 سنوات، النصف من 3-5، الثلثان من 5-10، والكاملة بعد 10.',noteEn:'劳动法6/2010（私营部门）第51和53条：前5年每年15天，之后每年一个月，上限为1.5年工资。辞职：不满3年为0，3-5年为一半，5-10年为三分之二，满10年全额。',
+  srcAr:'الهيئة العامة للقوى العاملة',srcEn:'科威特PAM'},
+ {id:'BH',g:'gcc',ar:'البحرين',en:'巴林',cur:'دينار',curEn:'BHD',minYears:1,wageAr:'الشهري',wageEn:'月工资',
   tiers:[[3,15],[Infinity,30]],resign:y=>y>=1?1:0,cap:Infinity,
-  noteAr:'المادة 54 من قانون العمل 36/2012: نصف شهر عن كل سنة من أول 3 سنوات وشهر كامل عما بعدها (لغير المشمولين بنظام التأمينات الاجتماعية للمكافأة).',noteEn:'Art. 54, Labour Law 36/2012: half a month per year for first 3 years, one month after (for those not covered by the SIO gratuity scheme).',
-  srcAr:'هيئة تنظيم سوق العمل (LMRA)',srcEn:'Bahrain LMRA'},
- {id:'OM',g:'gcc',ar:'عُمان',en:'Oman',cur:'ريال',curEn:'OMR',minYears:1,wageAr:'الأساسي',wageEn:'basic',
+  noteAr:'المادة 54 من قانون العمل 36/2012: نصف شهر عن كل سنة من أول 3 سنوات وشهر كامل عما بعدها (لغير المشمولين بنظام التأمينات الاجتماعية للمكافأة).',noteEn:'劳动法36/2012第54条：前3年每年半个月，之后每年一个月（适用于未纳入SIO补偿计划者）。',
+  srcAr:'هيئة تنظيم سوق العمل (LMRA)',srcEn:'巴林LMRA'},
+ {id:'OM',g:'gcc',ar:'عُمان',en:'阿曼',cur:'ريال',curEn:'OMR',minYears:1,wageAr:'الأساسي',wageEn:'基本工资',
   tiers:[[Infinity,30]],resign:y=>y>=1?1:0,cap:Infinity,
-  noteAr:'قانون العمل العُماني الجديد (المرسوم السلطاني 53/2023) وتوضيح وزارة العمل 2026: لا تقل المكافأة عن شهر من الأجر الأساسي الأخير عن كل سنة مكتملة لغير المشمولين بالحماية الاجتماعية (العقود القديمة تحت القانون السابق: 15 يوماً عن أول 3 سنوات وشهر عما بعدها).',noteEn:'New Oman Labour Law (RD 53/2023) per the 2026 Ministry of Labour circular: not less than one month of the last basic wage per completed year for those not covered by social protection (legacy contracts under the old law: 15 days for the first 3 years, one month after).',
-  srcAr:'وزارة العمل العُمانية',srcEn:'Oman Ministry of Labour'},
- {id:'EG',g:'arab',ar:'مصر',en:'Egypt',cur:'جنيه',curEn:'EGP',minYears:0,wageAr:'الشامل',wageEn:'gross',
+  noteAr:'قانون العمل العُماني الجديد (المرسوم السلطاني 53/2023) وتوضيح وزارة العمل 2026: لا تقل المكافأة عن شهر من الأجر الأساسي الأخير عن كل سنة مكتملة لغير المشمولين بالحماية الاجتماعية (العقود القديمة تحت القانون السابق: 15 يوماً عن أول 3 سنوات وشهر عما بعدها).',noteEn:'阿曼新劳动法（皇家法令53/2023）及劳工部2026年通函：未纳入社会保障者每满一年不少于最后基本工资的一个月工资（旧法合同：前3年15天，之后一个月）。',
+  srcAr:'وزارة العمل العُمانية',srcEn:'阿曼劳工部'},
+ {id:'EG',g:'arab',ar:'مصر',en:'埃及',cur:'جنيه',curEn:'EGP',minYears:0,wageAr:'الشامل',wageEn:'全额工资',
   tiers:[[Infinity,45]],resign:y=>0,cap:Infinity,employerOnly:true,
-  noteAr: 'لا توجد مكافأة نهاية خدمة عامة للعقود غير المحددة (يغطيها التأمين الاجتماعي بقانون 148/2019). الحساب هنا لتعويض الفصل التعسفي وفق المادة 53 من قانون العمل 12/2003: شهر ونصف عن كل سنة بحد أدنى شهرين, وليس عند الاستقالة.',noteEn:'No general end-of-service gratuity for indefinite contracts (covered by Social Insurance Law 148/2019). Shown: unfair-dismissal indemnity, Art. 53 Labour Law 12/2003: 1.5 months per year, min 2 months; not due on resignation.',
-  srcAr:'قانون العمل المصري 12/2003',srcEn:'Egyptian Labour Law 12/2003'},
- {id:'JO',g:'arab',ar:'الأردن',en:'Jordan',cur:'دينار',curEn:'JOD',minYears:1,wageAr:'الأخير',wageEn:'last',
+  noteAr: 'لا توجد مكافأة نهاية خدمة عامة للعقود غير المحددة (يغطيها التأمين الاجتماعي بقانون 148/2019). الحساب هنا لتعويض الفصل التعسفي وفق المادة 53 من قانون العمل 12/2003: شهر ونصف عن كل سنة بحد أدنى شهرين, وليس عند الاستقالة.',noteEn:'无固定期限合同无一般性服务终止补偿（由社会保险法148/2019覆盖）。此处显示：不当解雇赔偿，劳动法12/2003第53条：每年1.5个月，最低2个月；辞职不享有。',
+  srcAr:'قانون العمل المصري 12/2003',srcEn:'埃及劳动法12/2003'},
+ {id:'JO',g:'arab',ar:'الأردن',en:'约旦',cur:'دينار',curEn:'JOD',minYears:1,wageAr:'الأخير',wageEn:'最后工资',
   tiers:[[Infinity,30]],resign:y=>y>=1?1:0,cap:Infinity,
-  noteAr:'لغير الخاضعين للضمان الاجتماعي: مكافأة شهر عن كل سنة خدمة وفق قانون العمل الأردني. من يشملهم الضمان يحصلون على مكافأتهم من مؤسسة الضمان.',noteEn:'For those not covered by Social Security: one month per year of service (Jordanian Labour Law). SSC-covered workers receive it from the SSC.',
-  srcAr:'وزارة العمل الأردنية',srcEn:'Jordan Ministry of Labour'},
- {id:'LB',g:'arab',ar:'لبنان',en:'Lebanon',cur:'ليرة',curEn:'LBP',minYears:1,wageAr:'الأخير',wageEn:'last',
+  noteAr:'لغير الخاضعين للضمان الاجتماعي: مكافأة شهر عن كل سنة خدمة وفق قانون العمل الأردني. من يشملهم الضمان يحصلون على مكافأتهم من مؤسسة الضمان.',noteEn:'未参加社会保险者：每服务一年支付一个月（约旦劳动法）。参保人员由社保机构支付。',
+  srcAr:'وزارة العمل الأردنية',srcEn:'约旦劳工部'},
+ {id:'LB',g:'arab',ar:'لبنان',en:'黎巴嫩',cur:'ليرة',curEn:'LBP',minYears:1,wageAr:'الأخير',wageEn:'最后工资',
   tiers:[[Infinity,30]],resign:y=>y<1?0:y>=20?1:0.5,cap:Infinity,
-  noteAr: 'تعويض نهاية الخدمة شهر عن كل سنة (نظام الضمان الاجتماعي 1963). عند ترك العمل قبل 20 سنة يخفض التعويض بين 50% و85% حسب المدة, حسبنا هنا 50% كتقدير متحفظ. راجع الصندوق الوطني للضمان.',noteEn: 'End-of-service indemnity: one month of last wage per year (NSSF scheme, 1963). Leaving before 20 years reduces it to 50-85% by service length, we estimate 50%. Verify with the NSSF.',
-  srcAr:'الصندوق الوطني للضمان الاجتماعي',srcEn:'Lebanon NSSF'},
- {id:'MA',g:'arab',ar:'المغرب',en:'Morocco',cur:'درهم',curEn:'MAD',minYears:0.5,wageAr:'الشهري',wageEn:'monthly',
+  noteAr: 'تعويض نهاية الخدمة شهر عن كل سنة (نظام الضمان الاجتماعي 1963). عند ترك العمل قبل 20 سنة يخفض التعويض بين 50% و85% حسب المدة, حسبنا هنا 50% كتقدير متحفظ. راجع الصندوق الوطني للضمان.',noteEn:'服务终止补偿：每年支付最后工资的一个月工资（NSSF计划，1963年）。不满20年离职按比例降至50-85%，此处按50%估算。请向NSSF核实。',
+  srcAr:'الصندوق الوطني للضمان الاجتماعي',srcEn:'黎巴嫩NSSF'},
+ {id:'MA',g:'arab',ar:'المغرب',en:'摩洛哥',cur:'درهم',curEn:'MAD',minYears:0.5,wageAr:'الشهري',wageEn:'月工资',
   tiers:[[5,12],[10,18],[15,24],[Infinity,30]],resign:y=>0,cap:Infinity,employerOnly:true,
-  noteAr: 'تعويض الفصل وفق مدونة الشغل: 96 ساعة (12 يوماً) عن كل سنة من أول 5, ثم 144 ساعة (18 يوماً) حتى 10، ثم 192 ساعة (24 يوماً) حتى 15، ثم 240 ساعة (30 يوماً) بعدها. يستحق بعد 6 أشهر وعند الفصل فقط.',noteEn:'Dismissal indemnity (Code du travail): 96h (12d)/yr first 5y, 144h (18d) to 10y, 192h (24d) to 15y, 240h (30d) after; due after 6 months and on dismissal only.',
-  srcAr:'مدونة الشغل المغربية',srcEn:'Moroccan Labour Code'},
- {id:'DZ',g:'arab',ar:'الجزائر',en:'Algeria',cur:'دينار',curEn:'DZD',minYears:0,wageAr:'الشهري',wageEn:'monthly',
+  noteAr: 'تعويض الفصل وفق مدونة الشغل: 96 ساعة (12 يوماً) عن كل سنة من أول 5, ثم 144 ساعة (18 يوماً) حتى 10، ثم 192 ساعة (24 يوماً) حتى 15، ثم 240 ساعة (30 يوماً) بعدها. يستحق بعد 6 أشهر وعند الفصل فقط.',noteEn:'解雇赔偿（劳动法典）：前5年每年96小时（12天），至10年每年144小时（18天），至15年每年192小时（24天），之后每年240小时（30天）；满6个月且仅解雇时享有。',
+  srcAr:'مدونة الشغل المغربية',srcEn:'摩洛哥劳动法典'},
+ {id:'DZ',g:'arab',ar:'الجزائر',en:'阿尔及利亚',cur:'دينار',curEn:'DZD',minYears:0,wageAr:'الشهري',wageEn:'月工资',
   tiers:[[Infinity,15]],resign:y=>0,cap:Infinity,employerOnly:true,
-  noteAr: 'تعويض التسريح وفق القانون 90-11: 15 يوماً عن كل سنة عمل, ولا يستحق عند الاستقالة أو الخطأ الجسيم.',noteEn:'Redundancy indemnity (Law 90-11): 15 days per year of service; not due on resignation or gross misconduct.',
-  srcAr:'قانون علاقات العمل الجزائري 90-11',srcEn:'Algerian Law 90-11'},
- {id:'TN',g:'arab',ar:'تونس',en:'Tunisia',cur:'دينار',curEn:'TND',minYears:0,wageAr:'الشهري',wageEn:'monthly',
+  noteAr: 'تعويض التسريح وفق القانون 90-11: 15 يوماً عن كل سنة عمل, ولا يستحق عند الاستقالة أو الخطأ الجسيم.',noteEn:'裁员赔偿（90-11号法）：每服务一年15天；辞职或严重过失不享有。',
+  srcAr:'قانون علاقات العمل الجزائري 90-11',srcEn:'阿尔及利亚90-11号法'},
+ {id:'TN',g:'arab',ar:'تونس',en:'突尼斯',cur:'دينار',curEn:'TND',minYears:0,wageAr:'الشهري',wageEn:'月工资',
   tiers:[[Infinity,12]],resign:y=>0,cap:Infinity,employerOnly:true,
-  noteAr: 'تعويض الفصل لأسباب اقتصادية/تقنية وفق مجلة الشغل: يوم عن كل شهر عمل بحد أقصى 12 شهراً في بعض الأحكام. تقدير مبسط, راجع مكتب التشغيل.',noteEn: 'Economic-dismissal indemnity (Code du travail): one day per month of service, with caps in some provisions. Simplified estimate, verify with ANETI.',
-  srcAr:'مجلة الشغل التونسية',srcEn:'Tunisian Labour Code'},
- {id:'IQ',g:'arab',ar:'العراق',en:'Iraq',cur:'دينار',curEn:'IQD',minYears:1,wageAr:'الشهري',wageEn:'monthly',
+  noteAr: 'تعويض الفصل لأسباب اقتصادية/تقنية وفق مجلة الشغل: يوم عن كل شهر عمل بحد أقصى 12 شهراً في بعض الأحكام. تقدير مبسط, راجع مكتب التشغيل.',noteEn:'经济性解雇赔偿（劳动法典）：每服务一个月支付一天，部分条款有上限。为简化估算，请向ANETI核实。',
+  srcAr:'مجلة الشغل التونسية',srcEn:'突尼斯劳动法典'},
+ {id:'IQ',g:'arab',ar:'العراق',en:'伊拉克',cur:'دينار',curEn:'IQD',minYears:1,wageAr:'الشهري',wageEn:'月工资',
   tiers:[[Infinity,14]],resign:y=>y>=1?1:0,cap:Infinity,
-  noteAr:'قانون العمل العراقي 37/2015: تعويض أسبوعين عن كل سنة لغير المشمولين بقانون التقاعد والضمان الاجتماعي. من يشملهم الضمان يتقاضون حقوقهم من المؤسسة.',noteEn:'Iraqi Labour Law 37/2015: two weeks per year for those not covered by the pension/social security law; covered workers receive benefits from the fund.',
-  srcAr:'وزارة العمل والشؤون الاجتماعية العراقية',srcEn:'Iraq MOLSA'},
- {id:'IN',g:'world',ar:'الهند',en:'India',cur:'روبية',curEn:'INR',minYears:5,wageAr:'الأخير (أساسي + بدل غلاء)',wageEn:'last (basic + DA)',
+  noteAr:'قانون العمل العراقي 37/2015: تعويض أسبوعين عن كل سنة لغير المشمولين بقانون التقاعد والضمان الاجتماعي. من يشملهم الضمان يتقاضون حقوقهم من المؤسسة.',noteEn:'伊拉克劳动法37/2015：未纳入退休/社会保险法者每年两周；参保人员由基金支付。',
+  srcAr:'وزارة العمل والشؤون الاجتماعية العراقية',srcEn:'伊拉克MOLSA'},
+ {id:'IN',g:'world',ar:'الهند',en:'印度',cur:'روبية',curEn:'INR',minYears:5,wageAr:'الأخير (أساسي + بدل غلاء)',wageEn:'最后工资（基本+物价津贴）',
   tiers:[[Infinity,15]],resign:y=>y>=5?1:0,cap:Infinity,divisor:26,
-  noteAr: 'قانون مكافأة نهاية الخدمة 1972: 15 يوماً من الأجر عن كل سنة مكتملة بعد 5 سنوات خدمة, بقسمة الشهر على 26 يوم عمل. يسري على المنشآت التي بها 10 موظفين فأكثر.',noteEn:'Payment of Gratuity Act 1972: 15 days wages per completed year after 5 years service, month counted as 26 working days; applies to establishments with 10+ employees.',
-  srcAr:'وزارة العمل والتوظيف الهندية',srcEn:'India Ministry of Labour'},
- {id:'TR',g:'world',ar:'تركيا',en:'Turkey',cur:'ليرة',curEn:'TRY',minYears:1,wageAr:'الشامل الأخير',wageEn:'last gross',
+  noteAr: 'قانون مكافأة نهاية الخدمة 1972: 15 يوماً من الأجر عن كل سنة مكتملة بعد 5 سنوات خدمة, بقسمة الشهر على 26 يوم عمل. يسري على المنشآت التي بها 10 موظفين فأكثر.',noteEn:'1972年酬金支付法：服务满5年后每满一年支付15天工资，一个月按26个工作日计；适用于10名以上员工的机构。',
+  srcAr:'وزارة العمل والتوظيف الهندية',srcEn:'印度劳工部'},
+ {id:'TR',g:'world',ar:'تركيا',en:'土耳其',cur:'ليرة',curEn:'TRY',minYears:1,wageAr:'الشامل الأخير',wageEn:'最后全额工资',
   tiers:[[Infinity,30]],resign:y=>0,cap:Infinity,employerOnly:true,
-  noteAr: 'تعويض نهاية الخدمة (kıdem tazminatı) وفق المادة 14 من قانون العمل 1475: 30 يوماً عن كل سنة بشرط سنة كاملة, وبسقف أعلى يُحدَّث دورياً، ويستحق أساساً عند الفصل أو التقاعد.',noteEn:'Severance pay (Art. 14, Law 1475): 30 days per year, min 1 year, subject to a periodically updated ceiling; mainly due on dismissal or retirement.',
-  srcAr:'وزارة العمل والضمان الاجتماعي التركية',srcEn:'Turkey ÇSGB'},
- {id:'ID',g:'world',ar:'إندونيسيا',en:'Indonesia',cur:'روبية',curEn:'IDR',minYears:0,wageAr:'الشهري',wageEn:'monthly',
+  noteAr: 'تعويض نهاية الخدمة (kıdem tazminatı) وفق المادة 14 من قانون العمل 1475: 30 يوماً عن كل سنة بشرط سنة كاملة, وبسقف أعلى يُحدَّث دورياً، ويستحق أساساً عند الفصل أو التقاعد.',noteEn:'离职补偿（1475号法第14条）：每年30天，至少满1年，受定期调整的上限约束；主要于解雇或退休时支付。',
+  srcAr:'وزارة العمل والضمان الاجتماعي التركية',srcEn:'土耳其ÇSGB'},
+ {id:'ID',g:'world',ar:'إندونيسيا',en:'印度尼西亚',cur:'روبية',curEn:'IDR',minYears:0,wageAr:'الشهري',wageEn:'月工资',
   months:[[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[Infinity,9]],resign:y=>0,cap:Infinity,employerOnly:true,
-  noteAr: 'تعويض إنهاء الخدمة وفق PP 35/2021: من شهر إلى 9 أشهر حسب سنوات الخدمة, وتضرب النسبة حسب سبب الإنهاء (0.5 إلى 2). حسبنا النسبة الكاملة (1)، راجع الوزارة.',noteEn:'Severance per PP 35/2021: 1-9 months by years of service, multiplied by a 0.5-2 factor by termination cause; we show factor 1. Verify with the Ministry of Manpower.',
-  srcAr:'وزارة القوى العاملة الإندونيسية',srcEn:'Indonesia Kemnaker'},
- {id:'PK',g:'world',ar:'باكستان',en:'Pakistan',cur:'روبية',curEn:'PKR',minYears:1,wageAr:'الأخير',wageEn:'last',
+  noteAr: 'تعويض إنهاء الخدمة وفق PP 35/2021: من شهر إلى 9 أشهر حسب سنوات الخدمة, وتضرب النسبة حسب سبب الإنهاء (0.5 إلى 2). حسبنا النسبة الكاملة (1)، راجع الوزارة.',noteEn:'按PP 35/2021赔偿：按服务年限1-9个月，再按终止原因乘以0.5-2系数；此处按系数1计算。请向人力部核实。',
+  srcAr:'وزارة القوى العاملة الإندونيسية',srcEn:'印尼人力部 (Kemnaker)'},
+ {id:'PK',g:'world',ar:'باكستان',en:'巴基斯坦',cur:'روبية',curEn:'PKR',minYears:1,wageAr:'الأخير',wageEn:'最后工资',
   tiers:[[Infinity,30]],resign:y=>y>=1?1:0,cap:Infinity,
-  noteAr:'الأمر الدائري 12(6) من أمر 1968: 30 يوماً من الأجر عن كل سنة مكتملة (أو جزء يتجاوز 6 أشهر) عند عدم وجود صندوق ادخار مؤهل.',noteEn:'Standing Order 12(6), Ordinance 1968: 30 days wages per completed year (or part over 6 months) where no qualifying provident fund exists.',
-  srcAr:'قوانين العمل الباكستانية',srcEn:'Pakistan labour law'},
- {id:'BD',g:'world',ar:'بنغلاديش',en:'Bangladesh',cur:'تاكا',curEn:'BDT',minYears:1,wageAr:'الأساسي الأخير',wageEn:'last basic',
+  noteAr:'الأمر الدائري 12(6) من أمر 1968: 30 يوماً من الأجر عن كل سنة مكتملة (أو جزء يتجاوز 6 أشهر) عند عدم وجود صندوق ادخار مؤهل.',noteEn:'1968年条例第12(6)号常规命令：每满一年（或超过6个月的部分）支付30天工资，前提是没有合格的公积金。',
+  srcAr:'قوانين العمل الباكستانية',srcEn:'巴基斯坦劳动法'},
+ {id:'BD',g:'world',ar:'بنغلاديش',en:'孟加拉国',cur:'تاكا',curEn:'BDT',minYears:1,wageAr:'الأساسي الأخير',wageEn:'最后基本工资',
   tiers:[[Infinity,30]],resign:y=>y<5?0:y<10?0.5:1,cap:Infinity,
-  noteAr: 'قانون العمل 2006 (المادتان 26-27): عند الإنهاء 30 يوماً عن كل سنة بعد سنة خدمة. عند الاستقالة: لا شيء قبل 5 سنوات, 15 يوماً من 5-10، و30 يوماً بعد 10.',noteEn:'Labour Act 2006 (ss. 26-27): on termination 30 days per year after 1 year. On resignation: none under 5y, 15 days for 5-10y, 30 days after 10.',
-  srcAr:'وزارة العمل والتوظيف البنغلاديشية',srcEn:'Bangladesh MoLE'},
- {id:'LK',g:'world',ar:'سريلانكا',en:'Sri Lanka',cur:'روبية',curEn:'LKR',minYears:5,wageAr:'الأخير',wageEn:'last',
+  noteAr: 'قانون العمل 2006 (المادتان 26-27): عند الإنهاء 30 يوماً عن كل سنة بعد سنة خدمة. عند الاستقالة: لا شيء قبل 5 سنوات, 15 يوماً من 5-10، و30 يوماً بعد 10.',noteEn:'2006年劳动法（第26-27条）：解雇时满1年后每年30天。辞职：不满5年无，5-10年每年15天，满10年每年30天。',
+  srcAr:'وزارة العمل والتوظيف البنغلاديشية',srcEn:'孟加拉国MoLE'},
+ {id:'LK',g:'world',ar:'سريلانكا',en:'斯里兰卡',cur:'روبية',curEn:'LKR',minYears:5,wageAr:'الأخير',wageEn:'最后工资',
   tiers:[[Infinity,15]],resign:y=>y>=5?1:0,cap:Infinity,
-  noteAr: 'قانون مكافأة نهاية الخدمة 1983: نصف شهر عن كل سنة مكتملة بعد 5 سنوات, للمنشآت التي بها 15 موظفاً فأكثر.',noteEn:'Payment of Gratuity Act 1983: half a month per completed year after 5 years; establishments with 15+ employees.',
-  srcAr:'وزارة العمل السريلانكية',srcEn:'Sri Lanka labour dept'},
- {id:'NP',g:'world',ar:'نيبال',en:'Nepal',cur:'روبية',curEn:'NPR',minYears:0,wageAr:'الأساسي',wageEn:'basic',
+  noteAr: 'قانون مكافأة نهاية الخدمة 1983: نصف شهر عن كل سنة مكتملة بعد 5 سنوات, للمنشآت التي بها 15 موظفاً فأكثر.',noteEn:'1983年酬金支付法：满5年后每满一年支付半个月；适用于15名以上员工的机构。',
+  srcAr:'وزارة العمل السريلانكية',srcEn:'斯里兰卡劳工部门'},
+ {id:'NP',g:'world',ar:'نيبال',en:'尼泊尔',cur:'روبية',curEn:'NPR',minYears:0,wageAr:'الأساسي',wageEn:'基本工资',
   tiers:[[Infinity,30]],resign:y=>1,cap:Infinity,
-  noteAr: 'قانون العمل 2074 (المادة 53): 8.33% من الأجر الأساسي شهرياً (ما يعادل شهراً عن كل سنة) منذ اليوم الأول, يودع في صندوق المكافآت.',noteEn:'Labour Act 2074 (s. 53): 8.33% of basic remuneration monthly (equivalent to one month per year) from day one, deposited to the gratuity fund.',
-  srcAr:'وزارة العمل النيبالية',srcEn:'Nepal MoLESS'},
- {id:'PH',g:'world',ar:'الفلبين',en:'Philippines',cur:'بيزو',curEn:'PHP',minYears:0,wageAr:'الشهري',wageEn:'monthly',
+  noteAr: 'قانون العمل 2074 (المادة 53): 8.33% من الأجر الأساسي شهرياً (ما يعادل شهراً عن كل سنة) منذ اليوم الأول, يودع في صندوق المكافآت.',noteEn:'2074年劳动法（第53条）：自第一天起每月存入基本报酬的8.33%（相当于每年一个月）至酬金基金。',
+  srcAr:'وزارة العمل النيبالية',srcEn:'尼泊尔MoLESS'},
+ {id:'PH',g:'world',ar:'الفلبين',en:'菲律宾',cur:'بيزو',curEn:'PHP',minYears:0,wageAr:'الشهري',wageEn:'月工资',
   tiers:[[Infinity,30]],resign:y=>0,cap:Infinity,employerOnly:true,minOneMonth:true,round6:true,phBranches:true,
-  noteAr: 'تعويض الفصل وفق قانون العمل (المادة 298): شهر عن كل سنة عند التسريح للوفورات أو الآلات الموفرة للعمالة (redundancy)، ونصف شهر عن كل سنة عند تقليص العمالة أو الإغلاق دون خسائر جسيمة، وبحد أدنى شهر لكل حالة. لا تعويض قانوني عام عند الاستقالة. الحد الأدنى شهر، وكسر السنة 6 أشهر فأكثر يُحسب سنة كاملة.',noteEn:'Separation pay (Art. 298): one month per year for redundancy or labor-saving devices, half a month per year for retrenchment or closure not due to serious losses, each with a one-month minimum; no general statutory pay on resignation. Minimum one month; a fraction of 6 months or more counts as a full year.',
-  srcAr:'وزارة العمل والتوظيف الفلبينية',srcEn:'Philippines DOLE'}
+  noteAr: 'تعويض الفصل وفق قانون العمل (المادة 298): شهر عن كل سنة عند التسريح للوفورات أو الآلات الموفرة للعمالة (redundancy)، ونصف شهر عن كل سنة عند تقليص العمالة أو الإغلاق دون خسائر جسيمة، وبحد أدنى شهر لكل حالة. لا تعويض قانوني عام عند الاستقالة. الحد الأدنى شهر، وكسر السنة 6 أشهر فأكثر يُحسب سنة كاملة.',noteEn:'遣散费（第298条）：因冗余或节省人力的设备每年支付一个月，因裁员或非严重亏损关闭每年支付半个月，两者均以一个月为最低；辞职无法定一般补偿。最低一个月；满6个月的零头按整年计。',
+  srcAr:'وزارة العمل والتوظيف الفلبينية',srcEn:'菲律宾DOLE'}
 ];
-const GROUPS={gcc:{ar:'دول الخليج',en:'GCC'},arab:{ar:'دول عربية أخرى',en:'Other Arab countries'},world:{ar:'دول أخرى حول العالم',en:'Other countries'}};
-let lang='en';
+const GROUPS={gcc:{ar:'دول الخليج',en:'海湾国家'},arab:{ar:'دول عربية أخرى',en:'其他阿拉伯国家'},world:{ar:'دول أخرى حول العالم',en:'其他国家'}};
+let lang='zh';
 const $=id=>document.getElementById(id);
 const sel=$('country');
 ['gcc','arab','world'].forEach(g=>{
@@ -212,42 +212,42 @@ const sel=$('country');
 });
 function renderLabels(){
   const t=lang==='ar';
-  document.documentElement.lang=t?'ar':'en';document.documentElement.dir=t?'rtl':'ltr';
-  $('langToggle').textContent=t?'English':'العربية';
-  $('tTitle').textContent=t?'حاسبة مكافأة نهاية الخدمة':'End of Service Gratuity Calculator';
-  $('tSub').textContent=t?'تقدير استرشادي وفق قانون العمل في كل دولة، لا يغني عن المصدر الرسمي أو الاستشارة القانونية': 'Indicative estimate per each country labour law, not a substitute for the official source or legal advice';
-  $('tCountry').textContent=t?'الدولة':'Country';
-  $('tStart').textContent=t?'تاريخ بداية العمل':'Start date';
-  $('tEnd').textContent=t?'تاريخ نهاية العمل':'End date';
-  $('tUnpaid').textContent=t?'أيام الإجازات غير المدفوعة (تُستبعد)':'Unpaid leave days (excluded)';
-  $('tTermType').textContent=t?'سبب انتهاء العلاقة':'Reason for ending';
-  $('tEmployer').textContent=t?'نوع جهة العمل':'Employer type';
-  $('oPrivate').textContent=t?'قطاع خاص (قانون العمل الاتحادي)':'Private sector (federal labour law)';
-  $('oGov').textContent=t?'حكومي (اتحادي أو محلي)':'Government (federal/local)';
-  $('oDifc').textContent=t?'مركز دبي المالي العالمي (DIFC)':'DIFC (Dubai International Financial Centre)';
-  $('oAdgm').textContent=t?'سوق أبوظبي العالمي (ADGM)':'ADGM (Abu Dhabi Global Market)';
-  $('tPension').textContent=t?'التغطية التقاعدية':'Pension coverage';
-  $('oExpat').textContent=t?'غير مشمول بمعاش تقاعدي (مقيم)':'Not under a UAE pension (expatriate)';
-  $('oGpssa').textContent=t?'مشمول بالتأمينات والمعاشات (مواطن)':'Under GPSSA pension (UAE/GCC national)';
-  $('tWorkType').textContent=t?'نوع الدوام':'Work pattern';
-  $('oFull').textContent=t?'دوام كامل':'Full-time';
-  $('oPart').textContent=t?'دوام جزئي':'Part-time';
-  $('tPtPct').textContent=t?'نسبة ساعات العمل من الدوام الكامل (%)':'Working hours as % of full-time';
-  $('oEmployer').textContent=t?'إنهاء من صاحب العمل / انتهاء العقد':'Employer termination / contract end';
-  $('oResign').textContent=t?'استقالة':'Resignation';
-  $('tPhReason').textContent=t?'سبب إنهاء العلاقة (الفلبين، المادة 298)':'Reason for ending (Philippines, Art. 298)';
-  $('calc').textContent=t?'احسب المكافأة':'Calculate';
-  $('tResultLabel').textContent=t?'المكافأة التقديرية':'Estimated gratuity';
+  document.documentElement.lang=t?'ar':'zh';document.documentElement.dir=t?'rtl':'ltr';
+  var lt=$('langToggle');if(lt)lt.textContent=t?'中文':'العربية';
+  $('tTitle').textContent=t?'حاسبة مكافأة نهاية الخدمة':'服务终止补偿金计算器';
+  $('tSub').textContent=t?'تقدير استرشادي وفق قانون العمل في كل دولة، لا يغني عن المصدر الرسمي أو الاستشارة القانونية':'根据各国劳动法的参考估算，不能替代官方来源或法律意见';
+  $('tCountry').textContent=t?'الدولة':'国家';
+  $('tStart').textContent=t?'تاريخ بداية العمل':'开始日期';
+  $('tEnd').textContent=t?'تاريخ نهاية العمل':'结束日期';
+  $('tUnpaid').textContent=t?'أيام الإجازات غير المدفوعة (تُستبعد)':'无薪假期天数（不计入）';
+  $('tTermType').textContent=t?'سبب انتهاء العلاقة':'终止原因';
+  $('tEmployer').textContent=t?'نوع جهة العمل':'雇主类型';
+  $('oPrivate').textContent=t?'قطاع خاص (قانون العمل الاتحادي)':'私营部门（联邦劳动法）';
+  $('oGov').textContent=t?'حكومي (اتحادي أو محلي)':'政府（联邦/地方）';
+  $('oDifc').textContent=t?'مركز دبي المالي العالمي (DIFC)':'DIFC（迪拜国际金融中心）';
+  $('oAdgm').textContent=t?'سوق أبوظبي العالمي (ADGM)':'ADGM（阿布扎比全球市场）';
+  $('tPension').textContent=t?'التغطية التقاعدية':'养老金覆盖';
+  $('oExpat').textContent=t?'غير مشمول بمعاش تقاعدي (مقيم)':'不享受阿联酋养老金（外籍）';
+  $('oGpssa').textContent=t?'مشمول بالتأمينات والمعاشات (مواطن)':'享受GPSSA养老金（阿联酋/海合会国民）';
+  $('tWorkType').textContent=t?'نوع الدوام':'工作类型';
+  $('oFull').textContent=t?'دوام كامل':'全职';
+  $('oPart').textContent=t?'دوام جزئي':'兼职';
+  $('tPtPct').textContent=t?'نسبة ساعات العمل من الدوام الكامل (%)':'工作时间占全职的百分比（%）';
+  $('oEmployer').textContent=t?'إنهاء من صاحب العمل / انتهاء العقد':'雇主终止 / 合同到期';
+  $('oResign').textContent=t?'استقالة':'辞职';
+  $('tPhReason').textContent=t?'سبب إنهاء العلاقة (الفلبين، المادة 298)':'终止原因（菲律宾，第298条）';
+  $('calc').textContent=t?'احسب المكافأة':'计算';
+  $('tResultLabel').textContent=t?'المكافأة التقديرية':'估算补偿金';
   sel.querySelectorAll('optgroup').forEach((og,i)=>{og.label=t?Object.values(GROUPS)[i].ar:Object.values(GROUPS)[i].en;});
   COUNTRIES.forEach(c=>{const o=sel.querySelector('option[value="'+c.id+'"]');if(o)o.textContent=t?c.ar:c.en;});
   updateWage();
 }
 function cur(){return COUNTRIES.find(c=>c.id===sel.value)||COUNTRIES[0];}
-function updateWage(){const c=cur();const ph=c.id==='PH';$('aeWrap').style.display=c.id==='AE'?'block':'none';$('aeWrap').style.display=c.id==='AE'?'block':'none';$('phWrap').style.display=ph?'block':'none';$('tTermType').style.display=ph?'none':'';$('termType').style.display=ph?'none':'';$('tWageType').textContent=lang==='ar'?c.wageAr:c.wageEn;$('tCur').textContent='('+(lang==='ar'?c.cur:c.curEn)+')';
-  $('tNote').textContent=(lang==='ar'?c.noteAr:c.noteEn)+'\n'+(lang==='ar'?'المصدر: ':'Source: ')+(lang==='ar'?c.srcAr:c.srcEn)+(lang==='ar'?'، آخر تحقق: 30 نوفمبر 2026.': ', last verified: Nov 30, 2026.')+'\n'+(lang==='ar'?'الدول المشمولة: كل دول الخليج + مصر والأردن ولبنان والمغرب والجزائر وتونس والعراق + الهند وتركيا وإندونيسيا وباكستان وبنغلاديش وسريلانكا ونيبال والفلبين.':'Covered: all GCC + Egypt, Jordan, Lebanon, Morocco, Algeria, Tunisia, Iraq + India, Turkey, Indonesia, Pakistan, Bangladesh, Sri Lanka, Nepal, Philippines.');}
+function updateWage(){const c=cur();const ph=c.id==='PH';$('aeWrap').style.display=c.id==='AE'?'block':'none';$('phWrap').style.display=ph?'block':'none';$('tTermType').style.display=ph?'none':'';$('termType').style.display=ph?'none':'';$('tWageType').textContent=lang==='ar'?c.wageAr:c.wageEn;$('tCur').textContent='('+(lang==='ar'?c.cur:c.curEn)+')';
+  $('tNote').textContent=(lang==='ar'?c.noteAr:c.noteEn)+'\n'+(lang==='ar'?'المصدر: ':'来源：')+(lang==='ar'?c.srcAr:c.srcEn)+(lang==='ar'?'، آخر تحقق: 30 نوفمبر 2026.':'，最近核实：2026年11月30日。')+'\n'+(lang==='ar'?'الدول المشمولة: كل دول الخليج + مصر والأردن ولبنان والمغرب والجزائر وتونس والعراق + الهند وتركيا وإندونيسيا وباكستان وبنغلاديش وسريلانكا ونيبال والفلبين.':'覆盖范围：全部海合会国家 + 埃及、约旦、黎巴嫩、摩洛哥、阿尔及利亚、突尼斯、伊拉克 + 印度、土耳其、印度尼西亚、巴基斯坦、孟加拉国、斯里兰卡、尼泊尔、菲律宾。');}
 function fmt(n){return n.toLocaleString('en',{maximumFractionDigits:2});}
-const AE_STR={'ae-government':['موظفو القطاع الحكومي (الاتحادي أو المحلي) يخضعون لتشريعات التقاعد والمعاشات الخاصة بهم، وليس للمادة 51 من قانون العمل الاتحادي؛ هذه الحاسبة للقطاع الخاص فقط. راجع جهة عملك أو الهيئة العامة للمعاشات والتأمينات الاجتماعية (gpssa.gov.ae).','Government employees (federal or local) fall under their own pension legislation, not Article 51 of the federal Labour Law; this calculator covers the private sector only. Check with your employer or GPSSA (gpssa.gov.ae).'],'ae-difc':['يعمل مركز دبي المالي العالمي (DIFC) بقانون توظيف خاص: حل نظام الادخار DEWS (مساهمات شهرية من صاحب العمل في خطة ادخار مهني) محل مكافأة نهاية الخدمة التقليدية، وفق الموقع الرسمي لمركز دبي المالي العالمي (difc.com). هذه الحاسبة لا تغطي موظفي DIFC.','DIFC has its own employment law: the DEWS workplace savings scheme (monthly employer contributions to a savings plan) has replaced the traditional end-of-service gratuity, per the official DIFC site (difc.com). This calculator does not cover DIFC employees.'],'ae-adgm':['لسوق أبوظبي العالمي (ADGM) لوائح توظيف خاصة (Employment Regulations 2024) وقاعدة مختلفة لاحتساب مكافأة نهاية الخدمة (اليوم = الأجر الأساسي ÷ 365)، وفق دليل القواعد الرسمي للسوق. هذه الحاسبة لا تغطي موظفي ADGM؛ راجع adgm.com.','ADGM has its own Employment Regulations (2024) and a different gratuity basis (one day = basic wage ÷ 365), per its official rulebook. This calculator does not cover ADGM employees; see adgm.com.'],'ae-pension':['وفق البوابة الرسمية لحكومة الإمارات (u.ae)، يحصل مواطنو الدولة العاملون في القطاع الخاص على مستحقات نهاية الخدمة وفق تشريعات المعاشات والتأمينات الاجتماعية (المرسوم بقانون اتحادي 57/2023) وليس وفق المادة 51 من قانون العمل. راجع الهيئة العامة للمعاشات والتأمينات الاجتماعية (gpssa.gov.ae).','Per the UAE Government portal (u.ae), UAE nationals working in the private sector receive end-of-service benefits under the pension and social security legislation (Federal Decree-Law 57/2023), not under Article 51 of the Labour Law. See GPSSA (gpssa.gov.ae).']};
-const L={invalidInput:'Enter a salary greater than zero and valid dates with the end after the start.',invalidPart:'Enter a part-time percentage between 1 and 100.',phYears:'Counted years (6+ months = 1 year): ',years:'Years: ',cap:'Cap applied.',minmonth:'Minimum one month applied.',resignfactor:'Resignation factor: ',partfactor:'Part-time factor (Art. 30, Cabinet Resolution 1/2022): '};
+const AE_STR={'ae-government':['موظفو القطاع الحكومي (الاتحادي أو المحلي) يخضعون لتشريعات التقاعد والمعاشات الخاصة بهم، وليس للمادة 51 من قانون العمل الاتحادي؛ هذه الحاسبة للقطاع الخاص فقط. راجع جهة عملك أو الهيئة العامة للمعاشات والتأمينات الاجتماعية (gpssa.gov.ae).','政府雇员（联邦或地方）适用其自身的养老金法规，而非联邦劳动法第51条；本计算器仅适用于私营部门。请咨询您的雇主或GPSSA（gpssa.gov.ae）。'],'ae-difc':['يعمل مركز دبي المالي العالمي (DIFC) بقانون توظيف خاص: حل نظام الادخار DEWS (مساهمات شهرية من صاحب العمل في خطة ادخار مهني) محل مكافأة نهاية الخدمة التقليدية، وفق الموقع الرسمي لمركز دبي المالي العالمي (difc.com). هذه الحاسبة لا تغطي موظفي DIFC.','DIFC有独立的就业法：根据DIFC官网（difc.com），DEWS工作场所储蓄计划（雇主每月缴款）已取代传统的服务终止补偿。本计算器不适用于DIFC雇员。'],'ae-adgm':['لسوق أبوظبي العالمي (ADGM) لوائح توظيف خاصة (Employment Regulations 2024) وقاعدة مختلفة لاحتساب مكافأة نهاية الخدمة (اليوم = الأجر الأساسي ÷ 365)، وفق دليل القواعد الرسمي للسوق. هذه الحاسبة لا تغطي موظفي ADGM؛ راجع adgm.com.','ADGM有独立的就业条例（2024）和不同的补偿计算基准（一天 = 基本工资 ÷ 365），以其官方规则手册为准。本计算器不适用于ADGM雇员；请参见adgm.com。'],'ae-pension':['وفق البوابة الرسمية لحكومة الإمارات (u.ae)، يحصل مواطنو الدولة العاملون في القطاع الخاص على مستحقات نهاية الخدمة وفق تشريعات المعاشات والتأمينات الاجتماعية (المرسوم بقانون اتحادي 57/2023) وليس وفق المادة 51 من قانون العمل. راجع الهيئة العامة للمعاشات والتأمينات الاجتماعية (gpssa.gov.ae).','根据阿联酋政府门户（u.ae），在私营部门工作的本国公民按养老金和社会保障法规（联邦法令57/2023）领取服务终止福利，而非劳动法第51条。请参见GPSSA（gpssa.gov.ae）。']};
+const L={invalidInput:'请输入大于零的工资和有效日期，结束日期须晚于开始日期。',invalidPart:'请输入1至100之间的兼职百分比。',phYears:'计入年数（6个月以上 = 1年）：',years:'年数：',cap:'已适用上限。',minmonth:'已适用最低一个月。',resignfactor:'辞职系数：',partfactor:'兼职系数（内阁决议1/2022第30条）：',phNoBenefit:'该原因依第298条不产生法定遣散费。'};
 $('calc').onclick=()=>{
   const c=cur(),t=lang==='ar';
   const box=$('result');box.style.display='block';
@@ -258,17 +258,17 @@ $('calc').onclick=()=>{
     partPct:(c.id==='AE'&&$('workType').value==='part')?parseFloat($('ptPct').value):null,
     ae:c.id==='AE'?{employer:$('aeEmployer').value,pension:$('aePension').value}:null};
   const r=GratuityCore.compute(opts);
-  const note=(t?c.noteAr:c.noteEn)+'\n'+(t?'المصدر: ':'Source: ')+(t?c.srcAr:c.srcEn)+(t?'، آخر تحقق: 30 نوفمبر 2026.':', last verified: Nov 30, 2026.');
+  const note=(t?c.noteAr:c.noteEn)+'\n'+(t?'المصدر: ':'来源：')+(t?c.srcAr:c.srcEn)+(t?'، آخر تحقق: 30 نوفمبر 2026.':'，最近核实：2026年11月30日。');
   if(r.status==='invalid'){$('amount').textContent='—';$('breakdown').textContent=t?'أدخل راتباً صحيحاً (أكبر من صفر) وتواريخ صحيحة تكون النهاية بعد البداية.':L.invalidInput;return;}
   if(r.status==='invalid-part'){$('amount').textContent='—';$('breakdown').textContent=t?'أدخل نسبة دوام جزئي بين 1 و100.':L.invalidPart;return;}
   if(r.status==='outofscope'){$('amount').textContent='—';$('breakdown').textContent=(t?AE_STR[r.reason][0]:AE_STR[r.reason][1]);return;}
-  if(r.status==='zero'){$('amount').textContent='0 '+(t?c.cur:c.curEn);$('breakdown').textContent=(t?'هذا السبب لا يمنح تعويض فصل قانوني بموجب المادة 298.':L.phNoBenefit||'This reason carries no statutory separation pay under Art. 298.')+'\n\n'+note;return;}
-  if(r.status==='belowmin'){$('amount').textContent='0';$('breakdown').textContent=(t?'المدة أقل من الحد الأدنى المطلوب ('+r.minYears+' سنة).':'Service below the minimum required ('+r.minYears+' year(s)).')+'\n'+(t?c.noteAr:c.noteEn);return;}
+  if(r.status==='zero'){$('amount').textContent='0 '+(t?c.cur:c.curEn);$('breakdown').textContent=(t?'هذا السبب لا يمنح تعويض فصل قانوني بموجب المادة 298.':L.phNoBenefit)+'\n\n'+note;return;}
+  if(r.status==='belowmin'){$('amount').textContent='0';$('breakdown').textContent=(t?'المدة أقل من الحد الأدنى المطلوب (':'服务年限低于要求的最低年限（')+r.minYears+(t?' سنة).':' 年）。')+'\n'+(t?c.noteAr:c.noteEn);return;}
   const lines=[];
   r.lines.forEach(li=>{
     if(li.key==='ph-years')lines.push((t?'سنوات الخدمة المحتسبة (6 أشهر فأكثر = سنة): ':L.phYears)+li.years);
-    else if(li.key==='months')lines.push((t?'سنوات الخدمة: ':L.years)+fmt(li.years)+' → '+li.months+(t?' شهر':' month(s)'));
-    else if(li.key==='tier')lines.push(fmt(li.span)+(t?' سنة × ':' yr × ')+li.days+(t?' يوم = ':' days = ')+fmt(li.amount)+' '+(t?c.cur:c.curEn));
+    else if(li.key==='months')lines.push((t?'سنوات الخدمة: ':L.years)+fmt(li.years)+' → '+li.months+(t?' شهر':' 个月'));
+    else if(li.key==='tier')lines.push(fmt(li.span)+(t?' سنة × ':' 年 × ')+li.days+(t?' يوم = ':' 天 = ')+fmt(li.amount)+' '+(t?c.cur:c.curEn));
     else if(li.key==='cap')lines.push(t?'طبق الحد الأقصى.':L.cap);
     else if(li.key==='minmonth')lines.push(t?'طُبّق الحد الأدنى: شهر.':L.minmonth);
     else if(li.key==='resignfactor')lines.push((t?'معامل الاستقالة: ':L.resignfactor)+fmt(li.factor));
@@ -279,11 +279,12 @@ $('calc').onclick=()=>{
 };
 if($('workType'))$('workType').onchange=()=>{$('ptWrap').style.display=$('workType').value==='part'?'block':'none';};
 sel.onchange=updateWage;
-$('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';renderLabels();}; renderLabels();
+var lt2=$('langToggle');if(lt2)lt2.onclick=(e)=>{e.preventDefault();lang=lang==='ar'?'zh':'ar';renderLabels();};
+renderLabels();
 </script>
 <p class="backbottom"><a class="backpill" href="/zh/">← 返回所有工具</a></p>
 <div class="wrap"><div class="relcard"><b>相关页面</b><a href="/zh/prayer/">祈祷时间</a><a href="/zh/gold/">今日黄金价格</a><a href="/zh/crypto/">加密货币价格</a></div></div>
-<footer class="sitefoot"><div class="footline aipre"></div><div class="ainote" style="font-size:.85em;opacity:.8;margin:.4em 0">本页面由 AI 辅助翻译。请务必以官方来源为准（页面中附有链接）。</div><div class="footline">独立网站，不隶属于任何政府机构。</div><a href="/zh/about/">关于我们</a> · <a href="/contact/">联系我们</a> · <a href="/privacy/">隐私政策</a> · <a href="/disclaimer/">免责声明</a> · <a href="/terms/">使用条款</a> · <a href="/gratuity/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/gratuity/" hreflang="en" lang="en">English</a> · <a href="/fr/gratuity/" hreflang="fr" lang="fr">Français</a> · <a href="mailto:info@sigotools.com?subject=网站错误报告">报告错误</a></footer>
+<footer class="sitefoot"><div class="footline aipre"></div><div class="ainote" style="font-size:.85em;opacity:.8;margin:.4em 0">本页面由 AI 辅助翻译。请务必以官方来源为准（页面中附有链接）。</div><div class="footline">独立网站，不隶属于任何政府机构。</div><a href="/zh/about/">关于我们</a> · <a href="/contact/">联系我们</a> · <a href="/privacy/">隐私政策</a> · <a href="/disclaimer/">免责声明</a> · <a href="/terms/">使用条款</a> · <a href="/gratuity/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/gratuity/" hreflang="en" lang="en">English</a> · <a href="/fr/gratuity/" hreflang="fr" lang="fr">Français</a> · <a href="mailto:info@itsworldly.com?subject=网站错误报告">报告错误</a></footer>
 
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;background:#fff;border:1px solid #e6e2dc;border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2933;font-size:15px;line-height:1.6">
 <p style="margin:0 0 12px">我们使用 cookie 来改善您的体验并展示广告。您可以接受或拒绝；详见我们的<a href="/privacy/" style="color:#0d7a6f">隐私政策</a>。</p>
@@ -292,7 +293,7 @@ $('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';renderLabels();}; render
 </div>
 <script>(function(){var K='sigotools-consent',b=document.getElementById('cookie-banner');if(!b)return;if(!localStorage.getItem(K))b.hidden=false;document.getElementById('cookie-accept').addEventListener('click',function(){localStorage.setItem(K,'accepted');b.hidden=true});document.getElementById('cookie-decline').addEventListener('click',function(){localStorage.setItem(K,'declined');b.hidden=true})})();</script>
 
-<script src="/assets/picker.js?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}" defer></script>
-<script src="/assets/langmenu.js?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}?v=${GITHUB_SHA:0:7}" defer></script>
+<script src="/assets/picker.js?v=${GITHUB_SHA:0:7}" defer></script>
+<script src="/assets/langmenu.js?v=${GITHUB_SHA:0:7}" defer></script>
 </body>
 </html>
