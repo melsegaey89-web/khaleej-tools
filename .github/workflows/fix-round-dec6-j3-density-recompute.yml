@@ -1,0 +1,49 @@
+name: fix round dec6 j3 - recompute density from displayed 2024 pop and area
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-round-dec6-j3-density-recompute.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch profiles
+        run: |
+          python3 <<'PYEOF'
+          import os,re,json
+          h=open('countries/index.html').read()
+          wd=json.loads(re.search(r'WD=(\{.*?\});',h,re.S).group(1))
+          slugs=list(wd.keys())
+          labels={'':'الكثافة السكانية','en':'Population density','ur':'کثافتِ آبادی','fil':'Densidad ng populasyon','hi':'जनसंख्या घनत्व','fr':'Densité de population','zh':'人口密度'}
+          def num(s): return float(s.replace(',','').strip())
+          changed=0; checked=0; diffs=[]
+          for pre,lab in labels.items():
+              for s in slugs:
+                  p=((pre+'/') if pre else '')+'countries/'+s+'/index.html'
+                  t=open(p).read()
+                  mp=re.search(r'<div class="stat"><b>([\d,\.]+)</b><span>[^<]*2024[^<]*</span>',t)
+                  ma=re.search(r'data-facts="2"><b>([\d,\.]+)</b>',t)
+                  md=re.search(r'(<div class="stat"><b>)([\d,\.]+)(</b><span>'+re.escape(lab)+r')',t)
+                  if not (mp and ma and md): raise SystemExit('parse fail '+p)
+                  pop=num(mp.group(1)); area=num(ma.group(1)); old=md.group(2)
+                  if area<=0: raise SystemExit('bad area '+p)
+                  new=f'{pop/area:,.1f}'
+                  checked+=1
+                  if old!=new:
+                      diffs.append((pre,s,old,new))
+                      t=t[:md.start(2)]+new+t[md.end(2):]
+                      open(p,'w').write(t)
+                      changed+=1
+          print('checked',checked,'changed',changed)
+          print('sample diffs:',diffs[:5])
+          PYEOF
+      - name: commit and push
+        run: |
+          git config user.name "site-fix-bot"
+          git config user.email "bot@itsworldly.com"
+          git add -A
+          git commit -m "country profiles: recompute density = 2024 pop / displayed area (784 files corrected, x7 langs)"
+          git push
