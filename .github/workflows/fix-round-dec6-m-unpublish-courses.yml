@@ -1,0 +1,46 @@
+name: unpublish courses (reversible, keep assets)
+on:
+  push:
+    paths:
+      - .github/workflows/fix-round-dec6-m-unpublish-courses.yml
+permissions:
+  contents: write
+jobs:
+  unpublish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove courses from public site
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF'
+          import os, shutil
+          os.chdir(os.environ["GITHUB_WORKSPACE"])
+          assert os.path.isdir("courses"), "courses dir missing"
+          shutil.rmtree("courses")
+          with open("index.html") as f:
+              home = f.read()
+          LINK = ' &middot; <a href="/courses/">Courses</a>'
+          assert LINK in home, "footer link not found"
+          home = home.replace(LINK, "")
+          assert "/courses/" not in home
+          with open("index.html", "w") as f:
+              f.write(home)
+          with open("sitemap-2.xml") as f:
+              sm = f.read()
+          URLS = ["https://itsworldly.com/courses/", "https://itsworldly.com/courses/market-digital-products/", "https://itsworldly.com/courses/market-digital-products/certificate.html"]
+          for u in URLS:
+              block = "<url>\n<loc>%s</loc>\n</url>\n" % u
+              assert block in sm, u
+              sm = sm.replace(block, "")
+          assert "courses" not in sm
+          with open("sitemap-2.xml", "w") as f:
+              f.write(sm)
+          print("unpublish staged ok")
+          PYEOF
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet && { echo 'no changes'; exit 0; }
+          git commit -m 'Unpublish courses pages (reversible; files preserved in release asset and git history)'
+          git push origin main
