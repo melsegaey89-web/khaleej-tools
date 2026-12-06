@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="ar" href="https://sigotools.com/gratuity/">
 <link rel="alternate" hreflang="ur" href="https://sigotools.com/ur/gratuity/">
 <link rel="alternate" hreflang="x-default" href="https://sigotools.com/gratuity/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
 <meta name="google-adsense-account" content="ca-pub-8085205781930266">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Worldly">
@@ -57,6 +57,30 @@
     <option value="resign" id="oResign">استعفیٰ</option>
   </select>
 
+  <div id="aeWrap" style="display:none">
+  <label id="tEmployer"></label>
+  <select id="aeEmployer">
+    <option value="private" id="oPrivate"></option>
+    <option value="government" id="oGov"></option>
+    <option value="difc" id="oDifc"></option>
+    <option value="adgm" id="oAdgm"></option>
+  </select>
+  <label id="tPension"></label>
+  <select id="aePension">
+    <option value="expat" id="oExpat"></option>
+    <option value="gpssa" id="oGpssa"></option>
+  </select>
+  <label id="tWorkType"></label>
+  <select id="workType">
+    <option value="full" id="oFull"></option>
+    <option value="part" id="oPart"></option>
+  </select>
+  <div id="ptWrap" style="display:none">
+  <label id="tPtPct"></label>
+  <input type="number" id="ptPct" min="1" max="100" step="any" value="50">
+  </div>
+  </div>
+
   <button id="calc">مکافات شمار کریں</button>
 
   <div class="result" id="result">
@@ -68,6 +92,7 @@
   <noscript><p class="note">اس ٹول کے لیے JavaScript درکار ہے۔ اس کے اصول صفحے پر دیے گئے سرکاری ماخذات سے لیے گئے ہیں، اور آخری تصدیق کی تاریخ دکھائی گئی ہے۔</p></noscript>
 <p class="note" id="tNote"></p>
 </div>
+<script src="/assets/gratuity-core.js"></script>
 <script>
 // Rules: piecewise [untilYear, daysPerYear] accrual; resignationFactor(years)->0..1; capYears caps total wage years.
 // day = salary/30. month = salary. Sources cited per country (official labour laws).
@@ -177,6 +202,18 @@ function renderLabels(){
   $('tEnd').textContent=t?'تاريخ نهاية العمل':'اختتام کی تاریخ';
   $('tUnpaid').textContent=t?'أيام الإجازات غير المدفوعة (تُستبعد)':'غیر ادا شدہ رخصت کے دن (مستثنیٰ)';
   $('tTermType').textContent=t?'سبب انتهاء العلاقة':'اختتام کی وجہ';
+  $('tEmployer').textContent=t?'نوع جهة العمل':'آجر کی قسم';
+  $('oPrivate').textContent=t?'قطاع خاص (قانون العمل الاتحادي)':'نجی شعبہ (وفاقی لیبر قانون)';
+  $('oGov').textContent=t?'حكومي (اتحادي أو محلي)':'سرکاری (وفاقی/مقامی)';
+  $('oDifc').textContent=t?'مركز دبي المالي العالمي (DIFC)':'مركز دبي المالي العالمي (DIFC)';
+  $('oAdgm').textContent=t?'سوق أبوظبي العالمي (ADGM)':'سوق أبوظبي العالمي (ADGM)';
+  $('tPension').textContent=t?'التغطية التقاعدية':'پنشن کوریج';
+  $('oExpat').textContent=t?'غير مشمول بمعاش تقاعدي (مقيم)':'پنشن میں شامل نہیں (تارکِ وطن)';
+  $('oGpssa').textContent=t?'مشمول بالتأمينات والمعاشات (مواطن)':'پنشن میں شامل (شہری)';
+  $('tWorkType').textContent=t?'نوع الدوام':'ڈیوٹی کی قسم';
+  $('oFull').textContent=t?'دوام كامل':'فل ٹائم';
+  $('oPart').textContent=t?'دوام جزئي':'پارٹ ٹائم';
+  $('tPtPct').textContent=t?'نسبة ساعات العمل من الدوام الكامل (%)':'فل ٹائم کے مقابلے میں کام کے گھنٹے (%)';
   $('oEmployer').textContent=t?'إنهاء من صاحب العمل / انتهاء العقد':'آجر کی طرف سے اختتام / معاہدے کا اختتام';
   $('oResign').textContent=t?'استقالة':'استعفیٰ';
   $('calc').textContent=t?'احسب المكافأة':'مکافات شمار کریں';
@@ -186,31 +223,41 @@ function renderLabels(){
   updateWage();
 }
 function cur(){return COUNTRIES.find(c=>c.id===sel.value)||COUNTRIES[0];}
-function updateWage(){const c=cur();$('tWageType').textContent=lang==='ar'?c.wageAr:c.wageEn;$('tCur').textContent='('+(lang==='ar'?c.cur:c.curEn)+')';
+function updateWage(){const c=cur();$('aeWrap').style.display=c.id==='AE'?'block':'none';$('aeWrap').style.display=c.id==='AE'?'block':'none';$('tWageType').textContent=lang==='ar'?c.wageAr:c.wageEn;$('tCur').textContent='('+(lang==='ar'?c.cur:c.curEn)+')';
   $('tNote').textContent=(lang==='ar'?c.noteAr:c.noteEn)+'\n'+(lang==='ar'?'المصدر: ':'ماخذ: ')+(lang==='ar'?c.srcAr:c.srcEn)+(lang==='ar'?'، آخر تحقق: 30 نوفمبر 2026.': '، آخری تصدیق: 30 نومبر 2026۔')+'\n'+(lang==='ar'?'الدول المشمولة: كل دول الخليج + مصر والأردن ولبنان والمغرب والجزائر وتونس والعراق + الهند وتركيا وإندونيسيا وباكستان وبنغلاديش وسريلانكا ونيبال والفلبين.':'احاطہ: تمام خلیجی ممالک + مصر، اردن، لبنان، مراکش، الجزائر، تیونس، عراق + بھارت، ترکیہ، انڈونیشیا، پاکستان، بنگلہ دیش، سری لنکا، نیپال، فلپائن۔');}
 function fmt(n){return n.toLocaleString('en',{maximumFractionDigits:2});}
+const AE_STR={'ae-government':['موظفو القطاع الحكومي (الاتحادي أو المحلي) يخضعون لتشريعات التقاعد والمعاشات الخاصة بهم، وليس للمادة 51 من قانون العمل الاتحادي؛ هذه الحاسبة للقطاع الخاص فقط. راجع جهة عملك أو الهيئة العامة للمعاشات والتأمينات الاجتماعية (gpssa.gov.ae).','سرکاری ملازمین (وفاقی یا مقامی) اپنی پنشن کے قوانین کے تابع ہیں، نہ کہ وفاقی لیبر قانون کے آرٹیکل 51 کے؛ یہ کیلکولیٹر صرف نجی شعبے کے لیے ہے۔ اپنے آجر یا GPSSA (gpssa.gov.ae) سے رجوع کریں۔'],'ae-difc':['يعمل مركز دبي المالي العالمي (DIFC) بقانون توظيف خاص: حل نظام الادخار DEWS (مساهمات شهرية من صاحب العمل في خطة ادخار مهني) محل مكافأة نهاية الخدمة التقليدية، وفق الموقع الرسمي لمركز دبي المالي العالمي (difc.com). هذه الحاسبة لا تغطي موظفي DIFC.','DIFC کا اپنا ملازمت کا قانون ہے: روایتی گریچوٹی کی جگہ DEWS ورک پلیس سیونگز اسکیم (آجر کی ماہانہ شراکت) لاگو ہے، سرکاری DIFC سائٹ (difc.com) کے مطابق۔ یہ کیلکولیٹر DIFC ملازمین کا احاطہ نہیں کرتا۔'],'ae-adgm':['لسوق أبوظبي العالمي (ADGM) لوائح توظيف خاصة (Employment Regulations 2024) وقاعدة مختلفة لاحتساب مكافأة نهاية الخدمة (اليوم = الأجر الأساسي ÷ 365)، وفق دليل القواعد الرسمي للسوق. هذه الحاسبة لا تغطي موظفي ADGM؛ راجع adgm.com.','ADGM کے اپنے ملازمت کے ضوابط (2024) اور گریچوٹی کی مختلف بنیاد ہے (ایک دن = بنیادی تنخواہ ÷ 365)، اس کے سرکاری قاعدہ نامے کے مطابق۔ یہ کیلکولیٹر ADGM ملازمین کا احاطہ نہیں کرتا؛ دیکھیں adgm.com۔'],'ae-pension':['وفق البوابة الرسمية لحكومة الإمارات (u.ae)، يحصل مواطنو الدولة العاملون في القطاع الخاص على مستحقات نهاية الخدمة وفق تشريعات المعاشات والتأمينات الاجتماعية (المرسوم بقانون اتحادي 57/2023) وليس وفق المادة 51 من قانون العمل. راجع الهيئة العامة للمعاشات والتأمينات الاجتماعية (gpssa.gov.ae).','اماراتی حکومت کے سرکاری پورٹل (u.ae) کے مطابق، نجی شعبے میں کام کرنے والے شہریوں کو ملازمت کے اختتام کے فوائد پنشن اور سوشل سکیورٹی قانون (وفاقی ڈیکری قانون 57/2023) کے تحت ملتے ہیں، لیبر قانون کے آرٹیکل 51 کے تحت نہیں۔ دیکھیں GPSSA (gpssa.gov.ae)۔']};
+const L={invalidInput:'درست تنخواہ (صفر سے زیادہ) اور درست تاریخیں درج کریں جن میں اختتام آغاز کے بعد ہو۔',invalidPart:'پارٹ ٹائم کی شرح 1 سے 100 کے درمیان درج کریں۔',phYears:'شماری شدہ سال (6+ ماہ = 1 سال): ',years:'سال: ',cap:'حد لاگو کی گئی۔',minmonth:'کم از کم ایک ماہ لاگو کیا گیا۔',resignfactor:'استعفے کا عنصر: ',partfactor:'پارٹ ٹائم عنصر (کابینہ قرارداد 1/2022، آرٹیکل 30): '};
 $('calc').onclick=()=>{
   const c=cur(),t=lang==='ar';
-  const sal=parseFloat($('salary').value)||0;
-  const s=new Date($('startDate').value),e=new Date($('endDate').value);
-  const unpaid=parseInt($('unpaid').value)||0;
-  const resign=$('termType').value==='resign';
   const box=$('result');box.style.display='block';
-  if(!sal||!$('startDate').value||!$('endDate').value||e<=s){$('amount').textContent='—';$('breakdown').textContent=t?'أدخل راتباً وتواريخ صحيحة.':'تنخواہ اور درست تاریخیں درج کریں۔';return;}
-  const days=(e-s)/86400000-unpaid;const years=days/365;
-  let factor=resign?c.resign(years):1;
-  if(resign&&c.employerOnly)factor=0;
-  if(years<c.minYears){$('amount').textContent='0';$('breakdown').textContent=(t?'المدة أقل من الحد الأدنى المطلوب ('+c.minYears+' سنة).':'خدمت کم از کم مطلوبہ مدت سے کم ('+c.minYears+' سال)۔')+'\n'+(t?c.noteAr:c.noteEn);return;}
-  const dayWage=sal/(c.divisor||30);
-  let amt=0,lines=[];
-  if(c.months){let m=0;c.months.forEach(([lim,mo])=>{if(years<=lim&&m===0)m=mo;});if(years<1)m=c.months[0][1];amt=m*sal*factor;lines.push((t?'سنوات الخدمة: ':'سال: ')+fmt(years)+' → '+m+(t?' شهر':' ماہ'));}
-  else{let rem=years;let prev=0;c.tiers.forEach(([lim,d])=>{const span=Math.min(rem,lim-prev);if(span>0){const a=span*d*dayWage;amt+=a;lines.push(fmt(span)+(t?' سنة × ':' سال × ')+d+(t?' يوم = ':' دن = ')+fmt(a)+' '+(t?c.cur:c.curEn));rem-=span;prev=lim;}});}
-  const capAmt=c.cap*dayWage;if(amt>capAmt){amt=capAmt;lines.push(t?'طبق الحد الأقصى.':'حد لاگو کی گئی۔');}
-  amt*=factor;
-  if(resign&&factor<1)lines.push((t?'معامل الاستقالة: ':'استعفیٰ کا فیکٹر: ')+fmt(factor));
-  $('amount').textContent=fmt(Math.round(amt*100)/100)+' '+(t?c.cur:c.curEn);
-  $('breakdown').textContent=lines.join('\n')+'\n\n'+(t?c.noteAr:c.noteEn)+'\n'+(t?'المصدر: ':'ماخذ: ')+(t?c.srcAr:c.srcEn)+(t?'، آخر تحقق: 30 نوفمبر 2026.': '، آخری تصدیق: 30 نومبر 2026۔');
+  const opts={c:c,salary:parseFloat($('salary').value),start:new Date($('startDate').value),end:new Date($('endDate').value),
+    unpaidDays:$('unpaid').value,
+    resign:c.phBranches?false:$('termType').value==='resign',
+    phReason:c.phBranches?$('phReason').value:null,
+    partPct:(c.id==='AE'&&$('workType').value==='part')?parseFloat($('ptPct').value):null,
+    ae:c.id==='AE'?{employer:$('aeEmployer').value,pension:$('aePension').value}:null};
+  const r=GratuityCore.compute(opts);
+  const note=(t?c.noteAr:c.noteEn)+'\n'+(t?'المصدر: ':'Source: ')+(t?c.srcAr:c.srcEn)+(t?'، آخر تحقق: 30 نوفمبر 2026.':', last verified: Nov 30, 2026.');
+  if(r.status==='invalid'){$('amount').textContent='—';$('breakdown').textContent=t?'أدخل راتباً صحيحاً (أكبر من صفر) وتواريخ صحيحة تكون النهاية بعد البداية.':L.invalidInput;return;}
+  if(r.status==='invalid-part'){$('amount').textContent='—';$('breakdown').textContent=t?'أدخل نسبة دوام جزئي بين 1 و100.':L.invalidPart;return;}
+  if(r.status==='outofscope'){$('amount').textContent='—';$('breakdown').textContent=(t?AE_STR[r.reason][0]:AE_STR[r.reason][1]);return;}
+  if(r.status==='zero'){$('amount').textContent='0 '+(t?c.cur:c.curEn);$('breakdown').textContent=(t?'هذا السبب لا يمنح تعويض فصل قانوني بموجب المادة 298.':L.phNoBenefit||'This reason carries no statutory separation pay under Art. 298.')+'\n\n'+note;return;}
+  if(r.status==='belowmin'){$('amount').textContent='0';$('breakdown').textContent=(t?'المدة أقل من الحد الأدنى المطلوب ('+r.minYears+' سنة).':'Service below the minimum required ('+r.minYears+' year(s)).')+'\n'+(t?c.noteAr:c.noteEn);return;}
+  const lines=[];
+  r.lines.forEach(li=>{
+    if(li.key==='ph-years')lines.push((t?'سنوات الخدمة المحتسبة (6 أشهر فأكثر = سنة): ':L.phYears)+li.years);
+    else if(li.key==='months')lines.push((t?'سنوات الخدمة: ':L.years)+fmt(li.years)+' → '+li.months+(t?' شهر':' month(s)'));
+    else if(li.key==='tier')lines.push(fmt(li.span)+(t?' سنة × ':' yr × ')+li.days+(t?' يوم = ':' days = ')+fmt(li.amount)+' '+(t?c.cur:c.curEn));
+    else if(li.key==='cap')lines.push(t?'طبق الحد الأقصى.':L.cap);
+    else if(li.key==='minmonth')lines.push(t?'طُبّق الحد الأدنى: شهر.':L.minmonth);
+    else if(li.key==='resignfactor')lines.push((t?'معامل الاستقالة: ':L.resignfactor)+fmt(li.factor));
+    else if(li.key==='parttime')lines.push((t?'معامل الدوام الجزئي (المادة 30 من قرار مجلس الوزراء 1/2022): ':L.partfactor)+li.pct+'%');
+  });
+  $('amount').textContent=fmt(r.amount)+' '+(t?c.cur:c.curEn);
+  $('breakdown').textContent=lines.join('\n')+'\n\n'+note;
 };
+if($('workType'))$('workType').onchange=()=>{$('ptWrap').style.display=$('workType').value==='part'?'block':'none';};
 sel.onchange=updateWage;
 $('langToggle').onclick=()=>{lang=lang==='ar'?'ur':'ar';renderLabels();};
 renderLabels();
@@ -227,6 +274,5 @@ renderLabels();
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>(function(){var K='sigotools-consent',b=document.getElementById('cookie-banner');if(!b)return;if(!localStorage.getItem(K))b.hidden=false;document.getElementById('cookie-accept').addEventListener('click',function(){localStorage.setItem(K,'accepted');b.hidden=true});document.getElementById('cookie-decline').addEventListener('click',function(){localStorage.setItem(K,'declined');b.hidden=true})})();</script>
 <script src="/assets/picker.js" defer></script>
 <script src="/assets/langmenu.js" defer></script>
-<script src="/assets/design.js" defer></script>
 </body>
 </html>
