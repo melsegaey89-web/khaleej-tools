@@ -31,7 +31,7 @@
 <div class="card">
   <h1>Worldwide Business Services Directory</h1>
   <p class="sub">An independent listing of business service providers in countries around the world.</p>
-  <div class="filters">
+  <div class="filters" id="dirfilters">
     <select id="fCountry">
       <option value="">All countries</option>
       <option>UAE</option><option>Saudi Arabia</option><option>Qatar</option>
@@ -44,19 +44,20 @@
     </select>
     <input type="search" id="fQ" placeholder="Search...">
   </div>
-  <p class="note">The directory is under construction: we add businesses verified from their official registries step by step. To list your business, contact ads@itsworldly.com.</p>
+  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">Registration is open for companies</p><p style="margin:0">The directory has no listings yet. Registration is open for companies and service providers. We add each business only after checking its details against its official registry. To register your business, email <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
 <div id="list"></div>
   <p class="note">The directory is an independent information page: we do not act as an intermediary and take no commission on any contract, and verifying any provider's licence is the client's responsibility. Each establishment's data is checked against its published official record before listing, with the last verification date shown.</p>
 </div>
 <script>
 const BIZ = [];
+if(!BIZ.length){document.getElementById('dirfilters').style.display='none';}
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
   const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
   document.getElementById('list').innerHTML=list.map(b=>
     `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">Last verified: ${b.verified}</span></div><p>${b.desc}</p></div>`
-  ).join('') || '<p style="color:var(--sub);font-size:13px">No results.</p>';
+  ).join('') || (BIZ.length?'<p style="color:var(--sub);font-size:13px">No results.</p>':'');
 }
 ['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render);
 render();

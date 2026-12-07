@@ -28,7 +28,7 @@
 <div class="card">
   <h1>عالمی بزنس سروسز ڈائریکٹری</h1>
   <p class="sub">دنیا بھر کے ممالک میں بزنس سروس فراہم کرنے والوں کی آزاد فہرست۔</p>
-  <div class="filters">
+  <div class="filters" id="dirfilters">
     <select id="fCountry">
       <option value="">تمام ممالک</option>
       <option value="UAE">متحدہ عرب امارات</option><option value="Saudi Arabia">سعودی عرب</option><option value="Qatar">قطر</option>
@@ -41,12 +41,13 @@
     </select>
     <input type="search" id="fQ" placeholder="تلاش...؟">
   </div>
-  <p class="note">ڈائریکٹری زیر تعمیر ہے: ہم سرکاری رجسٹریوں سے تصدیق شدہ کاروبار مرحلہ بہ مرحلہ شامل کرتے ہیں۔ اپنا کاروبار شامل کروانے کے لیے ads@itsworldly.com پر رابطہ کریں۔</p>
+  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">کمپنیوں کے لیے رجسٹریشن کھلی ہے</p><p style="margin:0">ڈائریکٹری میں ابھی کوئی کاروبار درج نہیں ہے۔ کمپنیوں اور سروس فراہم کنندگان کے لیے رجسٹریشن کھلی ہے۔ ہم ہر کاروبار کو اس کی سرکاری رجسٹری سے تفصیلات ملانے کے بعد ہی شامل کرتے ہیں۔ اپنا کاروبار رجسٹر کرنے کے لیے ای میل کریں <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
 <div id="list"></div>
   <p class="note">ڈائریکٹری ایک آزاد معلوماتی صفحہ ہے: ہم ثالثی نہیں کرتے اور کسی معاہدے پر کمیشن نہیں لیتے، اور کسی بھی فراہم کنندہ کے لائسنس کی تصدیق کلائنٹ کی ذمہ داری ہے۔ ہر ادارے کا ڈیٹا فہرست میں شامل کرنے سے پہلے اس کے شائع شدہ سرکاری ریکارڈ سے چیک کیا جاتا ہے، اور آخری تصدیق کی تاریخ دکھائی جاتی ہے۔</p>
 </div>
 <script>
 const BIZ = [];
+if(!BIZ.length){document.getElementById('dirfilters').style.display='none';}
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
@@ -55,7 +56,7 @@ const CNUR={UAE:'متحدہ عرب امارات','Saudi Arabia':'سعودی عر
 const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
   document.getElementById('list').innerHTML=list.map(b=>
     `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}، ${CNUR[b.country]||b.country}<span class="badge">${CATUR[b.cat]||b.cat}</span><span class="badge">آخری تصدیق: ${b.verified}</span></div><p>${b.desc}</p></div>`
-  ).join('') || '<p style="color:var(--sub);font-size:13px">کوئی نتیجہ نہیں۔</p>';
+  ).join('') || (BIZ.length?'<p style="color:var(--sub);font-size:13px">کوئی نتیجہ نہیں۔</p>':'');
 }
 ['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render);
 render();

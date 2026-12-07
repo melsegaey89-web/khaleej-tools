@@ -32,7 +32,7 @@
 <div class="card">
   <h1>دليل مقدمي خدمات الأعمال في العالم</h1>
   <p class="sub">قائمة مستقلة لمقدمي خدمات الأعمال في دول العالم.</p>
-  <div class="filters">
+  <div class="filters" id="dirfilters">
     <select id="fCountry">
       <option value="">كل الدول</option>
       <option>الإمارات</option><option>السعودية</option><option>قطر</option>
@@ -45,19 +45,20 @@
     </select>
     <input type="search" id="fQ" placeholder="ابحث...">
   </div>
-  <p class="note">الدليل قيد الإنشاء حالياً: نضيف منشآت متحققاً منها من سجلاتها الرسمية تباعاً. لإدراج منشأتك راسلنا على ads@itsworldly.com.</p>
+  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">التسجيل مفتوح للشركات</p><p style="margin:0">لا توجد منشآت مدرجة في الدليل بعد. باب التسجيل مفتوح للشركات ومقدمي الخدمات. نضيف كل منشأة بعد مطابقة بياناتها مع سجلها الرسمي. لتسجيل منشأتك راسلنا على <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
 <div id="list"></div>
   <p class="note">الدليل صفحة معلومات مستقلة: لا نتوسط ولا نأخذ عمولة على أي تعاقد، والتحقق من ترخيص أي مقدم خدمة مسؤولية المتعامل معه. تُراجع بيانات كل منشأة من سجلها الرسمي المعلن قبل النشر ويظهر تاريخ آخر تحقق.</p>
 </div>
 <script>
 const BIZ = [];
+if(!BIZ.length){document.getElementById('dirfilters').style.display='none';}
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
   const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
   document.getElementById('list').innerHTML=list.map(b=>
     `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}، ${b.country}<span class="badge">${b.cat}</span><span class="badge">آخر تحقق: ${b.verified}</span></div><p>${b.desc}</p></div>`
-  ).join('') || '<p style="color:var(--sub);font-size:13px">لا نتائج.</p>';
+  ).join('') || (BIZ.length?'<p style="color:var(--sub);font-size:13px">لا نتائج.</p>':'');
 }
 ['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render);
 render();

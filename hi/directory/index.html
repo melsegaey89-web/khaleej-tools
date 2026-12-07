@@ -36,7 +36,7 @@
 <div class="card">
   <h1>विश्वव्यापी व्यावसायिक सेवा निर्देशिका</h1>
   <p class="sub">दुनिया भर के देशों में व्यावसायिक सेवा प्रदाताओं की एक स्वतंत्र सूची।</p>
-  <div class="filters">
+  <div class="filters" id="dirfilters">
     <select id="fCountry">
       <option value="">सभी देश</option>
       <option>UAE</option><option>सऊदी अरब</option><option>कतर</option>
@@ -49,19 +49,20 @@
     </select>
     <input type="search" id="fQ" placeholder="Search...">
   </div>
-  <p class="note">निर्देशिका का निर्माण जारी है: हम आधिकारिक रजिस्ट्रियों से सत्यापित व्यवसायों को चरणबद्ध तरीके से जोड़ते हैं। अपने व्यवसाय को सूचीबद्ध कराने के लिए ads@itsworldly.com पर संपर्क करें।</p>
+  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">कंपनियों के लिए पंजीकरण खुला है</p><p style="margin:0">निर्देशिका में अभी कोई सूची नहीं है। कंपनियों और सेवा प्रदाताओं के लिए पंजीकरण खुला है। हम हर व्यवसाय को तभी जोड़ते हैं जब उसका विवरण उसके आधिकारिक रजिस्ट्री से मिला लिया जाता है। अपना व्यवसाय पंजीकृत कराने के लिए ईमेल करें <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
 <div id="list"></div>
   <p class="note">यह निर्देशिका एक स्वतंत्र सूचना पृष्ठ है: हम मध्यस्थ के रूप में कार्य नहीं करते और किसी भी अनुबंध पर कमीशन नहीं लेते। किसी भी सेवा प्रदाता के लाइसेंस की पुष्टि करना ग्राहक की जिम्मेदारी है। प्रत्येक प्रतिष्ठान के आँकड़ों को सूचीबद्ध करने से पहले उसके प्रकाशित आधिकारिक रिकॉर्ड से मिलाया जाता है और अंतिम सत्यापन की तारीख दिखाई जाती है।</p>
 </div>
 <script>
 const BIZ = [];
+if(!BIZ.length){document.getElementById('dirfilters').style.display='none';}
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
   const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
   document.getElementById('list').innerHTML=list.map(b=>
     `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">अंतिम सत्यापन: ${b.verified}</span></div><p>${b.desc}</p></div>`
-  ).join('') || '<p style="color:var(--sub);font-size:13px">कोई परिणाम नहीं।</p>';
+  ).join('') || (BIZ.length?'<p style="color:var(--sub);font-size:13px">कोई परिणाम नहीं।</p>':'');
 }
 ['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render); render();
 </script>

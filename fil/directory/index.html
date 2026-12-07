@@ -36,7 +36,7 @@
 <div class="card">
   <h1>Pandaigdigang Direktoryo ng mga Serbisyo sa Negosyo</h1>
   <p class="sub">Isang independiyenteng listahan ng mga tagapagbigay ng serbisyo sa negosyo sa mga bansa sa buong mundo.</p>
-  <div class="filters">
+  <div class="filters" id="dirfilters">
     <select id="fCountry">
       <option value="">Lahat ng bansa</option>
       <option>UAE</option><option>Saudi Arabia</option><option>Qatar</option>
@@ -49,19 +49,20 @@
     </select>
     <input type="search" id="fQ" placeholder="Search...">
   </div>
-  <p class="note">Kasalukuyang ginagawa ang direktoryo: unti-unti naming idinaragdag ang mga negosyong nabeberipika mula sa kanilang mga opisyal na rehistro. Upang ilista ang iyong negosyo, makipag-ugnayan sa ads@itsworldly.com.</p>
+  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">Bukas na ang pagpaparehistro para sa mga kumpanya</p><p style="margin:0">Wala pang nakalistang negosyo sa direktoryo. Bukas na ang pagpaparehistro para sa mga kumpanya at tagapagbigay ng serbisyo. Idinaragdag lang namin ang bawat negosyo pagkatapos suriin ang mga detalye nito sa opisyal na rehistro. Para iparehistro ang iyong negosyo, mag-email sa <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
 <div id="list"></div>
   <p class="note">Ang direktoryo ay isang independiyenteng pahina ng impormasyon: hindi kami nagsisilbing tagapamagitan at hindi kami kumukuha ng komisyon sa anumang kontrata. Responsibilidad ng kliyente na beripikahin ang lisensya ng sinumang tagapagbigay ng serbisyo. Sinusuri ang datos ng bawat establisimyento batay sa inilathala nitong opisyal na rekord bago ito ilista, at ipinapakita ang petsa ng huling beripikasyon.</p>
 </div>
 <script>
 const BIZ = [];
+if(!BIZ.length){document.getElementById('dirfilters').style.display='none';}
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
   const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
   document.getElementById('list').innerHTML=list.map(b=>
     `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">Huling nabeberipika: ${b.verified}</span></div><p>${b.desc}</p></div>`
-  ).join('') || '<p style="color:var(--sub);font-size:13px">Walang resulta.</p>';
+  ).join('') || (BIZ.length?'<p style="color:var(--sub);font-size:13px">Walang resulta.</p>':'');
 }
 ['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render); render();
 </script>
