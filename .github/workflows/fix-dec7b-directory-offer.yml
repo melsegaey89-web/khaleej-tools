@@ -1,0 +1,44 @@
+name: fix round dec7b - directory free-offer line
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-dec7b-directory-offer.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: apply patch
+        run: |
+          python3 <<'PYEOF'
+          T={'':'مجاناً لأول 50 شركة في كل دولة خلال السنة الأولى.',
+          'en':'Free for the first 50 companies in each country, for the first year.',
+          'ur':'ہر ملک میں پہلی 50 کمپنیوں کے لیے پہلے سال مفت۔',
+          'hi':'हर देश की पहली 50 कंपनियों के लिए पहले साल निःशुल्क।',
+          'zh':'每个国家前50家企业，首年免费。',
+          'fr':"Gratuit pour les 50 premières entreprises de chaque pays, la première année.",
+          'fil':'Libre para sa unang 50 kumpanya sa bawat bansa, sa unang taon.'}
+          for k,s in T.items():
+              f=(k+'/' if k else '')+'directory/index.html'
+              t=open(f,encoding='utf-8').read()
+              if 'id="reg-offer"' in t: print('skip',f); continue
+              old='</p><p style="margin:0">'
+              i=t.index('id="reg-open"'); j=t.index(old,i)
+              t=t[:j]+'</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">'+s+old[3:].replace('<p','<p',1) if False else t[:j]+'</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">'+s+'</p><p style="margin:0">'+t[j+len(old):]
+              open(f,'w',encoding='utf-8').write(t); print('ok',f)
+          PYEOF
+      - name: verify before commit
+        run: |
+          node tests/site-integrity.test.mjs
+      - name: commit and push
+        run: |
+          git config user.name "site-fix-bot"
+          git config user.email "bot@itsworldly.com"
+          git add -A
+          git commit -m "directory: add free first-year offer line to registration notice"
+          git push
