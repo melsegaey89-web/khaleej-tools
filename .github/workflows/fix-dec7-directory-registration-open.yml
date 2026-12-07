@@ -1,0 +1,49 @@
+name: fix round dec7 - directory registration-open notice
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-dec7-directory-registration-open.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: apply patch
+        run: |
+          python3 <<'PYEOF'
+          import re,io,sys
+          T={
+          '':('ar','التسجيل مفتوح للشركات','لا توجد منشآت مدرجة في الدليل بعد. باب التسجيل مفتوح للشركات ومقدمي الخدمات. نضيف كل منشأة بعد مطابقة بياناتها مع سجلها الرسمي. لتسجيل منشأتك راسلنا على'),
+          'en':('en','Registration is open for companies','The directory has no listings yet. Registration is open for companies and service providers. We add each business only after checking its details against its official registry. To register your business, email'),
+          'ur':('ur','کمپنیوں کے لیے رجسٹریشن کھلی ہے','ڈائریکٹری میں ابھی کوئی کاروبار درج نہیں ہے۔ کمپنیوں اور سروس فراہم کنندگان کے لیے رجسٹریشن کھلی ہے۔ ہم ہر کاروبار کو اس کی سرکاری رجسٹری سے تفصیلات ملانے کے بعد ہی شامل کرتے ہیں۔ اپنا کاروبار رجسٹر کرنے کے لیے ای میل کریں'),
+          'hi':('hi','कंपनियों के लिए पंजीकरण खुला है','निर्देशिका में अभी कोई सूची नहीं है। कंपनियों और सेवा प्रदाताओं के लिए पंजीकरण खुला है। हम हर व्यवसाय को तभी जोड़ते हैं जब उसका विवरण उसके आधिकारिक रजिस्ट्री से मिला लिया जाता है। अपना व्यवसाय पंजीकृत कराने के लिए ईमेल करें'),
+          'zh':('zh','企业注册现已开放','目录目前还没有收录任何企业。现向企业和服务提供商开放注册。我们只会在把企业信息与其官方登记机构的记录核对之后才收录。如需注册您的企业，请发送电子邮件至'),
+          'fr':('fr','Les inscriptions sont ouvertes aux entreprises',"L'annuaire ne contient pas encore d'entreprises. Les inscriptions sont ouvertes aux entreprises et aux prestataires de services. Nous n'ajoutons chaque entreprise qu'après avoir vérifié ses informations auprès de son registre officiel. Pour inscrire votre entreprise, écrivez à"),
+          'fil':('fil','Bukas na ang pagpaparehistro para sa mga kumpanya','Wala pang nakalistang negosyo sa direktoryo. Bukas na ang pagpaparehistro para sa mga kumpanya at tagapagbigay ng serbisyo. Idinaragdag lang namin ang bawat negosyo pagkatapos suriin ang mga detalye nito sa opisyal na rehistro. Para iparehistro ang iyong negosyo, mag-email sa'),
+          }
+          for k,(lg,h,b) in T.items():
+              f=(k+'/' if k else '')+'directory/index.html'
+              t=open(f,encoding='utf-8').read()
+              if 'id="reg-open"' in t: print('skip',f); continue
+              box='<div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">%s</p><p style="margin:0">%s <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>'%(h,b+('' if lg in('zh',) else ''))
+              t,n=re.subn(r'<p class="note">[^<]*ads@itsworldly\.com[^<]*</p>',lambda m:box,t,count=1); assert n==1,f
+              t,n2=re.subn(r'<div class="filters">','<div class="filters" id="dirfilters">',t,count=1); assert n2==1,f
+              t,n3=re.subn(r"\|\| ('<p style=\"color:var\(--sub\);font-size:13px\">[^']*</p>')",lambda m:"|| (BIZ.length?"+m.group(1)+":'')",t,count=1); assert n3==1,f
+              t=t.replace('const BIZ = [];','const BIZ = [];\nif(!BIZ.length){document.getElementById(\'dirfilters\').style.display=\'none\';}',1)
+              open(f,'w',encoding='utf-8').write(t); print('ok',f)
+          PYEOF
+      - name: verify before commit
+        run: |
+          node tests/site-integrity.test.mjs
+      - name: commit and push
+        run: |
+          git config user.name "site-fix-bot"
+          git config user.email "bot@itsworldly.com"
+          git add -A
+          git commit -m "directory: show registration-open notice in 7 languages, hide empty filters"
+          git push
