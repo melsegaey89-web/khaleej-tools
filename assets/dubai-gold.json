@@ -3,13 +3,13 @@
  "source_url": "https://dubaicityofgold.com/",
  "unit": "AED per gram",
  "kind": "suggested retail (sell) price, jewellery",
- "rate_date": "Dec 09, 2026",
+ "rate_date": "Dec 10, 2026",
  "rates": {
-  "24": 452.0,
-  "22": 418.5,
-  "21": 401.25,
-  "18": 344.0,
-  "14": 268.25
+  "24": 454.0,
+  "22": 420.25,
+  "21": 403.0,
+  "18": 345.5,
+  "14": 269.5
  },
- "fetched_at": "2026-12-09T19:06:30Z"
+ "fetched_at": "2026-12-10T08:16:38Z"
 }
