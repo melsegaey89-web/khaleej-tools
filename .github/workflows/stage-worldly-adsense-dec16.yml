@@ -19,7 +19,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REF_NAME" = worldly-adsense-fixes-dec16
-          test "$(git rev-parse HEAD^)" = 044157faaedc7cf285e4237986c2518d89c25cc0
+          test "$(git merge-base HEAD origin/main)" = 044157faaedc7cf285e4237986c2518d89c25cc0
+          test "$(git diff --name-only 044157faaedc7cf285e4237986c2518d89c25cc0 HEAD)" = .github/workflows/stage-worldly-adsense-dec16.yml
           test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/stage-worldly-adsense-dec16.yml
           cat > "$RUNNER_TEMP/stage-worldly.py" <<'PYEOF'
           #!/usr/bin/env python3
@@ -131,7 +132,8 @@ jobs:
               print(f'Dry run: {len(changes)} files would change.')
           PYEOF
           python3 "$RUNNER_TEMP/stage-worldly.py" --sitemap --pause-ads --apply
-          test "$(git diff --name-only -z | sha256sum | cut -d ' ' -f1)" = bcc5e6bbd6ff7d9b91732091ee31745175ef8a85d37ee326925955440206db44
+          git restore -- .github/workflows/country-profiles.yml
+          test "$(git diff --name-only -z | sha256sum | cut -d ' ' -f1)" = 275e891c2635d46d1af7cf91bff78a748ee02b6a3a270df53dbf782b5a12d26c
           git diff --check
           node tests/site-integrity.test.mjs
           node tests/gratuity.test.mjs
@@ -177,7 +179,6 @@ jobs:
           print(payload)
           PYEOF
           python3 "$RUNNER_TEMP/refresh-djg.py"
-          git rm .github/workflows/stage-worldly-adsense-dec16.yml
           git add -A
           git diff --cached --check
           git config user.name 'github-actions[bot]'
