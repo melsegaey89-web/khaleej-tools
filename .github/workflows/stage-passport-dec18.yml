@@ -1,0 +1,68 @@
+name: Stage approved Worldly Passport release
+on:
+  push:
+    branches: [passport-page-dec18]
+    paths: [.github/workflows/stage-passport-dec18.yml]
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and apply review files
+        run: |
+          set -eu
+          echo "0fad4f2f048e1689ee44ee3b7444fb6e8c5ebfd7d922355bbeb98ecfd86d8c57  worldly-passport-source.zip" | sha256sum -c -
+          python3 <<'PY'
+          from pathlib import Path
+          from html import escape
+          from zipfile import ZipFile
+          payload=Path('worldly-passport-source.zip')
+          ROOT=Path('.')
+          langs={
+          'ar':('جوازات السفر','شروط الدخول والمعالم وتخطيط السفر حسب جوازك.'),
+          'en':('Passport & travel planner','Entry rules, sights and trip planning by passport.'),
+          'ur':('پاسپورٹ اور سفر','پاسپورٹ کے مطابق داخلے کی شرائط، مقامات اور سفر کی منصوبہ بندی۔'),
+          'fil':('Pasaporte at biyahe','Mga tuntunin sa pagpasok, pasyalan at plano ayon sa pasaporte.'),
+          'zh':('护照与旅行规划','按护照查询入境规则、景点和旅行选项。'),
+          'fr':('Passeports et voyages','Règles d’entrée, visites et préparation du voyage selon le passeport.'),
+          'hi':('पासपोर्ट और यात्रा','पासपोर्ट के अनुसार प्रवेश नियम, दर्शनीय स्थल और यात्रा योजना।'),
+          }
+          allowed={'passport/'+s for s in ('app.js','citizenship.js','data.js','entry.js','passport.css','strings.js')}
+          allowed|={('' if l=='ar' else l+'/')+'passport/index.html' for l in langs}
+          plans={}
+          with ZipFile(payload) as z:
+           for f in sorted(allowed):
+            assert not Path(f).exists(), 'already exists: '+f
+            item=z.getinfo(f); assert item.file_size<2800000; plans[f]=z.read(item)
+          for l,(label,desc) in langs.items():
+           pre='' if l=='ar' else l+'/'
+           home=pre+'index.html'; s=Path(home).read_text()
+           assert '/passport/' not in s, 'already linked: '+home
+           anchor='<nav class="mainnav">'; assert s.count(anchor)==1, 'no unique nav: '+home
+           navpos=s.index('<details class="navmore"',s.index(anchor)); navend=s.index('</nav>',s.index(anchor)); assert navpos<navend
+           href='/'+pre+'passport/'
+           menu=f'<a href="{href}">{escape(label)}</a>'
+           s=s[:navpos]+menu+s[navpos:]
+           noon=f'<a class="tool" href="/{pre}noon/">'; assert s.count(noon)==1, 'no unique tool card: '+home
+           arrow='←' if l in ('ar','ur') else '→'
+           card=f'<a class="tool" href="{href}"><span class="ico" aria-hidden="true">🛂</span><span><h2>{escape(label)}</h2><p>{escape(desc)}</p></span><span class="arrow" aria-hidden="true">{arrow}</span></a>\n'
+           s=s.replace(noon,card+noon,1)
+           assert s.count('href="'+href+'"')==2
+           plans[home]=s.encode()
+          for f,b in plans.items():
+           p=Path(f);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+          print('Worldly Passport: '+str(len(plans))+' defined files updated')
+          PY
+          node tests/site-integrity.test.mjs
+          node tests/gratuity.test.mjs
+          node tests/feeds.test.mjs
+          git add -- passport {en,ur,fil,zh,fr,hi}/passport index.html {en,ur,fil,zh,fr,hi}/index.html
+          git rm -- worldly-passport-source.zip .github/workflows/stage-passport-dec18.yml
+          git diff --cached --check
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add Worldly Passport and trip planning in seven languages"
+          git push origin HEAD:refs/heads/passport-page-dec18
