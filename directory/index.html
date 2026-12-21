@@ -41,26 +41,34 @@
       <option value="">كل الفئات</option>
       <option>محاسبة</option><option>تسويق رقمي</option><option>تصميم مواقع</option>
       <option>ترجمة</option><option>خدمات قانونية</option><option>تصوير</option>
+      <option>التشطيبات والصيانة</option>
     </select>
     <input type="search" id="fQ" placeholder="ابحث...">
   </div>
-  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">التسجيل مفتوح للشركات</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">مجاناً لأول 50 شركة في كل دولة خلال السنة الأولى.</p><p style="margin:0">لا توجد منشآت مدرجة في الدليل بعد. باب التسجيل مفتوح للشركات ومقدمي الخدمات. نضيف كل منشأة بعد مطابقة بياناتها مع سجلها الرسمي. لتسجيل منشأتك راسلنا على <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
+  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">التسجيل مفتوح للشركات</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">مجاناً لأول 50 شركة في كل دولة خلال السنة الأولى.</p><p style="margin:0">باب التسجيل مفتوح للشركات ومقدمي الخدمات. نضيف كل منشأة بعد مطابقة بياناتها مع سجلها الرسمي. لتسجيل منشأتك راسلنا على <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
 <div id="list"></div>
   <p class="note">الدليل صفحة معلومات مستقلة: لا نتوسط ولا نأخذ عمولة على أي تعاقد، والتحقق من ترخيص أي مقدم خدمة مسؤولية المتعامل معه. تُراجع بيانات كل منشأة من سجلها الرسمي المعلن قبل النشر ويظهر تاريخ آخر تحقق.</p>
 </div>
 <script>
-const BIZ = [];
+const BIZ = [{"slug": "mohamed-sabri-technical-services", "name": "شركة محمد صبري للخدمات الفنية ش.ذ.م.م", "alt": "Mohamed Sabri Technical Services L.L.C. شركة محمد صبري للخدمات الفنية ش.ذ.م.م", "country": "الإمارات", "city": "دبي", "cat": "التشطيبات والصيانة", "desc": "أعلنت الشركة عن انطلاقها في دبي، وتقدم خدمات التصميم الداخلي والتشطيبات والصيانة والأعمال الفنية.", "verified": "2026-12-21", "details": "<div style=\"display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0\"><a href=\"/en/directory/#mohamed-sabri-technical-services\" hreflang=\"en\" lang=\"en\">English</a><a href=\"https://app.invest.dubai.ae/search-license\">سجل دبي، رخصة رقم 1658743</a></div><h4 style=\"margin:14px 0 4px\">الخدمات</h4><ul style=\"columns:2 225px;margin:6px 0 16px;padding-inline-start:20px\"><li>التصميم الداخلي والتشطيبات</li><li>الصيانة العامة</li><li>الأعمال الخشبية</li><li>الأعمال الكهروميكانيكية</li><li>تجهيز وتوريد المطاعم والفنادق</li><li>حمامات السباحة</li><li>الترميم والتجديد</li><li>إدارة المشاريع</li><li>تنظيف المباني</li><li>أعمال الخرسانة</li></ul><section data-sabri-offer hidden style=\"border-inline-start:4px solid #b58b29;background:#faf6e9;padding:12px 16px;border-radius:10px;color:#242018\"><h4 style=\"margin:0 0 4px\">عرض الافتتاح</h4><p style=\"margin:0\">على العقود الموقّعة قبل 1 يناير 2027</p><ul style=\"margin:6px 0 0;padding-inline-start:20px\"><li>خصم 10% على قيمة العقد</li><li>تصميم 3D مجاناً لعقود التشطيبات</li><li>معاينة وعرض سعر مجاناً</li></ul></section><h4 style=\"margin:14px 0 4px\">التواصل مع الشركة</h4><div style=\"display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center\"><a href=\"https://quote.msabri.co/\" style=\"padding:10px 0\">اطلب عرض سعر</a><a href=\"tel:+971521219994\" aria-label=\"اتصل بالشركة\" dir=\"ltr\" style=\"padding:10px 0\">+971 52 121 9994</a><a href=\"mailto:info@msabri.co\" dir=\"ltr\" style=\"padding:10px 0\">info@msabri.co</a></div>"}];
 if(!BIZ.length){document.getElementById('dirfilters').style.display='none';}
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
-  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
+  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+" "+b.alt+" "+b.desc+" "+b.city).toLocaleLowerCase().includes(q.toLocaleLowerCase())));
   document.getElementById('list').innerHTML=list.map(b=>
-    `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}، ${b.country}<span class="badge">${b.cat}</span><span class="badge">آخر تحقق: ${b.verified}</span></div><p>${b.desc}</p></div>`
+    `<article class="biz" id="${b.slug}" style="scroll-margin-top:110px"><h3><a href="#${b.slug}">${b.name}</a></h3><div class="meta">${b.city}، ${b.country}<span class="badge">${b.cat}</span><span class="badge">آخر تحقق: ${b.verified}</span></div><p>${b.desc}</p>${b.details}</article>`
   ).join('') || (BIZ.length?'<p style="color:var(--sub);font-size:13px">لا نتائج.</p>':'');
 }
+function updateSabriOffer(){
+  const offer=document.querySelector('[data-sabri-offer]');
+  if(offer) offer.hidden=Date.now()>=Date.parse('2027-01-01T00:00:00+04:00');
+}
+new MutationObserver(updateSabriOffer).observe(document.getElementById('list'),{childList:true});
+setInterval(updateSabriOffer,30000);
 ['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render);
 render();
+if(location.hash==='#mohamed-sabri-technical-services') requestAnimationFrame(()=>document.getElementById('mohamed-sabri-technical-services')?.scrollIntoView());
 </script>
 <p class="backbottom"><a class="backpill" href="../">→ العودة إلى كل الأدوات</a></p>
 <div class="wrap"><div class="relcard"><b>صفحات ذات صلة</b><a href="../gratuity/">حاسبة مكافأة نهاية الخدمة</a><a href="../prayer/">مواقيت الصلاة</a><a href="../gold/">أسعار الذهب اليوم</a></div></div>
