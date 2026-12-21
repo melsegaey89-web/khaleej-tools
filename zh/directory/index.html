@@ -46,25 +46,27 @@
       <option value="">所有类别</option>
       <option>会计服务</option><option>数字营销</option><option>网站设计</option>
       <option>翻译服务</option><option>法律服务</option><option>摄影服务</option>
+      <option>装修与维护</option>
     </select>
     <input type="search" id="fQ" placeholder="Search...">
   </div>
-  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">企业注册现已开放</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">每个国家前50家企业，首年免费。</p><p style="margin:0">目录目前还没有收录任何企业。现向企业和服务提供商开放注册。我们只会在把企业信息与其官方登记机构的记录核对之后才收录。如需注册您的企业，请发送电子邮件至 <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
+  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">企业注册现已开放</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">每个国家前50家企业，首年免费。</p><p style="margin:0">现向企业和服务提供商开放注册。我们只会在把企业信息与其官方登记机构的记录核对之后才收录。如需注册您的企业，请发送电子邮件至 <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
 <div id="list"></div>
   <p class="note">本目录是一个独立的信息页面：我们不充当中介，也不从任何合同中收取佣金。核实服务提供商的许可证是客户的责任。每家机构的信息在列入目录前，都会与其公布的官方记录进行核对，并显示最后核实日期。</p>
 </div>
 <script>
-const BIZ = [];
+const BIZ = [{"slug": "mohamed-sabri-technical-services", "name": "Mohamed Sabri Technical Services L.L.C.", "alt": "Mohamed Sabri Technical Services L.L.C. شركة محمد صبري للخدمات الفنية ش.ذ.م.م", "country": "阿联酋", "city": "迪拜", "cat": "装修与维护", "desc": "提供室内设计、装修及维护服务。", "verified": "2026-12-21", "details": "<p><a href=\"/en/directory/#mohamed-sabri-technical-services\" hreflang=\"en\">公司详情与开业优惠 (English)</a> · <a href=\"/directory/#mohamed-sabri-technical-services\" lang=\"ar\" hreflang=\"ar\">العربية</a></p>"}];
 if(!BIZ.length){document.getElementById('dirfilters').style.display='none';}
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
-  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
+  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+" "+b.alt+" "+b.desc+" "+b.city).toLocaleLowerCase().includes(q.toLocaleLowerCase())));
   document.getElementById('list').innerHTML=list.map(b=>
-    `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">最后核实日期：${b.verified}</span></div><p>${b.desc}</p></div>`
+    `<article class="biz" id="${b.slug}" style="scroll-margin-top:110px"><h3><a href="#${b.slug}">${b.name}</a></h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">最后核实日期：${b.verified}</span></div><p>${b.desc}</p>${b.details}</article>`
   ).join('') || (BIZ.length?'<p style="color:var(--sub);font-size:13px">没有结果。</p>':'');
 }
 ['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render); render();
+if(location.hash==='#mohamed-sabri-technical-services') requestAnimationFrame(()=>document.getElementById('mohamed-sabri-technical-services')?.scrollIntoView());
 </script>
 <p class="backbottom"><a class="backpill" href="/zh/">← 返回所有工具</a></p>
 <div class="wrap"><div class="relcard"><b>相关页面</b><a href="/zh/gratuity/">离职酬金计算器</a><a href="/zh/prayer/">祈祷时间</a><a href="/zh/gold/">今日黄金价格</a></div></div>
