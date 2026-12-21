@@ -40,26 +40,34 @@
       <option value="">All categories</option>
       <option>Accounting</option><option>Digital marketing</option><option>Web design</option>
       <option>Translation</option><option>Legal services</option><option>Photography</option>
+      <option>Fit-out and maintenance</option>
     </select>
     <input type="search" id="fQ" placeholder="Search...">
   </div>
-  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">Registration is open for companies</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">Free for the first 50 companies in each country, for the first year.</p><p style="margin:0">The directory has no listings yet. Registration is open for companies and service providers. We add each business only after checking its details against its official registry. To register your business, email <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
+  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">Registration is open for companies</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">Free for the first 50 companies in each country, for the first year.</p><p style="margin:0">Registration is open for companies and service providers. We add each business only after checking its details against its official registry. To register your business, email <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
 <div id="list"></div>
   <p class="note">The directory is an independent information page: we do not act as an intermediary and take no commission on any contract, and verifying any provider's licence is the client's responsibility. Each establishment's data is checked against its published official record before listing, with the last verification date shown.</p>
 </div>
 <script>
-const BIZ = [];
+const BIZ = [{"slug": "mohamed-sabri-technical-services", "name": "Mohamed Sabri Technical Services L.L.C.", "alt": "Mohamed Sabri Technical Services L.L.C. شركة محمد صبري للخدمات الفنية ش.ذ.م.م", "country": "UAE", "city": "Dubai", "cat": "Fit-out and maintenance", "desc": "The company announced its launch in Dubai and offers interior design, fit-out, maintenance and technical works.", "verified": "2026-12-21", "details": "<div style=\"display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0\"><a href=\"/directory/#mohamed-sabri-technical-services\" hreflang=\"ar\" lang=\"ar\">العربية</a><a href=\"https://app.invest.dubai.ae/search-license\">Dubai register, licence no. 1658743</a></div><h4 style=\"margin:14px 0 4px\">Services</h4><ul style=\"columns:2 225px;margin:6px 0 16px;padding-inline-start:20px\"><li>Interior design and fit-out</li><li>General maintenance</li><li>Joinery works</li><li>MEP works</li><li>Hospitality fit-out and supply</li><li>Swimming pools</li><li>Renovation</li><li>Project management</li><li>Building cleaning</li><li>Concrete works</li></ul><section data-sabri-offer hidden style=\"border-inline-start:4px solid #b58b29;background:#faf6e9;padding:12px 16px;border-radius:10px;color:#242018\"><h4 style=\"margin:0 0 4px\">Opening offer</h4><p style=\"margin:0\">For contracts signed before 1 January 2027</p><ul style=\"margin:6px 0 0;padding-inline-start:20px\"><li>10% off the contract value</li><li>Free 3D design for fit-out contracts</li><li>Free site visit and quotation</li></ul></section><h4 style=\"margin:14px 0 4px\">Contact the company</h4><div style=\"display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center\"><a href=\"https://quote.msabri.co/\" style=\"padding:10px 0\">Request a quotation</a><a href=\"tel:+971521219994\" aria-label=\"Call the company\" dir=\"ltr\" style=\"padding:10px 0\">+971 52 121 9994</a><a href=\"mailto:info@msabri.co\" dir=\"ltr\" style=\"padding:10px 0\">info@msabri.co</a></div>"}];
 if(!BIZ.length){document.getElementById('dirfilters').style.display='none';}
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
-  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
+  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+" "+b.alt+" "+b.desc+" "+b.city).toLocaleLowerCase().includes(q.toLocaleLowerCase())));
   document.getElementById('list').innerHTML=list.map(b=>
-    `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">Last verified: ${b.verified}</span></div><p>${b.desc}</p></div>`
+    `<article class="biz" id="${b.slug}" style="scroll-margin-top:110px"><h3><a href="#${b.slug}">${b.name}</a></h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">Last verified: ${b.verified}</span></div><p>${b.desc}</p>${b.details}</article>`
   ).join('') || (BIZ.length?'<p style="color:var(--sub);font-size:13px">No results.</p>':'');
 }
+function updateSabriOffer(){
+  const offer=document.querySelector('[data-sabri-offer]');
+  if(offer) offer.hidden=Date.now()>=Date.parse('2027-01-01T00:00:00+04:00');
+}
+new MutationObserver(updateSabriOffer).observe(document.getElementById('list'),{childList:true});
+setInterval(updateSabriOffer,30000);
 ['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render);
 render();
+if(location.hash==='#mohamed-sabri-technical-services') requestAnimationFrame(()=>document.getElementById('mohamed-sabri-technical-services')?.scrollIntoView());
 </script>
 <p class="backbottom"><a class="backpill" href="/en/">← Back to all tools</a></p>
 <div class="wrap"><div class="relcard"><b>Related pages</b><a href="/en/gratuity/">End of Service Gratuity Calculator</a><a href="/en/prayer/">Prayer Times</a><a href="/en/gold/">Today's Gold Prices</a></div></div>
