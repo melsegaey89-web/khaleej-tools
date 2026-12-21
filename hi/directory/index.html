@@ -46,25 +46,27 @@
       <option value="">सभी श्रेणियाँ</option>
       <option>लेखांकन</option><option>डिजिटल मार्केटिंग</option><option>वेबसाइट डिज़ाइन</option>
       <option>अनुवाद</option><option>कानूनी सेवाएँ</option><option>फोटोग्राफी</option>
+      <option>फ़िट-आउट और रखरखाव</option>
     </select>
     <input type="search" id="fQ" placeholder="Search...">
   </div>
-  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">कंपनियों के लिए पंजीकरण खुला है</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">हर देश की पहली 50 कंपनियों के लिए पहले साल निःशुल्क।</p><p style="margin:0">निर्देशिका में अभी कोई सूची नहीं है। कंपनियों और सेवा प्रदाताओं के लिए पंजीकरण खुला है। हम हर व्यवसाय को तभी जोड़ते हैं जब उसका विवरण उसके आधिकारिक रजिस्ट्री से मिला लिया जाता है। अपना व्यवसाय पंजीकृत कराने के लिए ईमेल करें <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
+  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">कंपनियों के लिए पंजीकरण खुला है</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">हर देश की पहली 50 कंपनियों के लिए पहले साल निःशुल्क।</p><p style="margin:0">कंपनियों और सेवा प्रदाताओं के लिए पंजीकरण खुला है। हम हर व्यवसाय को तभी जोड़ते हैं जब उसका विवरण उसके आधिकारिक रजिस्ट्री से मिला लिया जाता है। अपना व्यवसाय पंजीकृत कराने के लिए ईमेल करें <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
 <div id="list"></div>
   <p class="note">यह निर्देशिका एक स्वतंत्र सूचना पृष्ठ है: हम मध्यस्थ के रूप में कार्य नहीं करते और किसी भी अनुबंध पर कमीशन नहीं लेते। किसी भी सेवा प्रदाता के लाइसेंस की पुष्टि करना ग्राहक की जिम्मेदारी है। प्रत्येक प्रतिष्ठान के आँकड़ों को सूचीबद्ध करने से पहले उसके प्रकाशित आधिकारिक रिकॉर्ड से मिलाया जाता है और अंतिम सत्यापन की तारीख दिखाई जाती है।</p>
 </div>
 <script>
-const BIZ = [];
+const BIZ = [{"slug": "mohamed-sabri-technical-services", "name": "Mohamed Sabri Technical Services L.L.C.", "alt": "Mohamed Sabri Technical Services L.L.C. شركة محمد صبري للخدمات الفنية ش.ذ.م.م", "country": "UAE", "city": "दुबई", "cat": "फ़िट-आउट और रखरखाव", "desc": "इंटीरियर डिज़ाइन, फ़िट-आउट और रखरखाव।", "verified": "2026-12-21", "details": "<p><a href=\"/en/directory/#mohamed-sabri-technical-services\" hreflang=\"en\">कंपनी और उद्घाटन ऑफ़र की जानकारी (English)</a> · <a href=\"/directory/#mohamed-sabri-technical-services\" lang=\"ar\" hreflang=\"ar\">العربية</a></p>"}];
 if(!BIZ.length){document.getElementById('dirfilters').style.display='none';}
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
-  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
+  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+" "+b.alt+" "+b.desc+" "+b.city).toLocaleLowerCase().includes(q.toLocaleLowerCase())));
   document.getElementById('list').innerHTML=list.map(b=>
-    `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">अंतिम सत्यापन: ${b.verified}</span></div><p>${b.desc}</p></div>`
+    `<article class="biz" id="${b.slug}" style="scroll-margin-top:110px"><h3><a href="#${b.slug}">${b.name}</a></h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">अंतिम सत्यापन: ${b.verified}</span></div><p>${b.desc}</p>${b.details}</article>`
   ).join('') || (BIZ.length?'<p style="color:var(--sub);font-size:13px">कोई परिणाम नहीं।</p>':'');
 }
 ['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render); render();
+if(location.hash==='#mohamed-sabri-technical-services') requestAnimationFrame(()=>document.getElementById('mohamed-sabri-technical-services')?.scrollIntoView());
 </script>
 <p class="backbottom"><a class="backpill" href="/hi/">← सभी टूल पर वापस जाएं</a></p>
 <div class="wrap"><div class="relcard"><b>संबंधित पृष्ठ</b><a href="/hi/gratuity/">सेवा समाप्ति ग्रेच्युटी कैलकुलेटर</a><a href="/hi/prayer/">नमाज़ के समय</a><a href="/hi/gold/">आज के सोने के भाव</a></div></div>
