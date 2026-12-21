@@ -39,28 +39,30 @@
       <option value="">تمام کیٹیگریز</option>
       <option value="Accounting">اکاؤنٹنگ</option><option value="Digital marketing">ڈیجیٹل مارکیٹنگ</option><option value="Web design">ویب ڈیزائن</option>
       <option value="Translation">ترجمہ</option><option value="Legal services">قانونی خدمات</option><option value="Photography">فوٹوگرافی</option>
+      <option value="Fit-out and maintenance">فٹ آؤٹ اور دیکھ بھال</option>
     </select>
     <input type="search" id="fQ" placeholder="تلاش...؟">
   </div>
-  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">کمپنیوں کے لیے رجسٹریشن کھلی ہے</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">ہر ملک میں پہلی 50 کمپنیوں کے لیے پہلے سال مفت۔</p><p style="margin:0">ڈائریکٹری میں ابھی کوئی کاروبار درج نہیں ہے۔ کمپنیوں اور سروس فراہم کنندگان کے لیے رجسٹریشن کھلی ہے۔ ہم ہر کاروبار کو اس کی سرکاری رجسٹری سے تفصیلات ملانے کے بعد ہی شامل کرتے ہیں۔ اپنا کاروبار رجسٹر کرنے کے لیے ای میل کریں <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
+  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">کمپنیوں کے لیے رجسٹریشن کھلی ہے</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">ہر ملک میں پہلی 50 کمپنیوں کے لیے پہلے سال مفت۔</p><p style="margin:0">کمپنیوں اور سروس فراہم کنندگان کے لیے رجسٹریشن کھلی ہے۔ ہم ہر کاروبار کو اس کی سرکاری رجسٹری سے تفصیلات ملانے کے بعد ہی شامل کرتے ہیں۔ اپنا کاروبار رجسٹر کرنے کے لیے ای میل کریں <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
 <div id="list"></div>
   <p class="note">ڈائریکٹری ایک آزاد معلوماتی صفحہ ہے: ہم ثالثی نہیں کرتے اور کسی معاہدے پر کمیشن نہیں لیتے، اور کسی بھی فراہم کنندہ کے لائسنس کی تصدیق کلائنٹ کی ذمہ داری ہے۔ ہر ادارے کا ڈیٹا فہرست میں شامل کرنے سے پہلے اس کے شائع شدہ سرکاری ریکارڈ سے چیک کیا جاتا ہے، اور آخری تصدیق کی تاریخ دکھائی جاتی ہے۔</p>
 </div>
 <script>
-const BIZ = [];
+const BIZ = [{"slug": "mohamed-sabri-technical-services", "name": "Mohamed Sabri Technical Services L.L.C.", "alt": "Mohamed Sabri Technical Services L.L.C. شركة محمد صبري للخدمات الفنية ش.ذ.م.م", "country": "UAE", "city": "دبئی", "cat": "Fit-out and maintenance", "desc": "اندرونی ڈیزائن، فٹ آؤٹ اور دیکھ بھال۔", "verified": "2026-12-21", "details": "<p><a href=\"/en/directory/#mohamed-sabri-technical-services\" hreflang=\"en\">کمپنی اور افتتاحی پیشکش کی تفصیلات (English)</a> · <a href=\"/directory/#mohamed-sabri-technical-services\" lang=\"ar\" hreflang=\"ar\">العربية</a></p>"}];
 if(!BIZ.length){document.getElementById('dirfilters').style.display='none';}
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
-  const CATUR={Accounting:'اکاؤنٹنگ','Digital marketing':'ڈیجیٹل مارکیٹنگ','Web design':'ویب ڈیزائن',Translation:'ترجمہ','Legal services':'قانونی خدمات',Photography:'فوٹوگرافی'};
+  const CATUR={"Fit-out and maintenance":"فٹ آؤٹ اور دیکھ بھال",Accounting:'اکاؤنٹنگ','Digital marketing':'ڈیجیٹل مارکیٹنگ','Web design':'ویب ڈیزائن',Translation:'ترجمہ','Legal services':'قانونی خدمات',Photography:'فوٹوگرافی'};
 const CNUR={UAE:'متحدہ عرب امارات','Saudi Arabia':'سعودی عرب',Qatar:'قطر',Kuwait:'کویت',Bahrain:'بحرین',Oman:'عمان'};
-const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
+const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+" "+b.alt+" "+b.desc+" "+b.city).toLocaleLowerCase().includes(q.toLocaleLowerCase())));
   document.getElementById('list').innerHTML=list.map(b=>
-    `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}، ${CNUR[b.country]||b.country}<span class="badge">${CATUR[b.cat]||b.cat}</span><span class="badge">آخری تصدیق: ${b.verified}</span></div><p>${b.desc}</p></div>`
+    `<article class="biz" id="${b.slug}" style="scroll-margin-top:110px"><h3><a href="#${b.slug}">${b.name}</a></h3><div class="meta">${b.city}، ${CNUR[b.country]||b.country}<span class="badge">${CATUR[b.cat]||b.cat}</span><span class="badge">آخری تصدیق: ${b.verified}</span></div><p>${b.desc}</p>${b.details}</article>`
   ).join('') || (BIZ.length?'<p style="color:var(--sub);font-size:13px">کوئی نتیجہ نہیں۔</p>':'');
 }
 ['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render);
 render();
+if(location.hash==='#mohamed-sabri-technical-services') requestAnimationFrame(()=>document.getElementById('mohamed-sabri-technical-services')?.scrollIntoView());
 </script>
 <p class="backbottom"><a class="backpill" href="/ur/">→ تمام ٹولز پر واپس</a></p>
 </div>
