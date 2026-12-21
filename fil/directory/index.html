@@ -46,25 +46,27 @@
       <option value="">Lahat ng kategorya</option>
       <option>Accounting</option><option>Digital marketing</option><option>Disenyo ng website</option>
       <option>Pagsasalin</option><option>Mga serbisyong legal</option><option>Potograpiya</option>
+      <option>Fit-out at maintenance</option>
     </select>
     <input type="search" id="fQ" placeholder="Search...">
   </div>
-  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">Bukas na ang pagpaparehistro para sa mga kumpanya</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">Libre para sa unang 50 kumpanya sa bawat bansa, sa unang taon.</p><p style="margin:0">Wala pang nakalistang negosyo sa direktoryo. Bukas na ang pagpaparehistro para sa mga kumpanya at tagapagbigay ng serbisyo. Idinaragdag lang namin ang bawat negosyo pagkatapos suriin ang mga detalye nito sa opisyal na rehistro. Para iparehistro ang iyong negosyo, mag-email sa <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
+  <div id="reg-open" class="note" role="status" style="border-inline-start:4px solid #0d7a6f;background:#f2faf8;padding:16px 20px;border-radius:12px;margin:16px 0"><p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#0d7a6f">Bukas na ang pagpaparehistro para sa mga kumpanya</p><p id="reg-offer" style="margin:0 0 8px;font-weight:700">Libre para sa unang 50 kumpanya sa bawat bansa, sa unang taon.</p><p style="margin:0">Bukas na ang pagpaparehistro para sa mga kumpanya at tagapagbigay ng serbisyo. Idinaragdag lang namin ang bawat negosyo pagkatapos suriin ang mga detalye nito sa opisyal na rehistro. Para iparehistro ang iyong negosyo, mag-email sa <a href="mailto:ads@itsworldly.com">ads@itsworldly.com</a></p></div>
 <div id="list"></div>
   <p class="note">Ang direktoryo ay isang independiyenteng pahina ng impormasyon: hindi kami nagsisilbing tagapamagitan at hindi kami kumukuha ng komisyon sa anumang kontrata. Responsibilidad ng kliyente na beripikahin ang lisensya ng sinumang tagapagbigay ng serbisyo. Sinusuri ang datos ng bawat establisimyento batay sa inilathala nitong opisyal na rekord bago ito ilista, at ipinapakita ang petsa ng huling beripikasyon.</p>
 </div>
 <script>
-const BIZ = [];
+const BIZ = [{"slug": "mohamed-sabri-technical-services", "name": "Mohamed Sabri Technical Services L.L.C.", "alt": "Mohamed Sabri Technical Services L.L.C. شركة محمد صبري للخدمات الفنية ش.ذ.م.م", "country": "UAE", "city": "Dubai", "cat": "Fit-out at maintenance", "desc": "Interior design, fit-out at maintenance.", "verified": "2026-12-21", "details": "<p><a href=\"/en/directory/#mohamed-sabri-technical-services\" hreflang=\"en\">Detalye at alok sa pagbubukas (English)</a> · <a href=\"/directory/#mohamed-sabri-technical-services\" lang=\"ar\" hreflang=\"ar\">العربية</a></p>"}];
 if(!BIZ.length){document.getElementById('dirfilters').style.display='none';}
 function render(){
   const c=document.getElementById('fCountry').value, k=document.getElementById('fCat').value,
         q=document.getElementById('fQ').value.trim();
-  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+b.desc).includes(q)));
+  const list=BIZ.filter(b=>(!c||b.country===c)&&(!k||b.cat===k)&&(!q||(b.name+" "+b.alt+" "+b.desc+" "+b.city).toLocaleLowerCase().includes(q.toLocaleLowerCase())));
   document.getElementById('list').innerHTML=list.map(b=>
-    `<div class="biz"><h3>${b.name}</h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">Huling nabeberipika: ${b.verified}</span></div><p>${b.desc}</p></div>`
+    `<article class="biz" id="${b.slug}" style="scroll-margin-top:110px"><h3><a href="#${b.slug}">${b.name}</a></h3><div class="meta">${b.city}, ${b.country}<span class="badge">${b.cat}</span><span class="badge">Huling nabeberipika: ${b.verified}</span></div><p>${b.desc}</p>${b.details}</article>`
   ).join('') || (BIZ.length?'<p style="color:var(--sub);font-size:13px">Walang resulta.</p>':'');
 }
 ['fCountry','fCat','fQ'].forEach(id=>document.getElementById(id).oninput=render); render();
+if(location.hash==='#mohamed-sabri-technical-services') requestAnimationFrame(()=>document.getElementById('mohamed-sabri-technical-services')?.scrollIntoView());
 </script>
 <p class="backbottom"><a class="backpill" href="/fil/">← Bumalik sa lahat ng tool</a></p>
 <div class="wrap"><div class="relcard"><b>Mga kaugnay na pahina</b><a href="/fil/gratuity/">Calculator ng End of Service Gratuity</a><a href="/fil/prayer/">Mga Oras ng Panalangin</a><a href="/fil/gold/">Mga Presyo ng Ginto Ngayon</a></div></div>
