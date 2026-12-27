@@ -408,7 +408,7 @@ function render(all=false){
  const text=tr(), ts=now(), [y,m,d]=selected;
  let v;try{v=Cohort.calculate(data,y,m,d,ts)}catch{show('report',false);set('date-error',text.unavailable);show('date-error',true);return}
  const n=v=>fmt(v,{maximumFractionDigits:0}), signed=(v,f=0)=>fmt(v,{maximumFractionDigits:f,signDisplay:'exceptZero'}), count=(id,num,grain=1)=>set(id,n(rounded(num,grain)));
- count('population',v.pop,10000);count('birthsToday',v.birthsToday,100);count('deathsToday',v.deathsToday,100);set('netSecond',signed(v.net,1));
+ count('population',v.pop,1);count('birthsToday',v.birthsToday,1);count('deathsToday',v.deathsToday,1);set('netSecond',signed(v.net,1));
  const s=Math.max(0,Math.floor((ts-viewed)/1000));
  set('exact',`≈ ${compact(v.shareExact)}`);set('sameMonth',`≈ ${compact(v.shareMonth)}`);set('sameYear',`≈ ${compact(v.sameYear)}`);set('cohort-clock',text.cohort(signed(v.rate*s,1),n(s)));
  count('days',Math.floor(v.seconds/86400));count('hours',Math.floor(v.seconds/3600));count('seconds',v.seconds);set('heartbeats',`≈ ${compact(v.seconds*1.2)}`);set('breaths',`≈ ${compact(v.seconds*.25)}`);set('elapsed-note',text.elapsed(n(s)));
