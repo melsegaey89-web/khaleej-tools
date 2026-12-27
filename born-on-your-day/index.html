@@ -534,7 +534,7 @@ function update(y,m,d,v){
   var li=document.createElement('li');if(isRest)li.className='rest';
   var rk=document.createElement('span');rk.className='where-rank';rk.textContent=isRest?'•':String(rank++);
   var nm=document.createElement('span');nm.className='where-name';
-  if(!isRest){var fl=document.createElement('span');fl.className='where-flag';fl.setAttribute('aria-hidden','true');fl.textContent=flag(iso);nm.append(fl);}
+  
   var b=document.createElement('b');b.textContent=label;
   var bar=document.createElement('span');bar.className='where-bar';var bi=document.createElement('i');bi.style.width=Math.max(1.5,100*sh/max)+'%';bar.append(bi);
   nm.append(b,bar);
