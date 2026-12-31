@@ -1,0 +1,199 @@
+name: fuel-update
+
+# Updates the UAE fuel price pages in all 7 languages and commits them.
+# Run it from Actions > fuel-update > Run workflow once the official monthly
+# prices are announced (WAM). Set dry_run to true first to see the change.
+
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Price year, e.g. 2027'
+        required: true
+      month:
+        description: 'Price month number, e.g. 1'
+        required: true
+      p98:
+        description: 'Super 98, AED per litre'
+        required: true
+      p95:
+        description: 'Special 95, AED per litre'
+        required: true
+      p91:
+        description: 'E-Plus 91, AED per litre'
+        required: true
+      diesel:
+        description: 'Diesel, AED per litre'
+        required: true
+      wam_url:
+        description: 'Official WAM article URL announcing these prices'
+        required: true
+      verified:
+        description: 'Date verified, YYYY-MM-DD'
+        required: true
+      dry_run:
+        description: 'true = show the diff only, do not commit'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fuel-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Patch the UAE fuel pages
+        env:
+          YEAR: ${{ inputs.year }}
+          MONTH: ${{ inputs.month }}
+          P98: ${{ inputs.p98 }}
+          P95: ${{ inputs.p95 }}
+          P91: ${{ inputs.p91 }}
+          PD: ${{ inputs.diesel }}
+          WAM: ${{ inputs.wam_url }}
+          VERIFIED: ${{ inputs.verified }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          cat > /tmp/patch.py <<'PYEOF'
+          import os, re, pathlib
+
+          YEAR = int(os.environ['YEAR']); MONTH = int(os.environ['MONTH'])
+          P98 = os.environ['P98']; P95 = os.environ['P95']; P91 = os.environ['P91']; PD = os.environ['PD']
+          WAM = os.environ['WAM'].strip()
+          VERIFIED = os.environ['VERIFIED'].strip()
+          DRY = os.environ.get('DRY', 'false').lower() == 'true'
+          EFF_DAY = os.environ.get('EFF_DAY', '1').strip()
+          VER_DAY = VERIFIED.split('-')[2]
+          OLD_VER_DAY = os.environ.get('OLD_VER_DAY', '30').strip()
+
+          MONTHS = {
+           'ar': ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+           'en': ['January','February','March','April','May','June','July','August','September','October','November','December'],
+           'fr': ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
+           'ur': ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'],
+           'hi': ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],
+           'fil': ['Enero','Pebrero','Marso','Abril','Mayo','Hunyo','Hulyo','Agosto','Setyembre','Oktubre','Nobyembre','Disyembre'],
+          }
+
+          def prev_ym(y, m):
+              return (y-1, 12) if m == 1 else (y, m-1)
+
+          PY, PM = prev_ym(YEAR, MONTH)
+          PPY, PPM = prev_ym(PY, PM)
+
+          def label(lang, y, m):
+              if lang == 'zh':
+                  return '%d年%d月' % (y, m)
+              return '%s %d' % (MONTHS[lang][m-1], y)
+
+          def eff(lang, y, m, day):
+              if lang == 'zh':
+                  return '%d月%s日' % (m, day)
+              if lang == 'hi':
+                  return '%s की %s तारीख' % (MONTHS[lang][m-1], day)
+              if lang == 'ur':
+                  return ('یکم %s' % MONTHS[lang][m-1]) if day == '1' else ('%s %s' % (day, MONTHS[lang][m-1]))
+              return '%s %s' % (day, MONTHS[lang][m-1])
+
+          def vdate(lang, y, m, day):
+              if lang == 'zh':
+                  return '%d年%d月%s日' % (y, m, day)
+              if lang == 'fil':
+                  return '%s %s, %d' % (MONTHS[lang][m-1], day, y)
+              return '%s %s %d' % (day, MONTHS[lang][m-1], y)
+
+          LANGS = ['ar', 'en', 'ur', 'hi', 'fil', 'zh', 'fr']
+          UAE_NAME = {
+           'ar': 'الإمارات', 'en': 'United Arab Emirates', 'ur': 'متحدہ عرب امارات',
+           'hi': 'संयुक्त अरब अमीरात', 'fil': 'United Arab Emirates', 'zh': '阿拉伯联合酋长国',
+           'fr': 'Émirats arabes unis',
+          }
+          usd = '%.3f' % (float(P95)/3.6725)
+          changed = []
+
+          def sub_ci(pat, repl, text):
+              return re.sub(pat, lambda m: repl, text, flags=re.IGNORECASE)
+
+          def sub_ci_case(pat, repl, text):
+              def f(m):
+                  s = m.group(0)
+                  return repl[:1].upper() + repl[1:] if s[:1].isupper() else repl
+              return re.sub(pat, f, text, flags=re.IGNORECASE)
+
+          def fix_uae_page(path, lang):
+              p = pathlib.Path(path)
+              t = p.read_text(encoding='utf-8'); o = t
+              def row(m):
+                  lab = m.group(1)
+                  new = P98 if '98' in lab else P95 if '95' in lab else P91 if '91' in lab else PD
+                  return '<tr><td>%s</td><td>%s</td></tr>' % (lab, new)
+              t = re.sub(r'<tr><td>([^<]*)</td><td>[\d.]+</td></tr>', row, t)
+              t = sub_ci_case(re.escape(label(lang, PY, PM)), label(lang, YEAR, MONTH), t)
+              t = sub_ci(re.escape(eff(lang, PY, PM, EFF_DAY)), eff(lang, YEAR, MONTH, EFF_DAY), t)
+              t = t.replace(vdate(lang, PPY, PPM, OLD_VER_DAY), vdate(lang, PY, PM, VER_DAY))
+              t = re.sub(r'"dateModified":\s*"\d{4}-\d{2}-\d{2}"', '"dateModified": "%s"' % VERIFIED, t)
+              t = re.sub(r'https://www\.wam\.ae/ar/article/[^"]*', WAM, t)
+              if t != o:
+                  changed.append(path)
+                  if not DRY: p.write_text(t, encoding='utf-8')
+
+          def fix_index_page(path, lang):
+              p = pathlib.Path(path)
+              lines = p.read_text(encoding='utf-8').split('\n')
+              out = []
+              for line in lines:
+                  n = line
+                  if 'fuel-prices/uae/' in n:
+                      n = re.sub(r'(95\s*:\s*)[\d.]+', lambda m: m.group(1) + P95, n)
+                      n = sub_ci_case(re.escape(label(lang, PY, PM)), label(lang, YEAR, MONTH), n)
+                      n = re.sub(r'https://www\.wam\.ae/ar/article/[^"]*', WAM, n)
+                  elif '<tr>' in n and ('<td>%s</td>' % UAE_NAME[lang]) in n:
+                      n = re.sub(r'(95\s*:\s*)[\d.]+', lambda m: m.group(1) + P95, n)
+                      n = re.sub(r'</td><td>[\d.]+</td><td>', '</td><td>%s</td><td>' % usd, n, count=1)
+                      n = sub_ci_case(re.escape(label(lang, PY, PM)), label(lang, YEAR, MONTH), n)
+                  elif vdate(lang, PPY, PPM, OLD_VER_DAY) in n:
+                      n = n.replace(vdate(lang, PPY, PPM, OLD_VER_DAY), vdate(lang, PY, PM, VER_DAY))
+                  out.append(n)
+              t = '\n'.join(out)
+              if t != '\n'.join(lines):
+                  changed.append(path)
+                  if not DRY: p.write_text(t, encoding='utf-8')
+
+          for lang in LANGS:
+              pre = '' if lang == 'ar' else lang + '/'
+              fix_uae_page(pre + 'fuel-prices/uae/index.html', lang)
+              fix_index_page(pre + 'fuel-prices/index.html', lang)
+
+          print(('DRY RUN - would change: ' if DRY else 'Changed: ') + (', '.join(changed) if changed else 'nothing'))
+
+          # sanity check: every UAE page must now carry the new month label and the new prices
+          bad = []
+          for lang in LANGS:
+              pre = '' if lang == 'ar' else lang + '/'
+              f = pathlib.Path(pre + 'fuel-prices/uae/index.html')
+              t = f.read_text(encoding='utf-8')
+              if label(lang, YEAR, MONTH) not in t or any(x not in t for x in (P98, P95, P91, PD)):
+                  bad.append(str(f))
+          if bad:
+              print('FAILED to apply: ' + ', '.join(bad)); raise SystemExit(1)
+          PYEOF
+          python3 /tmp/patch.py
+          git --no-pager diff --stat
+
+      - name: Commit and push
+        if: ${{ inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Update UAE fuel prices for ${{ inputs.month }}/${{ inputs.year }}"
+          git pull --rebase
+          git push
