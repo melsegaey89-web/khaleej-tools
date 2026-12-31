@@ -2,7 +2,8 @@ name: fuel-update
 
 # Updates the UAE fuel price pages in all 7 languages and commits them.
 # Run it from Actions > fuel-update > Run workflow once the official monthly
-# prices are announced (WAM). Set dry_run to true first to see the change.
+# prices are announced (WAM). Set dry_run to true first: it writes the change
+# and shows the diff in the log, but does not commit.
 
 on:
   workflow_dispatch:
@@ -32,7 +33,7 @@ on:
         description: 'Date verified, YYYY-MM-DD'
         required: true
       dry_run:
-        description: 'true = show the diff only, do not commit'
+        description: 'true = write and show the diff only, do not commit'
         required: false
         default: 'false'
 
@@ -142,7 +143,7 @@ jobs:
               t = re.sub(r'https://www\.wam\.ae/ar/article/[^"]*', WAM, t)
               if t != o:
                   changed.append(path)
-                  if not DRY: p.write_text(t, encoding='utf-8')
+                  p.write_text(t, encoding='utf-8')
 
           def fix_index_page(path, lang):
               p = pathlib.Path(path)
@@ -164,7 +165,7 @@ jobs:
               t = '\n'.join(out)
               if t != '\n'.join(lines):
                   changed.append(path)
-                  if not DRY: p.write_text(t, encoding='utf-8')
+                  p.write_text(t, encoding='utf-8')
 
           for lang in LANGS:
               pre = '' if lang == 'ar' else lang + '/'
@@ -186,6 +187,7 @@ jobs:
           PYEOF
           python3 /tmp/patch.py
           git --no-pager diff --stat
+          git --no-pager diff -U0 | head -120
 
       - name: Commit and push
         if: ${{ inputs.dry_run != 'true' }}
