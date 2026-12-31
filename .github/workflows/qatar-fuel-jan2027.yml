@@ -1,0 +1,136 @@
+name: qatar-fuel-jan2027
+
+# One-off: Qatar January 2027 fuel prices (QatarEnergy announcement of
+# 31 December 2026: Premium 91 QR2.00, Super 95 QR2.10, Diesel QR2.05).
+# Patches the 7 language versions of /fuel-prices/qatar/ and the Qatar row
+# in the 7 /fuel-prices/ index pages, then commits.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qatar-fuel
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Patch the Qatar fuel pages
+        run: |
+          cat > /tmp/patch_qatar.py <<'PYEOF'
+          import os, re, pathlib
+
+          DRY = os.environ.get('DRY', 'false').lower() == 'true'
+          P95, P91, PD = '2.10', '2.00', '2.05'
+          VERIFIED = '2026-12-31'
+          USD = '0.577'
+
+          # old -> new, per language
+          MONTH = {
+           'ar': ('نوفمبر 2026', 'يناير 2027'),
+           'en': ('November 2026', 'January 2027'),
+           'ur': ('نومبر 2026', 'جنوری 2027'),
+           'hi': ('नवंबर 2026', 'जनवरी 2027'),
+           'fil': ('Nobyembre 2026', 'Enero 2027'),
+           'zh': ('2026年11月', '2027年1月'),
+           'fr': ('novembre 2026', 'janvier 2027'),
+          }
+          VDATE = {
+           'ar': ('30 نوفمبر 2026', '31 ديسمبر 2026'),
+           'en': ('30 November 2026', '31 December 2026'),
+           'ur': ('30 نومبر 2026', '31 دسمبر 2026'),
+           'hi': ('30 नवंबर 2026', '31 दिसंबर 2026'),
+           'fil': ('Nobyembre 30, 2026', 'Disyembre 31, 2026'),
+           'zh': ('2026年11月30日', '2026年12月31日'),
+           'fr': ('30 novembre 2026', '31 décembre 2026'),
+          }
+          # new first sentence of the source note (replaces the "December not announced yet" sentence)
+          NOTE = {
+           'ar': 'تُعلن قطر للطاقة الأسعار شهرياً في نهاية الشهر. أُعلنت أسعار يناير 2027 في 31 ديسمبر 2026.',
+           'en': 'QatarEnergy announces prices monthly at the end of the month. January 2027 prices were announced on 31 December 2026.',
+           'ur': 'قطر انرجی ماہانہ قیمتوں کا اعلان ماہ کے آخر میں کرتی ہے۔ جنوری 2027 کی قیمتوں کا اعلان 31 دسمبر 2026 کو کیا گیا۔',
+           'hi': 'QatarEnergy हर महीने के अंत में कीमतों की घोषणा करता है। जनवरी 2027 की कीमतों की घोषणा 31 दिसंबर 2026 को की गई।',
+           'fil': 'Inaanunsyo ng QatarEnergy ang mga presyo bawat buwan sa katapusan ng buwan. Inanunsyo ang mga presyo para sa Enero 2027 noong Disyembre 31, 2026.',
+           'zh': 'QatarEnergy每月月底公布价格。2027年1月的价格已于2026年12月31日公布。',
+           'fr': 'QatarEnergy annonce les prix chaque mois à la fin du mois. Les prix de janvier 2027 ont été annoncés le 31 décembre 2026.',
+          }
+          QNAME = {'ar': 'قطر', 'en': 'Qatar', 'ur': 'قطر', 'hi': 'कतर', 'fil': 'Qatar', 'zh': '卡塔尔', 'fr': 'Qatar'}
+          LANGS = ['ar', 'en', 'ur', 'hi', 'fil', 'zh', 'fr']
+          changed = []
+
+          def sub_ci_case(pat, repl, text):
+              def f(m):
+                  s = m.group(0)
+                  return repl[:1].upper() + repl[1:] if s[:1].isupper() else repl
+              return re.sub(pat, f, text, flags=re.IGNORECASE)
+
+          def fix_page(path, lang):
+              p = pathlib.Path(path)
+              t = p.read_text(encoding='utf-8'); o = t
+              def row(m):
+                  lab = m.group(1)
+                  new = P95 if '95' in lab else P91 if '91' in lab else PD
+                  return '<tr><td>%s</td><td>%s</td></tr>' % (lab, new)
+              t = re.sub(r'<tr><td>([^<]*)</td><td>[\d.]+</td></tr>', row, t)
+              t = t.replace(VDATE[lang][0], VDATE[lang][1])
+              t = sub_ci_case(re.escape(MONTH[lang][0]), MONTH[lang][1], t)
+              t = re.sub(r'(<p class="note">)[^<]*(<a href="https://www\.qatarenergy\.qa/)',
+                         lambda m: m.group(1) + NOTE[lang] + ' ' + m.group(2), t, count=1)
+              t = re.sub(r'"dateModified":\s*"\d{4}-\d{2}-\d{2}"', '"dateModified": "%s"' % VERIFIED, t)
+              if t != o:
+                  changed.append(path); p.write_text(t, encoding='utf-8')
+
+          def fix_index(path, lang):
+              p = pathlib.Path(path)
+              lines = p.read_text(encoding='utf-8').split('\n')
+              out = []
+              for line in lines:
+                  n = line
+                  if 'fuel-prices/qatar/' in n:
+                      n = re.sub(r'(95\s*:\s*)[\d.]+', lambda m: m.group(1) + P95, n)
+                      n = sub_ci_case(re.escape(MONTH[lang][0]), MONTH[lang][1], n)
+                  elif '<tr>' in n and ('<td>%s</td>' % QNAME[lang]) in n:
+                      n = re.sub(r'(95\s*:\s*)[\d.]+', lambda m: m.group(1) + P95, n)
+                      n = re.sub(r'</td><td>[\d.]+</td><td>', '</td><td>%s</td><td>' % USD, n, count=1)
+                      n = sub_ci_case(re.escape(MONTH[lang][0]), MONTH[lang][1], n)
+                  elif VDATE[lang][0] in n:
+                      n = n.replace(VDATE[lang][0], VDATE[lang][1])
+                  out.append(n)
+              t = '\n'.join(out)
+              if t != '\n'.join(lines):
+                  changed.append(path); p.write_text(t, encoding='utf-8')
+
+          for lang in LANGS:
+              pre = '' if lang == 'ar' else lang + '/'
+              fix_page(pre + 'fuel-prices/qatar/index.html', lang)
+              fix_index(pre + 'fuel-prices/index.html', lang)
+
+          print(('DRY RUN - would change: ' if DRY else 'Changed: ') + (', '.join(changed) if changed else 'nothing'))
+          bad = []
+          for lang in LANGS:
+              pre = '' if lang == 'ar' else lang + '/'
+              f = pathlib.Path(pre + 'fuel-prices/qatar/index.html')
+              t = f.read_text(encoding='utf-8')
+              if MONTH[lang][1] not in t or any(x not in t for x in (P95, P91, PD)) or VDATE[lang][1] not in t:
+                  bad.append(str(f))
+          if bad:
+              print('FAILED to apply: ' + ', '.join(bad)); raise SystemExit(1)
+          PYEOF
+          python3 /tmp/patch_qatar.py
+          git --no-pager diff --stat
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Qatar fuel prices: January 2027 (Premium 91 QR2.00)"
+          git pull --rebase
+          git push
