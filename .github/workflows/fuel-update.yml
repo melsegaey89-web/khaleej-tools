@@ -2,8 +2,10 @@ name: fuel-update
 
 # Updates the UAE fuel price pages in all 7 languages and commits them.
 # Run it from Actions > fuel-update > Run workflow once the official monthly
-# prices are announced (WAM). Set dry_run to true first: it writes the change
-# and shows the diff in the log, but does not commit.
+# prices are announced (WAM). dry_run=true writes the change and shows the
+# diff in the log without committing.
+# Every failure path is loud: a page that did not get the new prices, a run
+# that changes nothing, or a push that did not land all fail the job.
 
 on:
   workflow_dispatch:
@@ -195,7 +197,30 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          if git diff --cached --quiet; then
+            echo "::error::Nothing was changed, so nothing would be published. Failing instead of passing silently."
+            exit 1
+          fi
           git commit -m "Update UAE fuel prices for ${{ inputs.month }}/${{ inputs.year }}"
           git pull --rebase
           git push
+
+      - name: Confirm the new prices are on main
+        if: ${{ inputs.dry_run != 'true' }}
+        env:
+          P98: ${{ inputs.p98 }}
+          P95: ${{ inputs.p95 }}
+          P91: ${{ inputs.p91 }}
+          PD: ${{ inputs.diesel }}
+        run: |
+          sleep 5
+          git fetch -q origin main
+          for f in fuel-prices/uae/index.html en/fuel-prices/uae/index.html fr/fuel-prices/uae/index.html; do
+            git show "origin/main:$f" > /tmp/page.html
+            for p in "$P98" "$P95" "$P91" "$PD"; do
+              grep -q ">$p<" /tmp/page.html || { echo "::error::$f on main does not carry $p"; exit 1; }
+            done
+            echo "ok $f"
+          done
+          git show origin/main:en/fuel-prices/index.html | grep -q "$P95" || { echo "::error::index page on main was not updated"; exit 1; }
+          echo "main carries the new prices"
