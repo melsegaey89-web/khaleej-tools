@@ -73,7 +73,7 @@ jobs:
           VERIFIED = os.environ['VERIFIED'].strip()
           DRY = os.environ.get('DRY', 'false').lower() == 'true'
           EFF_DAY = os.environ.get('EFF_DAY', '1').strip()
-          VER_DAY = VERIFIED.split('-')[2]
+          VY, VM, VD = (int(x) for x in VERIFIED.split('-'))
           OLD_VER_DAY = os.environ.get('OLD_VER_DAY', '30').strip()
 
           MONTHS = {
@@ -140,7 +140,7 @@ jobs:
               t = re.sub(r'<tr><td>([^<]*)</td><td>[\d.]+</td></tr>', row, t)
               t = sub_ci_case(re.escape(label(lang, PY, PM)), label(lang, YEAR, MONTH), t)
               t = sub_ci(re.escape(eff(lang, PY, PM, EFF_DAY)), eff(lang, YEAR, MONTH, EFF_DAY), t)
-              t = t.replace(vdate(lang, PPY, PPM, OLD_VER_DAY), vdate(lang, PY, PM, VER_DAY))
+              t = t.replace(vdate(lang, PPY, PPM, OLD_VER_DAY), vdate(lang, VY, VM, str(VD)))
               t = re.sub(r'"dateModified":\s*"\d{4}-\d{2}-\d{2}"', '"dateModified": "%s"' % VERIFIED, t)
               t = re.sub(r'https://www\.wam\.ae/ar/article/[^"]*', WAM, t)
               if t != o:
@@ -162,7 +162,7 @@ jobs:
                       n = re.sub(r'</td><td>[\d.]+</td><td>', '</td><td>%s</td><td>' % usd, n, count=1)
                       n = sub_ci_case(re.escape(label(lang, PY, PM)), label(lang, YEAR, MONTH), n)
                   elif vdate(lang, PPY, PPM, OLD_VER_DAY) in n:
-                      n = n.replace(vdate(lang, PPY, PPM, OLD_VER_DAY), vdate(lang, PY, PM, VER_DAY))
+                      n = n.replace(vdate(lang, PPY, PPM, OLD_VER_DAY), vdate(lang, VY, VM, str(VD)))
                   out.append(n)
               t = '\n'.join(out)
               if t != '\n'.join(lines):
